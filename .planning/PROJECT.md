@@ -23,7 +23,7 @@ Every fact is citable back to its exact source — file, message, or video `@mm:
 - [ ] Remote GPU execution: Note5 submits GPU-heavy jobs (transcribe, diarize, label, embed) to DCS4 (RTX 4090) and receives results; one heavy GPU job at a time via a queue
 - [ ] Curseduca connector: reuse logged-in browser session, lesson tree, watch + video metadata, video download with size check, only courses shown on the user's courses page
 - [ ] `lesson.md` per lesson: transcript with frames inline at their timestamps
-- [ ] Label engine with per-corpus schemas; `course-auction` schema (facts as `{text, src, t, frame?}`)
+- [ ] Label engine with per-corpus schemas; `course-auction` schema (facts as `{id, text, quote, seg_ids, item_id, transcript_id, start_ms, end_ms, frame_ref?, claim_by, status}`, verified at ingest)
 - [ ] Search: bge-m3 embeddings (chunk 1500 / overlap 200)
 - [ ] Access: CLI + MCP server (`search`, `cite`, `facts`, `lesson`)
 - [ ] Full course assimilated: 12 main modules (~149 lessons), Immersion classes 38 and 39, ~20 bonus modules; registry counts match the courses page; verify pass
@@ -71,6 +71,8 @@ Every fact is citable back to its exact source — file, message, or video `@mm:
 | v1 = Phases 0–6 (through full course) | GTM migration and APEX deferred | — Pending |
 | Extract from GTM, don't rewrite | GTM code is proven | — Pending |
 | faster-whisper large-v3 with language auto-detect | GTM findings | — Pending |
+| Fact shape: LLM cites segment IDs, system resolves ms times, quote verified | Research: citation drift is the top risk | — Pending |
+| Remote GPU via small HTTP service on DCS4 (SMB spool fallback), pulled into Phase 2 | Note5 can't verify ASR without it | — Pending |
 
 ## Evolution
 
