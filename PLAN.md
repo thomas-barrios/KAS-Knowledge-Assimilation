@@ -1,6 +1,6 @@
 # KAS — Knowledge Assimilation: project plan
 
-2026-11-28 · v01 · seed plan for a new project (start with `/gsd-new-project` and this file as input)
+2026-11-28 · v02 (fast-first on DCS4) · seed plan for a new project (start with `/gsd-new-project` and this file as input)
 
 ## 1\. Purpose
 
@@ -100,17 +100,19 @@ Pace: 1–2 concurrent requests with pauses; stop cleanly on 401 (session expire
 
 ## 6\. Phases
 
+**Approach (2026-11-28): fast first, generalize incrementally.** Most of the machinery already exists and works on DCS4 (GTM). KAS starts by running **on DCS4** with GTM's current tooling and environment: scripts are **copied** into KAS with minimal changes (paths and corpus from config, corpus DB instead of the GTM DB), never edited in place. Note5 is the development / driving machine for now. Generalization (refactor, remote GPU from other machines, generic connector contract, portability) comes in later phases, each only when needed.
+
 | # | Phase | Output | Done when |
 | --- | --- | --- | --- |
-| 0 | Scaffold | Repo, `CLAUDE.md` (English only, conventions above), `ARCHITECTURE.md`, `corpora/*.yaml` format, Python env on Note5 | `kas --help` runs on Note5 |
-| 1 | Core extract | `core/` from GTM `assimilate.py`, `db.py`, `repo.py` (generalized paths, corpus config) | Empty `learning` corpus created, registry + verify pass |
-| 2 | Media extract | `media/` from GTM `takeout_audio.py` (audio + frames), `transcribe.py`, `diarize.py`, `register.py`, `frames_repo.py` | A local MP4 → audio, transcript, frames, items, FTS hit |
-| 3 | Curseduca connector | `connectors/curseduca` (session reuse, lesson tree, video download) | Module 01 (6 lessons) fully processed end to end |
-| 4 | Label + search + access | `label/` engine + `course-auction` schema; `embed`; CLI + MCP (`search`, `cite`, `facts`, `lesson`) | CIM session can query "desocupação procedure" and get cited facts with `@mm:ss` |
-| 5 | GPU queue | `gpu/` single queue on DCS4, used by all corpora | Two corpora submit jobs; they run one at a time |
-| 6 | Full course | All modules, immersions, bonus | Registry counts match the courses page; verify pass |
-| 7 | GTM migration | `infonova` corpus onto KAS; GTM consumes via MCP/CLI | **Only after GTM's current transcribe/describe runs finish**; GTM renders unchanged |
-| 8 | APEX + others | New corpora as needed | Per project |
+| 1 | Bootstrap on DCS4 | KAS repo checked out on DCS4; machine config (corpus root e.g. `D:\KAS`, secrets dir); GTM Python env reused (no changes to GTM); GTM scripts copied into KAS with config-driven paths; `kas --help`, `kas doctor` | Empty `learning` corpus created on DCS4; copied scripts run against it |
+| 2 | First slice end to end | Minimal Curseduca fetch (token file, lesson tree, MP4 download) + copied audio/frames/transcribe/register | Smart Academy Module 01 (6 lessons) → transcripts, frames, items, FTS hit, `lesson.md` |
+| 3 | Labels, search, access | `course-auction` schema via adapted `describe.py`; `embed.py`; minimal citation contract (segment ids, ms times, quote check); CLI + MCP (`search`, `cite`, `facts`, `item`) | CIM can query "desocupação procedure" and get cited facts with `@mm:ss` |
+| 4 | Full first corpus | All modules, immersions (diarized), bonus | Counts match the courses page; verify pass; spot-checked citations |
+| 5 | Core generalization | Extract core (corpus context, ledger, migrations, kernels/executor) from the copied scripts; harden citation contract | Same corpus rebuilds identically on the generalized core |
+| 6 | Remote GPU + queue | Any machine (e.g. Note5) submits GPU work to a GPU host (e.g. DCS4); single queue across corpora | Two corpora submit jobs; they run one at a time; client sleep loses nothing |
+| 7 | Connectors & portability | Generic connector contract (Curseduca as first instance); runs on several machines by config only | Second machine runs KAS with only machine config changed |
+| 8 | GTM migration (next milestone) | `infonova` corpus onto KAS; GTM consumes via MCP/CLI | **Only after GTM's current transcribe/describe runs finish**; GTM renders unchanged |
+| 9 | APEX + others (next milestone) | New corpora as needed | Per project |
 
 ## 7\. Constraints and guards
 

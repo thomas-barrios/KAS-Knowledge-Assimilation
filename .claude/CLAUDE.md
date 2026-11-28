@@ -4,13 +4,13 @@
 
 **KAS — Knowledge Assimilation**
 
-One generic engine that turns any source (file stores, mailboxes, ERPs, ad platforms, course platforms, recordings) into a searchable, labeled, citable corpus. Sources plug in through connectors, labels come from schemas declared as data, and GPU-heavy work runs on remote GPU workers on any host set in machine config. Every project (e.g. GTM, CIM, APEX) consumes a corpus through CLI/MCP instead of building its own ingestion. Built for the user's own projects. Nothing source-, schema- or machine-specific is hardcoded; the first instances are examples: the Smart Academy course (via the Curseduca connector, labeled with the `course-auction` schema) becomes the `learning` corpus feeding CIM, with GPU work on DCS4.
+One generic engine that turns any source (file stores, mailboxes, ERPs, ad platforms, course platforms, recordings) into a searchable, labeled, citable corpus. Sources plug in through connectors, labels come from schemas declared as data, and GPU-heavy work runs on remote GPU workers on any host set in machine config. Every project (e.g. GTM, CIM, APEX) consumes a corpus through CLI/MCP instead of building its own ingestion. Built for the user's own projects. Nothing source-, schema- or machine-specific is hardcoded; the first instances are examples: the Smart Academy course (via the Curseduca connector, labeled with the `course-auction` schema) becomes the `learning` corpus feeding CIM, with GPU work on DCS4. Delivery is fast-first: v1 starts on DCS4 with GTM's working tooling copied into KAS, and generalization comes incrementally.
 
 **Core Value:** Every fact is citable back to its exact source — file, message, or video `@mm:ss` / frame — and assimilation runs idempotently, so reruns never duplicate or lose work.
 
 ### Constraints
 
-- **Disk:** Videos are kept, and the full course may approach Note5's 85 GB free — preflight free space before each bulk download; per-corpus root override allows moving video to another drive
+- **Disk:** Videos are kept (~40–50 GB+) — preflight free space on the corpus volume before each bulk download; per-corpus root override allows another drive
 - **GPU:** Client machines may have no GPU (Note5 has none) — ASR/diarization/labeling/embedding go to the configured GPU host (first: DCS4); one heavy GPU job at a time
 - **Privacy:** One DB + one repo per corpus; company and personal data never mix
 - **Secrets:** Only in the per-machine secrets dir, outside every repo and corpus folder; never printed, logged or committed; missing file = clear error, never a prompt

@@ -2,148 +2,124 @@
 
 ## Overview
 
-KAS is a generic assimilation engine. It goes from an empty repo to a first corpus assimilated at scale in seven phases. First comes a configurable scaffold. Next, an idempotent core store with the citation contract built into its schema. Then a media pipeline whose GPU work runs on remote GPU workers, and a read-only connector contract proven early by its first connector on a first slice of a source. Labeling, search and CLI/MCP access follow, so any consumer project can query cited facts. The GPU queue is then hardened for long unattended runs. The last phase assimilates the first corpus at scale and verifies it against an independent count and a hand-checked citation set.
-
-**Generic engine, cited examples:** Nothing source-, schema- or machine-specific is hardcoded; hosts, connectors, schemas and corpora come from config. The named systems below are first instances only: Note5 (first client), DCS4 RTX 4090 (first GPU host), Curseduca (first connector), the Smart Academy course (first source, `learning` corpus), `course-auction` (first label schema) and CIM (first consumer).
-
-**Numbering note:** GSD tooling treats `Phase 0` as a reserved placeholder, so the PLAN.md phases 0–6 are renumbered 1–7 here (GSD Phase N = PLAN.md Phase N−1). The order and scope follow the research structure. Remote GPU dispatch moves into Phase 3, and Phase 6 covers only queue hardening.
+Fast-first. KAS starts on the first run host (DCS4) with GTM's working tooling copied in and GTM's environment reused, and reaches a searchable, cited first corpus (`learning`, from the Smart Academy course via Curseduca) before any refactor. Phases 1–4 deliver that corpus: bootstrap, one module end to end, labels/search/access, then the whole course verified. Phases 5–7 generalize incrementally: extract the core from the copied scripts, add remote GPU dispatch from any client machine, then a generic connector contract and multi-machine portability. Named systems (Smart Academy, Curseduca, DCS4, CIM, `course-auction`) are first instances set in config, never hardcoded. GTM migration (`infonova`) and APEX are the next milestone (PLAN.md §6 phases 8–9) and are not in this roadmap.
 
 ## Phases
 
 **Phase Numbering:**
-
-*   Integer phases (1, 2, 3): Planned milestone work
-*   Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
+- Integer phases (1, 2, 3): Planned milestone work
+- Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-*   **Phase 1: Scaffold & Configuration** - Installable `kas` CLI with per-machine corpus/secrets/GPU-host resolution, corpus YAML, `kas doctor`, and a central redactor
-*   **Phase 2: Core Store & Citation Contract** - Per-corpus SQLite + SHA-256 repo with ledger-driven idempotency, `kas verify`, and segment-ID citations enforced at ingest
-*   **Phase 3: Media Pipeline & Remote GPU Workers** - Local media becomes audio, keyframes, a remotely transcribed transcript, FTS items and a Markdown document per item, with minimal single-job dispatch to the configured GPU host
-*   **Phase 4: Connectors** - One read-only, paced, resumable connector contract; first connector (Curseduca) processes a first slice of its source end to end
-*   **Phase 5: Label, Search & Access** - Schema-driven cited facts, hybrid search, and CLI + read-only MCP so any consumer gets cited answers at `@mm:ss`
-*   **Phase 6: GPU Queue Hardening** - Crash-, sleep- and multi-corpus-safe GPU queue with `kas gpu status`
-*   **Phase 7: First Corpus at Scale & Verification** - A whole source assimilated, multi-speaker recordings diarized, counts reconciled against an independent source, and hand-verified citations
+- [ ] **Phase 1: Bootstrap on DCS4** - KAS runs on the run host with GTM's env, machine config, copied scripts and an empty `learning` corpus
+- [ ] **Phase 2: First Slice End to End** - Module 01 (6 lessons) fetched, transcribed, framed, registered, searchable, with `lesson.md`
+- [ ] **Phase 3: Labels, Search and Access** - Cited facts, hybrid search, CLI + read-only MCP for consumer projects (first: CIM)
+- [ ] **Phase 4: Full First Corpus** - Whole Smart Academy course assimilated, diarized immersions, counts reconciled, verify pass
+- [ ] **Phase 5: Core Generalization** - Core and DB-free GPU kernels extracted from the copied scripts; corpus rebuilds identically; citation checks hardened
+- [ ] **Phase 6: Remote GPU and Queue** - Any client machine submits GPU jobs to the configured GPU host; one heavy job at a time across corpora
+- [ ] **Phase 7: Connectors and Portability** - Generic connector contract (Curseduca first); KAS runs on a second machine by machine config only
 
 ## Phase Details
 
-### Phase 1: Scaffold & Configuration
-
-**Goal**: User can install KAS on any machine, and every command resolves one consistent corpus, path, secrets and GPU-host context from flags, env, machine config or defaults, with no secret ever leaking  
-**Depends on**: Nothing (first phase)  
-**Requirements**: SETUP-01, SETUP-03, SETUP-04, SETUP-05, SETUP-06, SETUP-07  
+### Phase 1: Bootstrap on DCS4
+**Goal**: KAS runs on the first run host (DCS4) using GTM's existing Python environment, with per-machine config, copied GTM scripts that write only to KAS, and an empty `learning` corpus.
+**Depends on**: Nothing (first phase)
+**Requirements**: BOOT-01, BOOT-02, BOOT-03, BOOT-04, BOOT-05, BOOT-06, BOOT-07, BOOT-08
 **Success Criteria** (what must be TRUE):
-
-1.  On a CPU-only client (first: Note5), a `uv` install of the light base (no torch) succeeds and `kas --help` lists the commands
-2.  For any corpus declared in `corpora/<corpus>.yaml` (example: `corpora/learning.yaml`), user can see the resolved corpus root, secrets dir and GPU host with the source of each setting (flag, env, machine config, default), and a per-corpus root override in `~/.kas/config.yaml` takes effect
-3.  `kas doctor` reports config, free space on the corpus volume, secrets presence, ffmpeg and reachability of the GPU host set in machine config (first: DCS4), and refuses a network-drive corpus root
-4.  A missing secrets file fails with a clear error naming the expected path, never a prompt; seeded fake tokens never appear in logs, console output or captured ffmpeg output (redactor tests pass)
-
+  1. On DCS4, `kas --help` runs from the KAS checkout with GTM's Python environment, and GTM's env, code, DB and repo are unchanged afterwards
+  2. `kas corpus init learning` creates the corpus (own SQLite DB + SHA-256 blob repo) under the configured corpus root (e.g. `D:\KAS\learning`); the root follows flag > env > `~/.kas/config.yaml` > default, and a per-corpus override moves only that corpus
+  3. `kas doctor` shows where each config value came from, free space on the corpus volume, secrets presence, ffmpeg, CUDA and Ollama models; a missing secrets file is an error naming the expected path, never a prompt
+  4. Every copied GTM script is listed in the extraction log (source path, GTM commit/date) and runs against the empty `learning` corpus, reading paths from config and writing only to the KAS corpus
+  5. A planted test token never appears in log files, console output or ffmpeg output
 **Plans**: TBD
+**Research**: Unlikely (inspect GTM's env and scripts on DCS4; no external research)
 
-### Phase 2: Core Store & Citation Contract
-
-**Goal**: An empty corpus exists with an idempotent, self-verifying store, and the citation contract (segment IDs, integer ms, verified quotes) is enforced before any media or labels exist  
-**Depends on**: Phase 1  
-**Requirements**: CORE-01, CORE-02, CORE-03, CORE-04, CORE-05, CORE-06, CORE-07, CITE-01, CITE-02, CITE-03, CITE-04, CITE-05  
+### Phase 2: First Slice End to End
+**Goal**: The first slice of the first source (Smart Academy Module 01, 6 lessons) goes from the platform to registered, FTS-searchable transcripts with keyframes and a Markdown document per lesson, on DCS4.
+**Depends on**: Phase 1
+**Requirements**: FETCH-01, FETCH-02, FETCH-03, FETCH-04, FETCH-05, FETCH-06, MEDIA-01, MEDIA-02, MEDIA-03, MEDIA-05, MEDIA-06, SCALE-01
 **Success Criteria** (what must be TRUE):
-
-1.  `kas corpus init <corpus>` (example: `learning`) creates its own `kas.db` (WAL) and blob repo under the resolved root, and the source system and every run (with heartbeat and cursor) are recorded
-2.  Storing the same file twice keeps one physical copy. Rerunning a stage on unchanged input gives identical row counts. Changing a stage version or input reruns only that stage, and a second concurrent run is blocked by a lock
-3.  `kas verify` passes on the corpus and fails when a blob is corrupted or when ledger, outputs, durations, coverage or FTS disagree
-4.  With a fixture transcript stored as versioned segments (stable IDs, integer `start_ms`/`end_ms`), a fact that cites segment IDs gets its times from the system and is accepted. A fact with a non-verbatim quote, an unsupported number or an out-of-range span is stored `rejected` and hidden by default
-5.  A fact's frame resolves to the latest keyframe at or before `start_ms` within the stated tolerance (else none), and re-transcribing the item marks its facts `stale`
-
+  1. With a user-provided token file in the secrets dir, the Curseduca connector lists only courses shown on the user's courses page (class 43 never fetched), stages raw responses, and downloads Module 01's 6 videos, each accepted into the repo only after size, duration and SHA-256 checks
+  2. Removing or expiring the token stops the run cleanly with a resume hint; an interrupted download resumes; rerunning the slice adds no duplicate items, blobs or downloads, and every lesson ends in `processed`, `no_video`, `skipped_policy` or `failed`
+  3. Each Module 01 lesson has mono 16 kHz Opus audio, keyframes with `index.json`, and a faster-whisper large-v3 transcript with detected language, all registered as items in the `learning` DB
+  4. An FTS search for a phrase spoken in a Module 01 lesson returns that lesson's transcript
+  5. Each lesson has a `lesson.md` with its transcript and frames inline at their timestamps
 **Plans**: TBD
+**Research**: Likely (Curseduca session token capture and lifetime, BFF response shape, MP4 vs HLS download, Bunny signed-URL behaviour)
 
-### Phase 3: Media Pipeline & Remote GPU Workers
-
-**Goal**: A local video on the client becomes audio, keyframes, a transcript produced on a remote GPU worker, registered searchable items and a Markdown document, with GPU work dispatched to the host set in machine config without disturbing other workloads on that host  
-**Depends on**: Phase 2  
-**Requirements**: SETUP-02, MEDIA-01, MEDIA-02, MEDIA-03, MEDIA-05, MEDIA-06, MEDIA-07, GPU-01, GPU-02, GPU-03, GPU-04  
+### Phase 3: Labels, Search and Access
+**Goal**: A consumer project (first: CIM) can query the `learning` corpus and get labeled facts and search hits cited to item, `@mm:ss`, quote and frame.
+**Depends on**: Phase 2
+**Requirements**: CITE-01, CITE-02, CITE-03, LABEL-01, LABEL-02, LABEL-03, LABEL-04, LABEL-05, ACCESS-01, ACCESS-02, ACCESS-03
 **Success Criteria** (what must be TRUE):
-
-1.  A local MP4 on the client yields mono 16 kHz Opus audio (SHA-256, duration), keyframes with `index.json`, and a large-v3 transcript from the GPU worker set in machine config (first: DCS4) with language, language probability and quality flags. All of these are registered as items, and a spoken phrase returns an FTS hit
-2.  User can open the Markdown document for that video (example: `lesson.md` for a course lesson) and see the transcript with frames inline at their timestamps
-3.  Resubmitting an identical job returns the same result without recomputing; only audio and text cross the network, and the GPU host never opens `kas.db` or the repo
-4.  The GPU worker runs from its own venv and leaves the host's other environments untouched (on DCS4: derived from GTM's frozen environment). It runs one heavy job at a time, refuses work when CUDA is unavailable, a PAUSE flag is set or a foreign process holds the GPU (example: GTM), and records library/driver versions per job
-5.  The audio/video offset fixture and a synthetic multi-hour file pass through the pipeline with timestamps within the stated tolerance
-
-**Plans**: TBD  
-**Research**: Needed. Topics for the first GPU host (DCS4): environment freeze (GTM `pip freeze`, driver, Python minor, CUDA tag), interactive Scheduled Task worker, firewall/port test. Generic: pyannote in-memory decode, faster-whisper multi-window language detection. A transport spike in the first days decides HTTP gpud vs SMB-spool fallback.
-
-### Phase 4: Connectors
-
-**Goal**: Sources plug in through one read-only, paced, resumable connector contract, and the first connector (Curseduca, for the Smart Academy course) pulls a first slice of its source with the user's own session and processes it end to end  
-**Depends on**: Phase 2 (connector work can run in parallel with late Phase 3; the first-slice end-to-end criterion also needs Phase 3)  
-**Requirements**: CONN-01, CONN-02, CONN-03, CONN-04, CONN-05, CONN-06, CONN-07, SCALE-01  
-**Success Criteria** (what must be TRUE):
-
-1.  A source in corpus config names its connector and scope. The connector reads credentials from a file in the secrets dir, uses GET/HEAD only, never asks for a password, stages raw responses before parsing, and takes only in-scope items (example: Curseduca lists only the courses shown on the user's courses page, class 43 excluded)
-2.  A media download resumes after interruption and is accepted only after size, duration, decode and SHA-256 gates, and short free space stops cleanly before the item (example: Curseduca MP4 link with Range resume, HLS fallback)
-3.  Expired auth stops the run cleanly as `needs_auth` with a resume command, and a CDN 403 refreshes metadata once then stops. Requests stay within the connector's pacing (default 1–2 concurrent, jittered pauses), and tokens and signed URLs never appear in logs or stored files
-4.  Every item in the first slice ends in an explicit terminal state, and each item with video has audio, transcript, frames, items and a Markdown document (example: all 6 Smart Academy Module 01 lessons)
-
-**Plans**: TBD  
-**Research**: Needed. Topics: minimal connector contract shape (generalize further only when a second source needs it). For the first connector (Curseduca): token capture method and lifetime, BFF response shape, Bunny token and IP-binding behaviour, HLS vs MP4 spike on 3 lessons plus one immersion.
-
-### Phase 5: Label, Search & Access
-
-**Goal**: Any consumer project (first: CIM) can search a corpus and get verified, cited facts with `@mm:ss` through the CLI and a read-only MCP server  
-**Depends on**: Phase 3, Phase 4  
-**Requirements**: LABEL-01, LABEL-02, LABEL-03, LABEL-04, LABEL-05, ACCESS-01, ACCESS-02, ACCESS-03, ACCESS-04, ACCESS-05, ACCESS-06, GPU-07  
-**Success Criteria** (what must be TRUE):
-
-1.  User can label assimilated items with a YAML-declared schema (example: `course-auction`) on the local model it names (first: qwen3:14b), and every schema category comes out as cited facts. Invalid output retries once, then becomes `label_failed`. A multi-hour transcript is labeled in sections without truncation, and relabeling unchanged input does nothing
-2.  `kas search` returns hybrid FTS5 + bge-m3 results fused by RRF, where accented and unaccented queries both match and malformed queries do not error. Every hit carries the citation payload, and with the GPU worker unreachable the results come back FTS-only with an explicit degraded flag
-3.  `kas cite` returns an evidence bundle (transcript window, frame path, deep link at `@mm:ss`), and `kas facts`, `kas item` and `kas status` work
-4.  A consumer session (example: CIM) queries the per-corpus read-only MCP server (`search`, `cite`, `facts`, `item`, `outline`, `status`) and gets bounded, paginated UTF-8 responses, including for an accented query on Windows
-5.  `kas eval` runs the corpus's golden query set, and each golden query returns cited facts with `@mm:ss` (example: "desocupação procedure" on `learning`)
-
-**Plans**: TBD  
-**Research**: Needed. Topics: local label model for the first schema on Portuguese legal text (qwen3:14b vs successor), long-transcript sectioning and context window, MCP 2.x API details, bge-m3 `num_ctx`.
-
-### Phase 6: GPU Queue Hardening
-
-**Goal**: The remote GPU queue survives worker crashes, client sleep and multiple corpora, so long unattended runs never lose or duplicate jobs  
-**Depends on**: Phase 5  
-**Requirements**: GPU-05, GPU-06  
-**Success Criteria** (what must be TRUE):
-
-1.  Killing the worker mid-job and restarting it (including after a GPU host reboot) yields exactly one result for that job
-2.  The client sleeping or disconnecting mid-batch (example: the Note5 laptop) loses no jobs; results are collected when it reconnects
-3.  `kas gpu status` shows the queue and each job's state
-4.  Jobs submitted from two corpora run one at a time in FIFO/priority order
-
+  1. Labeling the slice with the `course-auction` schema (declared in a YAML file, local model) yields facts whose times are resolved from cited segment IDs (integer ms), with long transcripts labeled in sections; invalid output retries once, then the item is `label_failed`
+  2. A fact whose quote is not found in its cited segments is rejected and does not appear in default results
+  3. `kas search` returns hybrid FTS + vector hits for accented and unaccented queries, each with item, `@mm:ss`, quote and frame; `kas cite`, `kas facts`, `kas item` and `kas status` work on the corpus
+  4. From CIM, the read-only MCP server answers `search`, `cite`, `facts` and `item` with bounded UTF-8 responses and exposes no write tools
+  5. `kas eval` runs the corpus golden query set, and "desocupação procedure" returns cited facts at `@mm:ss`
 **Plans**: TBD
+**Research**: Likely (local label model on Portuguese legal text, sectioning vs context window, MCP Python SDK 2.x server API, bge-m3 context settings)
 
-### Phase 7: First Corpus at Scale & Verification
-
-**Goal**: A whole source is assimilated into its corpus, reconciled against an independent source of truth, and backed by citations proven by hand (first corpus: `learning`, the full Smart Academy course)  
-**Depends on**: Phase 4, Phase 5, Phase 6  
-**Requirements**: MEDIA-04, SCALE-02, SCALE-03, SCALE-04, SCALE-05  
+### Phase 4: Full First Corpus
+**Goal**: The whole first source (Smart Academy: 12 main modules, immersions 38 and 39, bonus modules) is assimilated into `learning`, reconciled against the user's courses page, and verified.
+**Depends on**: Phase 3
+**Requirements**: MEDIA-04, SCALE-02, SCALE-03, SCALE-04, SCALE-05
 **Success Criteria** (what must be TRUE):
+  1. All 12 main modules (~149 lessons), immersion classes 38 and 39, and ~20 bonus modules are fetched, transcribed, labeled, embedded and searchable, with videos kept
+  2. Immersion recordings are diarized and their transcripts show speaker turns
+  3. Item counts per module match the rendered courses page, and every item has a terminal state
+  4. `kas verify` passes on the full corpus (blob hashes, transcript coverage, FTS parity)
+  5. About 25 hand-picked citations play back at their `@mm:ss` and show the quoted content
+**Plans**: TBD
+**Research**: Maybe (immersion speaker counts, multi-hour memory and runtime, labeling of multi-hour transcripts)
 
-1.  Every in-scope item of the source is assimilated with originals kept, and free disk space is re-checked before each item (example: Smart Academy's 12 main modules (~149 lessons), Immersion classes 38 and 39, and ~20 bonus modules)
-2.  Recordings flagged as multi-speaker show a speaker on every transcript segment (example: immersion classes)
-3.  Registry counts match an independent source of truth, checked without the connector's API, and every item has a terminal state (example: the rendered courses page)
-4.  A hand-verified golden citation set plays back at the right `@mm:ss`, and low-confidence facts in schema-flagged categories appear in a review list (example: ~25 citations; legal/figure facts)
-5.  `kas verify` passes on the full corpus (example: `learning`)
+### Phase 5: Core Generalization
+**Goal**: The copied GTM scripts are replaced by an extracted KAS core and DB-free GPU kernels, and the `learning` corpus rebuilds identically on it with hardened citation checks.
+**Depends on**: Phase 4
+**Requirements**: GEN-01, GEN-02, GEN-06
+**Success Criteria** (what must be TRUE):
+  1. Rebuilding `learning` on the generalized core gives the same item, segment, fact and FTS counts and the same citations as the copied-script build
+  2. Rerunning a stage with unchanged inputs and version does no work; changing a stage version or input re-runs only the affected items
+  3. Transcribe, diarize, label and embed run as DB-free kernels through a local executor and produce the same outputs as before
+  4. A fact with numbers missing from its quote is rejected, a frame outside tolerance resolves to no frame, and re-transcribing an item marks its facts `stale`
+**Plans**: TBD
+**Research**: Unlikely (SQLite migrations, stage ledger and executor patterns are established)
 
-**Plans**: TBD  
-**Research**: Needed. Topics: speaker counts in multi-speaker recordings (example: immersions), multi-hour memory and time, map-reduce labeling at scale.
+### Phase 6: Remote GPU and Queue
+**Goal**: Any client machine (e.g. Note5) sends GPU-heavy jobs to the GPU host set in machine config (e.g. DCS4), which runs one heavy job at a time across corpora without colliding with GTM.
+**Depends on**: Phase 5
+**Requirements**: GEN-03, GEN-04
+**Success Criteria** (what must be TRUE):
+  1. From a client machine, transcribe, label and embed jobs for a corpus it owns run on the configured GPU host, and results land only in the owner machine's corpus DB
+  2. Submitting the same job twice yields one result and no duplicate GPU work
+  3. Jobs from two corpora run one at a time on the GPU host, and jobs wait while a PAUSE flag or a foreign GPU job (e.g. GTM) is active
+  4. Killing the worker mid-job or putting the client to sleep loses no work; resumed jobs finish with one result each
+**Plans**: TBD
+**Research**: Likely (HTTP service vs SMB spool transport, interactive-session GPU worker on Windows, LAN firewall, GPU guard against GTM jobs)
+
+### Phase 7: Connectors and Portability
+**Goal**: Sources plug in through one generic read-only connector contract chosen per source in corpus config, and KAS runs on another machine with only machine config changed.
+**Depends on**: Phase 6
+**Requirements**: GEN-05, GEN-07
+**Success Criteria** (what must be TRUE):
+  1. The Curseduca connector runs through the generic contract (credentials, scope allowlist, raw staging, pacing, auth-expiry stop, download gates, item states), selected in `corpora/learning.yaml`, and a `learning` fetch rerun changes nothing
+  2. A connector write call is a guard failure under the contract
+  3. On a second machine, KAS installs, `kas doctor` passes, and the user can search a corpus there with only `~/.kas/config.yaml` changed (no code or corpus-file edits)
+**Plans**: TBD
+**Research**: Unlikely (contract shape comes from the working Curseduca connector)
 
 ## Progress
 
-**Execution Order:**  
-Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 (Phase 4 can start once Phase 2 is done and run in parallel with late Phase 3)
+**Execution Order:**
+Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 
 | Phase | Plans Complete | Status | Completed |
-| --- | --- | --- | --- |
-| 1\. Scaffold & Configuration | 0/TBD | Not started | \- |
-| 2\. Core Store & Citation Contract | 0/TBD | Not started | \- |
-| 3\. Media Pipeline & Remote GPU Workers | 0/TBD | Not started | \- |
-| 4\. Connectors | 0/TBD | Not started | \- |
-| 5\. Label, Search & Access | 0/TBD | Not started | \- |
-| 6\. GPU Queue Hardening | 0/TBD | Not started | \- |
-| 7\. First Corpus at Scale & Verification | 0/TBD | Not started | \- |
+|-------|----------------|--------|-----------|
+| 1. Bootstrap on DCS4 | 0/TBD | Not started | - |
+| 2. First Slice End to End | 0/TBD | Not started | - |
+| 3. Labels, Search and Access | 0/TBD | Not started | - |
+| 4. Full First Corpus | 0/TBD | Not started | - |
+| 5. Core Generalization | 0/TBD | Not started | - |
+| 6. Remote GPU and Queue | 0/TBD | Not started | - |
+| 7. Connectors and Portability | 0/TBD | Not started | - |
