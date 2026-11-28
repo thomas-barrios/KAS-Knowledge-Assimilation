@@ -1,0 +1,60 @@
+# KAS - code and docs only. Corpus data lives outside the repo (CORPUS_ROOT, e.g. D:\KAS\learning).
+
+# Secrets (Curseduca token, cookies, env files)
+*.token
+*token*.txt
+*token*.json
+*secret*.txt
+*secret*.json
+*cookie*.txt
+*cookie*.json
+*credential*.json
+*.env
+.env*
+*.pem
+*.key
+secrets/
+
+# Media
+*.mp4
+*.mkv
+*.webm
+*.m3u8
+*.ts
+*.m4a
+*.mp3
+*.opus
+*.wav
+*.flac
+*.jpg
+*.jpeg
+*.png
+*.webp
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+*-wal
+*-shm
+
+# Corpus / run output if ever created inside the repo
+learning/
+corpus/
+runs/
+downloads/
+*.log
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Claude / editors
+.claude/settings.local.json
+.vscode/
+.idea/
