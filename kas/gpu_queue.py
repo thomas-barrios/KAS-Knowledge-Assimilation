@@ -388,7 +388,42 @@ def run_cli(stage, args, logname):
 
 def run_describe(mods):
     return run_cli("describe", ["describe_course.py", "--modules", ",".join(map(str, mods)), "--limit",
-                                str(DESCRIBE_N), "--parallel", "2", "--no-gpu-wait"], "gpu-describe.log")
+                                str(DESCRIBE_N), "--parallel", "1", "--no-gpu-wait"], "gpu-describe.log")
+    # parallel 1: parallel 2 returned empty fact lists for 11.4 (supervisor, 2026-11-29)
+
+
+def redo(refs):
+    """One-off under lock + gate: re-describe these refs (--redo), drop their facts: embed rows, re-embed them."""
+    wait_lock_free()
+    while not (acquire() and idle_gate(abort_on_busy=True)):
+        release()
+        idle_gate(checks=1)
+        wait_lock_free()
+    try:
+        return redo_locked(refs)
+    finally:
+        release()
+        stop_tunnel()
+
+
+def redo_locked(refs):
+    """The redo work; the caller holds gpu.lock and has passed the idle gate."""
+    if True:
+        rc = run_cli("describe-redo", ["describe_course.py", "--all", "--refs", ",".join(refs), "--redo", "--parallel",
+                                       "1", "--no-gpu-wait"], "gpu-describe.log")
+        if rc:
+            return rc
+        con = sqlite3.connect(DB_PATH, timeout=60)
+        try:
+            n = db_retry(lambda: con.execute("DELETE FROM embed WHERE model=? AND ref IN (%s)" % ",".join("?" * len(refs)),
+                                             [EMBED_MODEL] + [f"facts:{r}" for r in refs]).rowcount)
+            con.commit()
+        finally:
+            con.close()
+        log(f"REDO deleted {n} facts: embed rows for {' '.join(refs)}")
+        lst = CORPUS_ROOT / "gpu-redo-refs.log"
+        lst.write_text("\n".join(f"facts:{r}" for r in refs), encoding="utf-8")
+        return run_cli("embed-redo", ["embed.py", "--refs", str(lst), "--keep-alive", "5m"], "gpu-embed.log")
 
 
 def run_embed(mods):
@@ -460,7 +495,7 @@ def do_job(stage, payload, failed):
                 log(f"FAIL {stage} module {m}: no progress twice, left for the human")
 
 
-def run(once=False, idle_exit_min=120, stages=STAGES):
+def run(once=False, idle_exit_min=120, stages=STAGES, redo_refs=()):
     failed, empty_since = {}, None
     log(f"RUN start pid={os.getpid()} stages={','.join(stages)}")
     try:
@@ -491,7 +526,11 @@ def run(once=False, idle_exit_min=120, stages=STAGES):
                 continue
             try:
                 job = next_job(failed, stages) or job  # the manifest may have grown during the gate
-                do_job(*job, failed)
+                if redo_refs and job[0] in ("describe", "embed"):  # transcribe/diarize drained: redo first, once
+                    log(f"REDO {' '.join(redo_refs)} exit {redo_locked(list(redo_refs))}")
+                    redo_refs = ()
+                else:
+                    do_job(*job, failed)
             finally:
                 release()
             if once:
@@ -506,10 +545,15 @@ def main():
     ap.add_argument("--run", action="store_true")
     ap.add_argument("--once", action="store_true")
     ap.add_argument("--stages", default=",".join(STAGES), help="comma list of " + ",".join(STAGES))
+    ap.add_argument("--redo", help="comma list of refs to re-describe + re-embed once (e.g. item:19); with --run:"
+                    " done at the first describe/embed job, i.e. after transcribe/diarize drained")
     ap.add_argument("--idle-exit", type=int, default=120, help="minutes with no work before --run exits")
     a = ap.parse_args()
+    redo_refs = tuple(x for x in (a.redo or "").split(",") if x)
     if a.run:
-        return run(a.once, a.idle_exit, tuple(x for x in a.stages.split(",") if x))
+        return run(a.once, a.idle_exit, tuple(x for x in a.stages.split(",") if x), redo_refs)
+    if redo_refs:
+        return redo(list(redo_refs))
     s = status()
     h = lock_holder()
     print(f"transcribed={s['transcribed'][0]} of {s['transcribed'][1]}")
