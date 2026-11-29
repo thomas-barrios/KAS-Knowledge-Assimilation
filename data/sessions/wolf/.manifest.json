@@ -286,8 +286,8 @@
   ],
   "title": "KAS-supervisor-Sofia",
   "start": "2026-11-29T13:00:13.967Z",
-  "summary": "The video copy to DCS4 is nearly done: 175 of 200 GB, finishing around 19:50.",
-  "mtime": 1795990270709.2556
+  "summary": "All 282 videos are now on DCS4 (199.7 GB, finished 19:55), and robocopy reports 0 failures.",
+  "mtime": 1795993061994.0918
  },
  "b6918713-2dde-470e-82c2-146274169764": {
   "file": "2026-11-29-10-00-36---00-KAS-owner-Anny.md",
@@ -456,7 +456,7 @@
   "title": "KAS-monitor-Nina",
   "start": "2026-11-29T14:16:25.883Z",
   "summary": "The usage watch is still running and the level is still ok (5-hour window 2%, 7-day window 37%), so it had nothing to report and I sent no messages.",
-  "mtime": 1795988833771.1821
+  "mtime": 1795990586542
  },
  "61e09aa1-d203-4ea2-99fe-b8aea6be1401": {
   "file": "2026-11-29-11-29-20---00-KAS-check-Cora.md",
@@ -464,7 +464,7 @@
   "title": "KAS-check-Cora",
   "start": "2026-11-29T14:29:20.040Z",
   "summary": "The tester passed this lane 5 of 5 at a9e0abe, and the supervisor's own count matches mine.",
-  "mtime": 1795987755106
+  "mtime": 1795991355093
  },
  "77b1b310-0b13-4aba-860b-69bb111aaaf1": {
   "file": "2026-11-29-11-29-15---00-KAS-gpu-Gaia.md",
@@ -629,12 +629,26 @@
     "depth": 1,
     "short": "bjrifvvj7",
     "file": "2026-11-29-11-29-15---18-31-43-task-bjrifvvj7.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b6l8it5jw",
+    "depth": 1,
+    "short": "b6l8it5jw",
+    "file": "2026-11-29-11-29-15---19-02-17-task-b6l8it5jw.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bdtq5wiju",
+    "depth": 1,
+    "short": "bdtq5wiju",
+    "file": "2026-11-29-11-29-15---19-32-56-task-bdtq5wiju.txt"
    }
   ],
   "title": "KAS-gpu-Gaia",
   "start": "2026-11-29T14:29:15.624Z",
-  "summary": "No failures. 176 of 177 lessons are transcribed; the one new lesson goes in the next batch.",
-  "mtime": 1795989748190.4502
+  "summary": "Everything in the manifest is done: 180 of 180 lessons transcribed, and all 18 immersion recordings have speaker labels.",
+  "mtime": 1795993419586.3098
  },
  "fa433e3b-88cd-4132-855b-e80eabda66fd": {
   "file": "2026-11-29-11-29-15---00-KAS-media-Mila.md",
@@ -692,7 +706,7 @@
   "title": "KAS-media-Mila",
   "start": "2026-11-29T14:29:15.988Z",
   "summary": "imersao-turma39 is finished, and I've told the supervisor.",
-  "mtime": 1795987754718
+  "mtime": 1795991354719
  },
  "8e352f09-e1dd-4d81-b5c9-2d51886e25b3": {
   "file": "2026-11-29-14-05-56---00-KAS-verify-Vera.md",

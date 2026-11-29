@@ -1,6 +1,6 @@
-# Run status: KAS steps 2–5 · updated 2026-11-29 19:10 · supervisor KAS-supervisor-Sofia
+# Run status: KAS steps 2–5 · updated 2026-11-29 19:57 · supervisor KAS-supervisor-Sofia
 State: running unattended (user AFK) · 2 decisions open (fact check a/b/c/d; Dana's stuck prompt) · GPU transcribe+diarize keeps up · describe HELD · video copy slow
-Last: counts TOTAL video 282 · manifest 178 · transcribed 177 · described 11 · DCS4 copy 175 of 200 GB (about 10 MB/s, ETA 19:50) · 0 deletes · Note5 free 96 GB · 7d 37 %
+Last: VIDEO COPY DONE 19:55 (282 files, 199.7 GB, 0 failed) · manifest 180 · transcribed 179 · described 11 · 0 deletes (hash check needs Dana) · Note5 free 96 GB · 7d 37 %
 Budget: step 5: 3 of 24 pts spent (7d 34 → 37 %). run-watch shows each lane the account-wide delta, so the 3-pt lanes (Mila) show 'budget reached'; that's a measurement artifact, not a stop
 
 | Lane / job | State | Heartbeat | Done when |
@@ -11,7 +11,7 @@ Budget: step 5: 3 of 24 pts spent (7d 34 → 37 %). run-watch shows each lane th
 | media-Mila (step 5 media) · KAS-media-Mila | turma39 DONE 17:48 (manifest 166) · loop 11872 on bonus since 17:48, then outros · manifest owner | 17:49 | turma39 + bonus + outros done |
 | check-Cora (step 5 acceptance) · KAS-check-Cora | DONE 5796b46 · tester 5/5 PASS · idle until the final audit | 11:40 | counts --strict exits 0, cite --n 10 |
 | verify-Vera (S4-01 option B) · KAS-verify-Vera | BLOCKED f11991f: 2 rounds, 11 facts dropped (112 → 101), but the known distorted fact item:22 was judged 'supported' both times · S4B-02/03/04 pass · goes to you · lock free | 14:56 | known bad fact dropped (FAIL), ≥ 3 facts per 362 lesson, query still passes |
-| store-Dana (videos → DCS4) · KAS-store-Dana | ⚠ WAITING on a prompt since about 14:00 · robocopy 15080: 175 of 200 GB, ETA 19:50 · DCS4 media now turma38 only (bonus/outros moved back to Mila) · 0 deletes · handoff missing | 15:22 | verify 282/282, mp4 282 via symlink, Note5 C: ≥ 250 GB |
+| store-Dana (videos → DCS4) · KAS-store-Dana | ⚠ WAITING on a prompt since about 14:00 · copy DONE 19:55 (282/282, 0 failed) · next: SHA-256 verify, turma38 media on DCS4, cutover · 0 deletes | 19:57 | verify 282/282, mp4 282 via symlink, Note5 C: ≥ 250 GB |
 | monitor-Nina · KAS-monitor-Nina | usage watch every 15 min (level ok) | 11:51 | until told to stop |
 | tester-Tania (subagent) | Lara: plans 6/6, final 6/7 (S4-06 FAIL → round 2) · Cora 5/5 · next: Lara round 2 re-test | 11:51 | per plan |
 
@@ -33,7 +33,7 @@ Budget: step 5: 3 of 24 pts spent (7d 34 → 37 %). run-watch shows each lane th
 | Step 5 GPU 02 diarize immersions | Gaia | 14:06 | follows media | done for current media (12 of 12), tester 4/4 |
 | Step 5 GPU 03 describe + embed full course | Gaia | after Vera's check is wired in + 01 drains | est. 19:00–20:00 (describe + verify at parallel 1) | queued (option B) |
 | Step 4 option B fact check (verify_facts.py) | Vera | 14:11 | est. 15:00 | running |
-| Videos → DCS4 copy + verify | Dana | 14:11 | est. 19:50 | running (175 of 200 GB) |
+| Videos → DCS4 copy + verify | Dana | 14:11 | 19:55 | copy done (282/282); hash check waits for Dana |
 | Media on DCS4 CPU (turma38 only) | Dana | when she's unblocked | — | blocked (prompt) |
 | Media bonus + outros on Note5 | Mila | 17:48 | est. 22:30 (74 GB at about 0.27 GB/min) | running |
 | Cutover: verified deletes on Note5 + symlink | Dana | after Mila stops + verify | est. 16:30 | queued |
@@ -43,7 +43,7 @@ Budget: step 5: 3 of 24 pts spent (7d 34 → 37 %). run-watch shows each lane th
 
 ## Needs the user
 
-- **store-Dana looks stuck on a prompt in her terminal tab (KAS-store-Dana).** She hasn't answered since 13:55. Please check that window and approve or answer. Her robocopy runs meanwhile, but slowly (10 MB/s with /Z), so the video move takes about 4.5 h unless she switches to /J.
+- **store-Dana is stuck on a prompt in her terminal tab (KAS-store-Dana), since about 14:00.** The copy has finished (282/282). The hash check, turma38 media and the Note5 deletes all wait for her. If her prompt can't be answered, say "fresh store lane" and I'll start a new one from the same brief. She hasn't answered since 13:55. Please check that window and approve or answer. Her robocopy runs meanwhile, but slowly (10 MB/s with /Z), so the video move takes about 4.5 h unless she switches to /J.
 - **TEST-LOOSENED `3b4760f`:** flagged with -0 asserts and +0 skips; a new test was added and nothing was removed. Reply "ack 3b4760f" to clear it.
 
 - **Storage: you chose to centralize on DCS4.** store-Dana copies the videos, verifies each by SHA-256, and only then deletes the Note5 copy (logged), replacing the folder with a symlink. kas.db and the small media stay on Note5 (SQLite over a network share isn't safe). DCS4 C: is its system drive: 350 GB free, about 160 GB left after the videos. Say stop if you'd rather not use DCS4 C:. Deletes start only after Mila stops and all 282 match.
