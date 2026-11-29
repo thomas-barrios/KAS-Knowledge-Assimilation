@@ -18,6 +18,7 @@ import re
 import statistics
 import sys
 import time
+import unicodedata
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
@@ -41,6 +42,10 @@ SYSTEM = (
     "cite uma lei ou artigo só se o número aparece no texto.\n"
     "- Cada linha da transcrição começa com [mm:ss]. Em cada fato, t = o [mm:ss] exato da linha de onde o fato vem "
     "(copie um carimbo que existe no texto).\n"
+    "- Em cada fato, quote = trecho literal de 4 a 15 palavras copiado dessa linha, sem mudar nenhuma palavra. "
+    "Fato sem trecho literal que o comprove não entra.\n"
+    "- Não acrescente nada que a aula não diz: nenhum item de checklist, passo de procedimento, prazo ou conselho "
+    "que não seja falado na aula, mesmo que seja comum no assunto. Não generalize nem exagere o que foi dito.\n"
     "- summary: 2 a 4 frases curtas sobre o que a aula ensina.\n"
     "- key_points: até 5 itens curtos.\n"
     "- facts, por categoria (listas vazias se não houver):\n"
@@ -51,7 +56,8 @@ SYSTEM = (
     "- Cada fato é uma frase completa e autoexplicativa, sem repetir outro fato.\n"
 )
 
-FACT = {"type": "object", "properties": {"text": {"type": "string"}, "t": {"type": "string"}}, "required": ["text", "t"]}
+FACT = {"type": "object", "properties": {"text": {"type": "string"}, "t": {"type": "string"}, "quote": {"type": "string"}},
+        "required": ["text", "t", "quote"]}
 SCHEMA = {
     "type": "object",
     "properties": {
@@ -67,6 +73,32 @@ SCHEMA = {
 def secs(t):
     m = re.match(r"^\s*\[?(\d+):(\d\d)", t or "")
     return int(m.group(1)) * 60 + int(m.group(2)) if m else None
+
+
+QUOTE_WINDOW = 60   # a fact's quote must be in the transcript within +-60 s of its t
+QUOTE_MIN_WORDS = 3
+
+
+def fold(s):
+    """Accent- and case-folded words, single spaces (quote matching)."""
+    s = "".join(c for c in unicodedata.normalize("NFD", s or "") if unicodedata.category(c) != "Mn").lower()
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", s).split())
+
+
+def quote_stamp(part, s, quote):
+    """Stamp (seconds) of the line where `quote` starts, searching the lines within +-QUOTE_WINDOW of s; None if absent."""
+    q = fold(quote)
+    if len(q.split()) < QUOTE_MIN_WORDS:
+        return None
+    joined, starts = "", []
+    for x, line in part:
+        if abs(x - s) <= QUOTE_WINDOW:
+            starts.append((len(joined), x))
+            joined += fold(STAMP.sub("", line)) + " "
+    i = joined.find(q)
+    if i < 0:
+        return None
+    return max(x for off, x in starts if off <= i)
 
 
 def mmss(s):
@@ -126,26 +158,30 @@ def label_part(title, part, model):
     stamps = sorted({s for s, _ in part})
     user = f"Aula: {title}\n\nTranscrição:\n" + "\n".join(l for _, l in part) + "\n\nExtraia o JSON pedido."
     out, res = chat_json(model, SYSTEM, user, SCHEMA, num_ctx=12288, keep_alive=KEEP_ALIVE)
-    facts, bad = {c: [] for c in CATEGORIES}, 0
+    facts, bad = {c: [] for c in CATEGORIES}, {"t": 0, "quote": 0}
     for c in CATEGORIES:
         for f in (out.get("facts") or {}).get(c) or []:
             text, s = STAMP.sub("", (f.get("text") or "").strip()).strip(), secs(f.get("t"))
             if not text:
                 continue
             if s is None or s < stamps[0] or s > stamps[-1]:
-                bad += 1  # a t outside this part's stamps cannot be cited: drop the fact
+                bad["t"] += 1  # a t outside this part's stamps cannot be cited: drop the fact
                 continue
-            s = max(x for x in stamps if x <= s)  # snap to the stamp of the line it falls in
-            facts[c].append({"text": text, "lesson": title, "t": mmss(s)})
+            q = quote_stamp(part, s, f.get("quote") or "")
+            if q is None:
+                bad["quote"] += 1  # no verbatim quote within +-60 s of t: ungrounded, drop
+                continue
+            # t = the line where the quote starts (fixes drift inside the window)
+            facts[c].append({"text": text, "lesson": title, "t": mmss(q), "quote": (f.get("quote") or "").strip()})
     return out, facts, bad, res
 
 
 def describe_lesson(ref, title, text, model):
     t0 = time.time()
-    summaries, points, merged, bad, seen = [], [], {c: [] for c in CATEGORIES}, 0, set()
+    summaries, points, merged, bad, seen = [], [], {c: [] for c in CATEGORIES}, {"t": 0, "quote": 0}, set()
     for part in parts(clean_lines(text)):
         out, facts, b, _ = label_part(title, part, model)
-        bad += b
+        bad = {k: bad[k] + b[k] for k in bad}
         summaries.append((out.get("summary") or "").strip())
         points += [p for p in out.get("key_points") or [] if p and p not in points]
         for c in CATEGORIES:
@@ -189,7 +225,7 @@ def cmd_describe(con, a):
     if not a.no_gpu_wait:
         gpu_wait()
     run = Run(con, "4-describe-course", f"{len(jobs)} lessons, {a.model}")
-    lat = []
+    lat, drops = [], {"t": 0, "quote": 0}
     with ThreadPoolExecutor(max_workers=max(1, min(a.parallel, MAX_PARALLEL))) as ex:
         futs = [ex.submit(describe_lesson, ref, title, text, a.model) for ref, title, text in jobs]
         for f in as_completed(futs):
@@ -206,9 +242,11 @@ def cmd_describe(con, a):
             con.commit()
             lat.append(s)
             run.beat(done=1)
-            print(f"{ref} {n} facts, {bad} dropped (t outside lesson), {s:.0f}s", flush=True)
-    run.end(f"{len(lat)} done, {run.failed} failed, p50 {statistics.median(lat) if lat else 0:.0f}s")
-    print(f"described {len(lat)}, failed {run.failed}")
+            drops = {k: drops[k] + bad[k] for k in drops}
+            print(f"{ref} {n} facts, dropped {bad['t']} (t outside lesson) + {bad['quote']} (quote not in transcript "
+                  f"+-{QUOTE_WINDOW} s), {s:.0f}s", flush=True)
+    run.end(f"{len(lat)} done, {run.failed} failed, dropped {drops}, p50 {statistics.median(lat) if lat else 0:.0f}s")
+    print(f"described {len(lat)}, failed {run.failed}, dropped_t={drops['t']} dropped_quote={drops['quote']}")
 
 
 def cmd_stats(con, a):
