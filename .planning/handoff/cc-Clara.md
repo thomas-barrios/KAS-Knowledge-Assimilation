@@ -1,7 +1,8 @@
 # Handoff: cc-Clara
 
-Updated: 2026-11-29 10:16 · state: running (2 detached jobs) · last commit: 264cce8 feat: step 3 pipeline
-Brief: none (attended session `kas-knowledge-assimilation-60`, steps from `PLAN.md`)
+Updated: 2026-11-29 10:18 · state: running (2 detached jobs) · last commit: 264cce8 feat: step 3 pipeline
+Brief: none (attended session `kas-knowledge-assimilation-60`, steps from `PLAN.md`). That session is CLOSED;
+Supervisor-Sofia owns the run. The user resumes or starts a worker lane from this file.
 
 ## Progress
 

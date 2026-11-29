@@ -161,27 +161,34 @@
     "depth": 1,
     "short": "bmqj7s4ec",
     "file": "2026-11-29-08-30-16---09-46-06-task-bmqj7s4ec.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bzc3i1re5",
+    "depth": 1,
+    "short": "bzc3i1re5",
+    "file": "2026-11-29-08-30-16---09-46-40-task-bzc3i1re5.txt"
    }
   ],
   "title": "Claude in Chrome browser automation",
   "start": "2026-11-29T11:30:16.730Z",
-  "summary": "The full-course download is still running: no lesson has failed so far, and it hasn't finished Módulos 00–11 yet.",
-  "mtime": 1795956893661.705
+  "summary": "The transcription job (pid 23192) is still waiting for DCS4's GPU to go idle.",
+  "mtime": 1795958205916.7563
  },
  "c60b0f73-eb04-4d34-85bd-68be87174aeb": {
-  "file": "2026-11-29-10-00-13---00-Supervisor-Sofia-browser-automation.md",
+  "file": "2026-11-29-10-00-13---00-Supervisor-Sofia.md",
   "comps": [],
-  "title": "Supervisor Sofia browser automation",
+  "title": "Supervisor-Sofia",
   "start": "2026-11-29T13:00:13.967Z",
-  "summary": "I couldn't open the grid; the dry run opened nothing.",
-  "mtime": 1795957652680.3516
+  "summary": "I've taken over watching Clara's two jobs on Note5, and both are running fine.",
+  "mtime": 1795958158752.0884
  },
  "b6918713-2dde-470e-82c2-146274169764": {
-  "file": "2026-11-29-10-00-36---00-Claude-in-Chrome-browser-automation.md",
+  "file": "2026-11-29-10-00-36---00-Owner-Anny.md",
   "comps": [],
-  "title": "Claude in Chrome browser automation",
+  "title": "Owner-Anny",
   "start": "2026-11-29T13:00:36.094Z",
   "summary": "As owner-Anny, I can't give you a run status yet, because KAS has no status board.",
-  "mtime": 1795957261530.609
+  "mtime": 1795957663225.3374
  }
 }
