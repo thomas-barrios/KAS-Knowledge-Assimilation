@@ -1,0 +1,3 @@
+3284
+2026-11-29 14:27:07 RUN start pid=3284 stages=transcribe,diarize
+2026-11-29 14:27:07 WAIT lock held by verify-Vera pid 20532

@@ -256,25 +256,32 @@
     "file": "2026-11-29-10-00-13---14-07-07-task-bv7q9ff9m.txt"
    },
    {
+    "kind": "agent",
+    "key": "a80996bb9e633894e",
+    "depth": 1,
+    "short": "tester",
+    "file": "2026-11-29-10-00-13---15-05-21---00-agent-tester.md"
+   },
+   {
     "kind": "task",
     "key": "bcdyaxmzw",
-    "depth": 1,
+    "depth": 2,
     "short": "bcdyaxmzw",
-    "file": "2026-11-29-10-00-13---14-18-20-task-bcdyaxmzw.txt"
+    "file": "2026-11-29-10-00-13---15-05-21---15-05-26-task-bcdyaxmzw.txt"
    }
   ],
   "title": "KAS-supervisor-Sofia",
   "start": "2026-11-29T13:00:13.967Z",
-  "summary": "Both of your decisions are in motion, and your acks are recorded.",
-  "mtime": 1795972727178.8652
+  "summary": "Tania passed all 4 checks on Gaia's work: transcription, speaker labels, the GPU lock, and no overlapping GPU jobs between lanes.",
+  "mtime": 1795975808856.2117
  },
  "b6918713-2dde-470e-82c2-146274169764": {
   "file": "2026-11-29-10-00-36---00-KAS-owner-Anny.md",
   "comps": [],
   "title": "KAS-owner-Anny",
   "start": "2026-11-29T13:00:36.094Z",
-  "summary": "I deleted the Gantt page.",
-  "mtime": 1795972626615.9395
+  "summary": "Three things are waiting on you.",
+  "mtime": 1795974997224.2703
  },
  "8d054c75-6a0b-4d66-98ea-246e43f9ab2d": {
   "file": "2026-11-29-10-57-55---00-You-are-session-KAS-label-Lara-(lane-label-Lara-of-project-KAS,-C--Projects-KAS-.md",
@@ -427,15 +434,15 @@
   "title": "KAS-label-Lara lane coordination",
   "start": "2026-11-29T14:07:22.492Z",
   "summary": "That was the last of my old monitors expiring; nothing left running.",
-  "mtime": 1795972041260
+  "mtime": 1795975641342
  },
  "0b7dc2a9-bddf-47bb-b621-a48fe8b5008d": {
   "file": "2026-11-29-11-16-25---00-KAS-monitor-Nina.md",
   "comps": [],
   "title": "KAS-monitor-Nina",
   "start": "2026-11-29T14:16:25.883Z",
-  "summary": "The usage watch is still running normally and the usage level never left ok, so it had nothing to report and I sent no messages.",
-  "mtime": 1795972584502
+  "summary": "The usage watch is still running and the level is still ok (5-hour window 7%, 7-day window 36%), so it had nothing to report and I sent no messages.",
+  "mtime": 1795974614555.647
  },
  "61e09aa1-d203-4ea2-99fe-b8aea6be1401": {
   "file": "2026-11-29-11-29-20---00-KAS-check-Cora.md",
@@ -443,7 +450,7 @@
   "title": "KAS-check-Cora",
   "start": "2026-11-29T14:29:20.040Z",
   "summary": "The tester passed this lane 5 of 5 at a9e0abe, and the supervisor's own count matches mine.",
-  "mtime": 1795969753495
+  "mtime": 1795973353488
  },
  "77b1b310-0b13-4aba-860b-69bb111aaaf1": {
   "file": "2026-11-29-11-29-15---00-KAS-gpu-Gaia.md",
@@ -538,12 +545,33 @@
     "depth": 1,
     "short": "b9sncnw84",
     "file": "2026-11-29-11-29-15---14-04-12-task-b9sncnw84.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b7innynue",
+    "depth": 1,
+    "short": "b7innynue",
+    "file": "2026-11-29-11-29-15---14-26-59-task-b7innynue.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bnzy1d8ke",
+    "depth": 1,
+    "short": "bnzy1d8ke",
+    "file": "2026-11-29-11-29-15---14-27-32-task-bnzy1d8ke.txt"
+   },
+   {
+    "kind": "task",
+    "key": "benlvunhk",
+    "depth": 1,
+    "short": "benlvunhk",
+    "file": "2026-11-29-11-29-15---14-58-04-task-benlvunhk.txt"
    }
   ],
   "title": "KAS-gpu-Gaia",
   "start": "2026-11-29T14:29:15.624Z",
-  "summary": "The queue restarted as PID 17116 with only transcription and speaker labelling.",
-  "mtime": 1795972731363.358
+  "summary": "Plan 03 (labeled facts and embeddings) stays on hold until you choose how fact quality is fixed.",
+  "mtime": 1795975584307.1057
  },
  "fa433e3b-88cd-4132-855b-e80eabda66fd": {
   "file": "2026-11-29-11-29-15---00-KAS-media-Mila.md",
@@ -593,8 +621,8 @@
   ],
   "title": "KAS-media-Mila",
   "start": "2026-11-29T14:29:15.988Z",
-  "summary": "I've stopped the media loop, so turma38, bonus and outros won't run on this laptop.",
-  "mtime": 1795972383326.1196
+  "summary": "The last turma39 media process is still running.",
+  "mtime": 1795975914106.8572
  },
  "8e352f09-e1dd-4d81-b5c9-2d51886e25b3": {
   "file": "2026-11-29-14-05-56---00-KAS-verify-Vera.md",
@@ -605,12 +633,33 @@
     "depth": 1,
     "short": "b7rffbqd4",
     "file": "2026-11-29-14-05-56---14-16-43-task-b7rffbqd4.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bcyzp02kh",
+    "depth": 1,
+    "short": "bcyzp02kh",
+    "file": "2026-11-29-14-05-56---14-17-26-task-bcyzp02kh.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bfncdww1e",
+    "depth": 1,
+    "short": "bfncdww1e",
+    "file": "2026-11-29-14-05-56---14-33-34-task-bfncdww1e.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b4h1uwegf",
+    "depth": 1,
+    "short": "b4h1uwegf",
+    "file": "2026-11-29-14-05-56---14-33-54-task-b4h1uwegf.txt"
    }
   ],
   "title": "KAS-verify-Vera",
   "start": "2026-11-29T17:05:56.658Z",
-  "summary": "It's waiting for Gaia to free the lock.",
-  "mtime": 1795972671037.8303
+  "summary": "Sofia has put the bad-fact decision on the board for you and recommends option (a), the fixed negation rule.",
+  "mtime": 1795975534954
  },
  "a2315f27-5e92-4d82-abc0-d8f0fff19e6f": {
   "file": "2026-11-29-14-08-47---00-KAS-store-Dana.md",
@@ -626,6 +675,6 @@
   "title": "KAS-store-Dana",
   "start": "2026-11-29T17:08:47.899Z",
   "summary": "Copy running (robocopy PID 15080).",
-  "mtime": 1795972480327.2656
+  "mtime": 1795975710350
  }
 }

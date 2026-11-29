@@ -1,0 +1,23 @@
+2026-11-29 14:37:43 LOCK taken by verify-Vera pid 23288
+2026-11-29 14:41:50 TUNNEL 127.0.0.1:11438 -> dcs4 (pid 3100)
+2026-11-29 14:41:50 START 11 lessons, qwen3:14b, parallel 1, redo=True
+2026-11-29 14:42:21 item:1 verified=13 kept=13 dropped=0 unverified=0
+2026-11-29 14:42:31 item:4 verified=8 kept=8 dropped=0 unverified=0
+2026-11-29 14:42:43 item:7 verified=10 kept=9 dropped=1 unverified=0
+2026-11-29 14:42:47 item:10 verified=3 kept=3 dropped=0 unverified=0
+2026-11-29 14:42:53 item:13 verified=5 kept=5 dropped=0 unverified=0
+2026-11-29 14:43:11 item:16 verified=13 kept=12 dropped=1 unverified=0
+2026-11-29 14:43:18 item:22 verified=6 kept=6 dropped=0 unverified=0
+2026-11-29 14:43:40 item:25 verified=21 kept=20 dropped=1 unverified=0
+2026-11-29 14:43:57 item:28 verified=14 kept=14 dropped=0 unverified=0
+2026-11-29 14:44:11 item:31 verified=11 kept=11 dropped=0 unverified=0
+2026-11-29 14:44:11 verified=104 kept=101 dropped=3 unverified=0 changed=item:7,item:16,item:25 in 141s
+2026-11-29 14:44:11 EMBED deleted 44 stale rows of facts:item:7 facts:item:16 facts:item:25
+2026-11-29 14:44:21 EMBED exit 0 (log verify-embed.log)
+2026-11-29 14:44:21 LOCK released
+2026-11-29 14:44:21 TUNNEL stopped
+2026-11-29 14:50:08 LOCK taken by verify-Vera pid 12480
+2026-11-29 14:54:15 TUNNEL 127.0.0.1:11438 -> dcs4 (pid 24068)
+2026-11-29 14:54:23 LOCK released
+
+[killed]

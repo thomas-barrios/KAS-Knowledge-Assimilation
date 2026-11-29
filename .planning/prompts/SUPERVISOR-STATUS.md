@@ -1,17 +1,17 @@
-# Run status: KAS steps 2–5 · updated 2026-11-29 14:12 · supervisor KAS-supervisor-Sofia
+# Run status: KAS steps 2–5 · updated 2026-11-29 14:56 · supervisor KAS-supervisor-Sofia
 State: running unattended (user AFK) · fetch DONE · step 4 fact check B being built (Vera) · videos moving to DCS4 (Dana) · Mila finishing turma39 · GPU transcribe running, describe held
-Last: counts TOTAL video 282 · manifest 157 · transcribed 152 · registered/md 138 · described 11 · GPU caught up with media (waits for Mila) · 7d 36 %
+Last: counts TOTAL video 282 · manifest/transcribed 160 · diarized 7–8 of 11 · described 11 · DCS4 copy 21 GB of about 190 (10 MB/s) · Note5 free 96 GB · 7d 36 %
 Budget: step 4 (Lara) 2 of 12, closed · step 5 now 24 pts (Gaia 10, Mila 3, Cora 2, Vera 5, Dana 4), about 2 spent, start 7d 34 %
 
 | Lane / job | State | Heartbeat | Done when |
 | --- | --- | --- | --- |
 | fetch PID 17244 | DONE 12:37: 285 lesson.json, 282 mp4 = 282 video lessons, 0 FAILED | 12:37 | done |
 | label-Lara (step 4) · kas-knowledge-assimilation-84 | CLOSED b720ecf: final round 2 = 6/7, quotes 112/112 grounded; S4-01 OPEN (see Needs the user); 11.4 has 0 facts → Gaia relabels at parallel 1 | 11:57 | done except the open item |
-| gpu-Gaia (step 5 GPU queue) · KAS-gpu-Gaia | transcribe + diarize running; describe/embed OFF until Vera's check is tested and added as a stage | 14:11 | all transcribed, diarized, verified, described, embedded |
+| gpu-Gaia (step 5 GPU queue) · KAS-gpu-Gaia | PID 3284, transcribe + diarize only (re-embed fix 3b4760f, 120 s lock gap after each batch) · 159/159 transcribed · plans 01+02 DONE 3b4760f (160/160 transcribed, 12/12 diarized), tester 4/4 PASS · plan 03 HELD for your fact-check decision | 14:20 | all transcribed, diarized, verified, described, embedded |
 | media-Mila (step 5 media) · KAS-media-Mila | loop stopped 14:1x · last child PID 23972 finishing turma39 (about 9 lessons, 1.5–2.5 h), then idle; Dana takes the manifest after that | 14:12 | turma39 done |
 | check-Cora (step 5 acceptance) · KAS-check-Cora | DONE 5796b46 · tester 5/5 PASS · idle until the final audit | 11:40 | counts --strict exits 0, cite --n 10 |
-| verify-Vera (S4-01 option B) · KAS-verify-Vera | GO 14:11 · plan 01: verify_facts.py (2nd model pass, keeps only supported facts) + run on 362/371 | 14:11 | known bad fact dropped, ≥ 3 facts per 362 lesson, query still passes |
-| store-Dana (videos → DCS4) · KAS-store-Dana | GO 14:11 · plan 01: robocopy 282 videos + SHA-256 verify, media for turma38/bonus/outros on DCS4's CPU · plan 02: cutover after Mila stops (verified deletes, symlink) | 14:11 | verify 282/282, mp4 282 via symlink, Note5 C: ≥ 250 GB |
+| verify-Vera (S4-01 option B) · KAS-verify-Vera | BLOCKED f11991f: 2 rounds, 11 facts dropped (112 → 101), but the known distorted fact item:22 was judged 'supported' both times · S4B-02/03/04 pass · goes to you · lock free | 14:56 | known bad fact dropped (FAIL), ≥ 3 facts per 362 lesson, query still passes |
+| store-Dana (videos → DCS4) · KAS-store-Dana | ⚠ session WAITING (probably a permission prompt) · robocopy PID 15080: 21 GB on DCS4, 10 MB/s, about 4.5 h left · 0 deletes · handoff missing | 14:54 | verify 282/282, mp4 282 via symlink, Note5 C: ≥ 250 GB |
 | monitor-Nina · KAS-monitor-Nina | usage watch every 15 min (level ok) | 11:51 | until told to stop |
 | tester-Tania (subagent) | Lara: plans 6/6, final 6/7 (S4-06 FAIL → round 2) · Cora 5/5 · next: Lara round 2 re-test | 11:51 | per plan |
 
@@ -29,11 +29,11 @@ Budget: step 4 (Lara) 2 of 12, closed · step 5 now 24 pts (Gaia 10, Mila 3, Cor
 | Step 4 plan 03 embed + query | Lara | 11:27 | 11:35 | done, final 6/7 |
 | Step 4 round 2 grounding fix + redo 362/371 | Lara | 11:36 | 11:57 | done 6/7, 1 item OPEN for the user |
 | Step 5 media for all slugs | Mila | 11:30 | turma39 by about 15:00, the rest on DCS4 (Dana) | running |
-| Step 5 GPU 01 transcribe queue | Gaia | 12:00 | follows media, est. 17:00 | running (152 done, waits for media) |
-| Step 5 GPU 02 diarize immersions | Gaia | interleaved with 01 | est. +1 h | queued |
+| Step 5 GPU 01 transcribe queue | Gaia | 12:00 | follows media, est. 17:00 | running (159 done, waits for media) |
+| Step 5 GPU 02 diarize immersions | Gaia | 14:06 | follows media | done for current media (12 of 12), tester 4/4 |
 | Step 5 GPU 03 describe + embed full course | Gaia | after Vera's check is wired in + 01 drains | est. 19:00–20:00 (describe + verify at parallel 1) | queued (option B) |
 | Step 4 option B fact check (verify_facts.py) | Vera | 14:11 | est. 15:00 | running |
-| Videos → DCS4 copy + verify | Dana | 14:11 | est. 15:00 | running |
+| Videos → DCS4 copy + verify | Dana | 14:11 | est. 19:00 at 10 MB/s | running (21 GB) |
 | Media on DCS4 CPU (turma38, bonus, outros) | Dana | after copy | est. 15:30–16:30 | queued |
 | Cutover: verified deletes on Note5 + symlink | Dana | after Mila stops + verify | est. 16:30 | queued |
 | Step 5 check_corpus.py counts + cite | Cora | 11:29 | 11:40 | done, tester 5/5 |
@@ -42,8 +42,16 @@ Budget: step 4 (Lara) 2 of 12, closed · step 5 now 24 pts (Gaia 10, Mila 3, Cor
 
 ## Needs the user
 
+- **store-Dana looks stuck on a prompt in her terminal tab (KAS-store-Dana).** She hasn't answered since 13:55. Please check that window and approve or answer. Her robocopy runs meanwhile, but slowly (10 MB/s with /Z), so the video move takes about 4.5 h unless she switches to /J.
+- **TEST-LOOSENED `3b4760f`:** flagged with -0 asserts and +0 skips; a new test was added and nothing was removed. Reply "ack 3b4760f" to clear it.
+
 - **Storage: you chose to centralize on DCS4.** store-Dana copies the videos, verifies each by SHA-256, and only then deletes the Note5 copy (logged), replacing the folder with a symlink. kas.db and the small media stay on Note5 (SQLite over a network share isn't safe). DCS4 C: is its system drive: 350 GB free, about 160 GB left after the videos. Say stop if you'd rather not use DCS4 C:. Deletes start only after Mila stops and all 282 match.
-- **S4-01: you chose B.** verify-Vera is building the second check pass; the full-course describe waits for it.
+- **S4-01 option B, your decision (describe stays held until you answer):** Vera's check pass works in general: it dropped 11 of 112 facts as unsupported. But qwen3:14b judged the one known distorted fact (11.1 @00:19, "verificar se o imóvel está ocupado" from the quote "não deixe de arrematar… porque ele está ocupado") as **supported**, in both rounds. Options:
+  - **a (my recommendation):** a deterministic negation guard: drop a fact when its quote has "não" or "nunca" and the fact doesn't. It's cheap and catches this exact pattern, but it may also drop some correct facts that rephrase a negation. Plus: **let Gaia describe the full course now** and run the check afterwards. The check is a separate pass, so any later fix only re-runs the check, not the expensive labeling, and the GPU stops sitting idle.
+  - **b:** a larger model for the check (qwen3:32b, about 2–3× slower).
+  - **c:** one model call per fact instead of per lesson (more GPU time).
+  - **d:** drop this one fact by hand, change nothing else.
+  - Reply e.g. "a + describe now", or "keep holding".
 - **Disk: resolved.** The fetch is done, and C: has 98 GB free. The rest of the run adds about 5 GB.
 - **Done: TEST-LOOSENED acked** by you (a1e6513, dbf76f1, 6229858), and the 10-min GPU batch cap approved.
 - **Why 4 workers, not 8:** one `kas.db`, one `manifest.jsonl` writer, one GPU shared with GTM, one laptop CPU. Lanes per slug would only queue.

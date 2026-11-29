@@ -1,0 +1,2 @@
+2026-11-29 14:58:54 GPU START diarize 4 lessons 583 min audio lock=gpu-Gaia pid=3284
+2026-11-29 15:04:07 BATCH diarize done 4/4

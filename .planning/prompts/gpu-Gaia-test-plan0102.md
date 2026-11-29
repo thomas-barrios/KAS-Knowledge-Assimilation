@@ -1,0 +1,10 @@
+# gpu-Gaia plans 01+02 - test (tester-Tania), HEAD 188bc68 (code of 3b4760f), read-only
+
+| ID | Verdict | Evidence | Notes |
+| --- | --- | --- | --- |
+| S5-G1 | PASS | `python tests/test_gpu_queue.py` -> 14 passed (idle gate, lock exclusive/release, live-lock kept, stale lock deleted+logged, batch limits, stages, reembed, status, step4). Code: `acquire` uses `os.O_CREAT\|os.O_EXCL`; `lock_holder` deletes a dead-pid lock and logs `LOCK stale (holder .. dead): deleted`; `run` loop does `release()` then `time.sleep(YIELD_S)` with YIELD_S=120. | |
+| S5-G2 | PASS | Independent one-off at 15:06: 161 ok rows at the time of the first count, 160 transcript .json, 160 `items kind=transcript` rows; `--status` printed `transcribed=160 of 160`. `lessons.py search "plano de ação"` prints `1.1 - O plano  @00:00`. | Moving target: at 15:06:40 another lane appended manifest lesson 4896 (Imersão 5, turma39, not yet transcribed); `--status` now says `160 of 161`, `pending_transcribe=1`. Not a defect of plans 01/02; the queue will pick it up. Item holds as 160/160 for the manifest it was written against. |
+| S5-G3 | PASS | `--status`: `diarized=12 of 12`; 12 `.diar.json` files counted = 12 transcribed immersion stems (13th immersion stem is the new 4896). All 12 immersion lessons/*.md (turma39) carry `**@mm:ss** [SPEAKER_nn]` on every timestamp line (e.g. 4852.md 112/112, 4860.md 150/150; the last 4 diarized at 15:03 were regenerated 15:04). | Only slug turma39 exists under lessons/; turma38 has no lessons. |
+| S5-G6 | PASS | gpu-queue.log GPU windows vs verify-run.log LOCK windows: Vera 14:24:59-14:31:01, 14:37:43-14:44:21, 14:50:08-14:54:23; Gaia 14:21:44-14:23:04, 14:35:14-14:37:13, 14:48:29-14:49:34, 14:58:54-15:03:52. No overlap (closest: Gaia END 14:37:13 vs Vera take 14:37:43). Gaia log shows `WAIT lock held by verify-Vera`. No stale-lock event in gpu-queue.log. | verify-run.log starts 14:16, so the 11:59-14:16 Gaia windows cannot be cross-checked against Vera; Lara's lock use is not logged there. |
+
+PASS=4 FAIL=0 of 4

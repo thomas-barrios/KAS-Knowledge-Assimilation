@@ -7,3 +7,9 @@
 2026-11-29 14:16:39 GPU END diarize exit 0 in 593s
 2026-11-29 14:17:08 BATCH diarize done 5/5
 2026-11-29 14:17:08 STOP file present: exit
+2026-11-29 14:21:44 GPU START diarize 1 lessons 146 min audio lock=gpu-Gaia pid=17116
+2026-11-29 14:23:04   diarize speed 119x: next batch <= 19.8 h audio
+2026-11-29 14:23:04 GPU END diarize exit 0 in 79s
+2026-11-29 14:23:20 BATCH diarize done 1/1
+
+[killed]
