@@ -1,4 +1,4 @@
-# KAS - code and docs only. Corpus data lives outside the repo (CORPUS_ROOT, e.g. D:\KAS\learning).
+# KAS - code and docs only. Corpus data lives outside the repo (CORPUS_ROOT = C:/KAS-Corpus/<corpus> on Note5).
 
 # Secrets (Curseduca token, cookies, env files)
 *.token

@@ -1,6 +1,8 @@
 {
   "guards": [
-    { "name": "no secrets or media in repo", "changed": ["secrets/**", "*.token", "*.env", "*.mp4", "*.db"] },
+    { "name": "no secrets in repo", "changed": ["secrets/**", "*.token", "*token*.txt", "*token*.json", "*secret*.txt", "*secret*.json", "*cookie*.txt", "*cookie*.json", "*credential*.json", "*.env", ".env*", "*.pem", "*.key"] },
+    { "name": "no media in repo", "changed": ["*.mp4", "*.mkv", "*.webm", "*.m3u8", "*.ts", "*.m4a", "*.mp3", "*.opus", "*.wav", "*.flac", "*.jpg", "*.jpeg", "*.png", "*.webp"] },
+    { "name": "no databases in repo", "changed": ["*.db", "*.sqlite", "*.sqlite3", "*-wal", "*-shm"] },
     { "name": "no corpus data in repo", "changed": ["learning/**", "corpus/**", "runs/**", "downloads/**"] }
   ],
   "testPaths": ["tests/**"]

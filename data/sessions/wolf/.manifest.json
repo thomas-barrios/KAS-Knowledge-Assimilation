@@ -1,0 +1,150 @@
+{
+ "85121390-8af5-4d69-96a7-e79d40c39fba": {
+  "file": "2026-11-28-17-57-26---00-Note5-project-location.md",
+  "comps": [
+   {
+    "kind": "agent",
+    "key": "a57068406defdff40",
+    "depth": 1,
+    "short": "gsd-project-researcher",
+    "file": "2026-11-28-17-57-26---18-18-06-agent-gsd-project-researcher-a57068.md"
+   },
+   {
+    "kind": "agent",
+    "key": "a62ace5e737483a04",
+    "depth": 1,
+    "short": "gsd-project-researcher",
+    "file": "2026-11-28-17-57-26---18-18-06-agent-gsd-project-researcher-a62ace.md"
+   },
+   {
+    "kind": "agent",
+    "key": "aefaec2aa8b4e55d9",
+    "depth": 1,
+    "short": "gsd-project-researcher",
+    "file": "2026-11-28-17-57-26---18-18-06-agent-gsd-project-researcher-aefaec.md"
+   },
+   {
+    "kind": "agent",
+    "key": "a4d46b12c00a1039b",
+    "depth": 1,
+    "short": "gsd-project-researcher",
+    "file": "2026-11-28-17-57-26---18-18-06-agent-gsd-project-researcher.md"
+   },
+   {
+    "kind": "agent",
+    "key": "a45bd2f0791669b9e",
+    "depth": 1,
+    "short": "gsd-research-synthesizer",
+    "file": "2026-11-28-17-57-26---18-25-01-agent-gsd-research-synthesizer.md"
+   },
+   {
+    "kind": "agent",
+    "key": "a004d7bef1fd273d2",
+    "depth": 1,
+    "short": "gsd-roadmapper",
+    "file": "2026-11-28-17-57-26---18-29-31-agent-gsd-roadmapper.md"
+   },
+   {
+    "kind": "agent",
+    "key": "a41625700fb0b8c5b",
+    "depth": 1,
+    "short": "gsd-roadmapper",
+    "file": "2026-11-28-17-57-26---18-39-16-agent-gsd-roadmapper.md"
+   },
+   {
+    "kind": "agent",
+    "key": "a2f07a90d64125afe",
+    "depth": 1,
+    "short": "gsd-roadmapper",
+    "file": "2026-11-28-17-57-26---18-50-13-agent-gsd-roadmapper.md"
+   },
+   {
+    "kind": "agent",
+    "key": "af77322ffa47a7ae0",
+    "depth": 1,
+    "short": "gsd-roadmapper",
+    "file": "2026-11-28-17-57-26---18-58-53-agent-gsd-roadmapper.md"
+   },
+   {
+    "kind": "agent",
+    "key": "ae041900e0c52ed12",
+    "depth": 1,
+    "short": "gsd-phase-researcher",
+    "file": "2026-11-28-17-57-26---19-05-14-agent-gsd-phase-researcher.md"
+   }
+  ],
+  "title": "Note5 project location",
+  "start": "2026-11-28T20:57:26.586Z",
+  "summary": "Nothing is running now and nothing was changed on DCS4.",
+  "mtime": 1795904645677.3027
+ },
+ "c7702dcd-239a-4b85-b408-e1abf4f8c050": {
+  "file": "2026-11-28-21-12-32---00-WAS-Wolf-AI-Setup-repository.md",
+  "comps": [],
+  "title": "WAS-Wolf-AI-Setup repository",
+  "start": "2026-11-29T00:12:32.258Z",
+  "summary": "",
+  "mtime": 1795911159058.5298
+ },
+ "c82cbe67-42ca-4c5f-b3a3-51d8dca31e95": {
+  "file": "2026-11-28-19-29-12---00-KAS-Knowledge-Assimilation-SmartLeiloes-corpus.md",
+  "comps": [],
+  "title": "KAS-Knowledge-Assimilation SmartLeiloes corpus",
+  "start": "2026-11-28T22:29:12.260Z",
+  "summary": "The WAS tooling was already set up in this repo, so I only made two small fixes.",
+  "mtime": 1795951705244.2505
+ },
+ "cbb3ce3c-f6ca-4f27-a14d-ebb2524a9851": {
+  "file": "2026-11-28-18-46-08---00-Phase-1-PLAN.md-creation.md",
+  "comps": [],
+  "title": "Phase 1 PLAN.md creation",
+  "start": "2026-11-28T21:46:08.576Z",
+  "summary": "(runs in a subagent — no output until it returns, ~1–5 min; expected, not a freeze)",
+  "mtime": 1795903321690.3948
+ },
+ "d1b71b27-749a-47b9-81ac-d14331b72ad9": {
+  "file": "2026-11-28-19-36-13---00-WAS-tooling-import-from-GitHub.md",
+  "comps": [],
+  "title": "WAS tooling import from GitHub",
+  "start": "2026-11-28T22:36:13.386Z",
+  "summary": "KAS has no project settings or agents yet; there's no .claude/ folder.",
+  "mtime": 1795906383903.959
+ },
+ "3094669f-6279-4412-9764-1b3302a54210": {
+  "file": "2026-11-29-08-30-16---00-Claude-in-Chrome-browser-automation.md",
+  "comps": [
+   {
+    "kind": "task",
+    "key": "b960f1p94",
+    "depth": 1,
+    "short": "b960f1p94",
+    "file": "2026-11-29-08-30-16---08-58-58-task-b960f1p94.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b6gihhrue",
+    "depth": 1,
+    "short": "b6gihhrue",
+    "file": "2026-11-29-08-30-16---08-59-05-task-b6gihhrue.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bvi95hsdm",
+    "depth": 1,
+    "short": "bvi95hsdm",
+    "file": "2026-11-29-08-30-16---08-59-41-task-bvi95hsdm.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bg4jv1v4z",
+    "depth": 1,
+    "short": "bg4jv1v4z",
+    "file": "2026-11-29-08-30-16---08-59-46-task-bg4jv1v4z.txt"
+   }
+  ],
+  "title": "Claude in Chrome browser automation",
+  "start": "2026-11-29T11:30:16.730Z",
+  "summary": "I've added the 4 hidden bonus modules.",
+  "mtime": 1795954415822.3188
+ }
+}
