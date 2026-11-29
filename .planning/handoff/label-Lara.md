@@ -1,6 +1,6 @@
 # Handoff: label-Lara
 
-Updated: 2026-11-29 11:57 · state: done (round 2 of 2; one open quality gap, see Blockers) · last commit: see `git log -1 -- .planning/handoff/label-Lara.md`
+Updated: 2026-11-29 11:57 · state: done, lane closed (S4-01 open for the user, see Next) · last commit: see `git log -1 -- .planning/handoff/label-Lara.md`
 Brief: `.planning/prompts/label-Lara-brief.md`
 
 ## Progress
@@ -19,7 +19,8 @@ Brief: `.planning/prompts/label-Lara-brief.md`
 
 ## Next
 
-1. Supervisor: decide on the Blocker below (11.4 at 0 facts), then close the lane
+1. Lane closed by KAS-supervisor-Sofia (2026-11-29). Final re-test 6/7, quotes 112/112 grounded. 11.4 relabel (`--refs item:19 --redo --parallel 1` + re-embed) goes to gpu-Gaia plan 03
+2. User: S4-01 open after 2 rounds. 1 fact distorts its grounded quote: 11.1 @00:19 "não deixe de arrematar… porque ele está ocupado" became "verificar se o imóvel está ocupado antes de arrematar" [checklists]. Quote grounding cannot catch a wrong paraphrase of a real quote
 
 ## Blockers
 
