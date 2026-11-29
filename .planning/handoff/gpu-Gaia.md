@@ -1,12 +1,12 @@
 # Handoff: gpu-Gaia
 
-Updated: 2026-11-29 12:01 · state: running · last commit: bf0991b feat(step5): gpu_queue describe --parallel 1, --redo refs
+Updated: 2026-11-29 12:54 · state: running · last commit: 6229858 feat(step5): gpu_queue batch cap = ~10 min GPU
 Brief: `.planning/prompts/gpu-Gaia-brief.md`
 
 ## Progress
 
 - [x] 01 S5-G1 gpu_queue.py lock + idle gate + batch loop (c910426); diarize/describe/embed stages + `--stages` (a1e6513); `python tests/test_gpu_queue.py` = 12 passed
-- [ ] 01 S5-G2 transcribe all manifest ok rows: transcribed=15 of 87 (batch 1: 4 lessons, 52 min in 42 s, 83x). Queue PID 23696 `--run --redo item:19 --idle-exit 240`, all four stages (transcribe > diarize > describe > embed)
+- [ ] 01 S5-G2 transcribe all manifest ok rows: transcribed=60 of 155 (manifest 155 of 282; fetch all done 12:37). Queue PID 12784 `--run --redo item:19 --idle-exit 240`, all four stages, batch cap ~10 min GPU (13 h audio / 40 lessons; describe 24; diarize by measured speed)
 - [ ] 02 S5-G3 diarize turma38/39: stage built, runs once their transcripts exist (diarized=0 of 0 so far)
 - [ ] 03 describe + embed: GO from supervisor (b720ecf); queue runs them only after transcribe/diarize drain, --parallel 1; item:19 redo + facts re-embed done once first
 
