@@ -42,7 +42,7 @@ All 282 lesson videos live on DCS4 in a KAS-only folder, `C:\KAS-Corpus\learning
 
 ## Plans
 
-- 01 copy + verify + remote media for the slugs Mila hasn't started [size: small]: ST-01 (store-verify 282 of 282), ST-02 (turma38, bonus, outros media made on DCS4, merged into the manifest)
+- 01 copy + verify + remote media for turma38 [size: small]: ST-01 (store-verify 282 of 282), ST-02 (turma38 media made on DCS4, merged into the manifest; bonus and outros went back to media-Mila at 15:25 because this lane stalled)
 - 02 cutover: stop Mila, finish media, delete verified Note5 videos, create the symlink [size: small]: ST-03 (symlink + counts mp4 282), ST-04 (Note5 C: ≥ 250 GB, manifest 282 of 282)
 
 ## Decided before launch

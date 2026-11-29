@@ -1,0 +1,24 @@
+lock: 
+23972 alive: True
+11872 alive: True
+15080 alive: True
+3284 alive: True
+2026-11-29 14:10:46 media-Mila: loop PID 18184 stopped on supervisor order (store-Dana takes turma38/bonus/outros on DCS4); lessons.py PID 23972 left to finish imersao-turma39-mentoriadza (its stdout is lost)
+2026-11-29 15:22:59 loop PID 11872 waiting for PID 23972 to exit
+2026-11-29 15:23:16 GPU START diarize 1 lessons 162 min audio lock=gpu-Gaia pid=3284
+2026-11-29 15:24:42 GPU END diarize exit 0 in 86s
+61,2 GB on DCS4
+3 %
+deletes: 0 · Dana handoff: False
+Note5 free 95,8 GB
+15:58
+TOTAL                                        285   282         285 282      161        161        161 161        11       11
+short=26
+
+c5dc86d docs: handoff media-Mila - take back bonus+outros
+188bc68 docs: handoff gpu-Gaia - plans 01 and 02 done
+f11991f docs: handoff verify-Vera - blocked on S4B-01 after 2 rounds
+c6c05f1 fix(S4-01B): stricter verify prompt (negation rule, transcricao_diz before verdict) after round 1 kept item:22 
+@00:19
+3b4760f fix(step5): gpu_queue re-embeds changed facts via embed --course on their modules (embed --refs skips facts: 
+refs); 120 s lock gap after each batch; test

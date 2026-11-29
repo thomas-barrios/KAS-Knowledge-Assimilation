@@ -1,17 +1,17 @@
-# Run status: KAS steps 2–5 · updated 2026-11-29 14:56 · supervisor KAS-supervisor-Sofia
-State: running unattended (user AFK) · fetch DONE · step 4 fact check B being built (Vera) · videos moving to DCS4 (Dana) · Mila finishing turma39 · GPU transcribe running, describe held
-Last: counts TOTAL video 282 · manifest/transcribed 160 · diarized 7–8 of 11 · described 11 · DCS4 copy 21 GB of about 190 (10 MB/s) · Note5 free 96 GB · 7d 36 %
-Budget: step 4 (Lara) 2 of 12, closed · step 5 now 24 pts (Gaia 10, Mila 3, Cora 2, Vera 5, Dana 4), about 2 spent, start 7d 34 %
+# Run status: KAS steps 2–5 · updated 2026-11-29 16:00 · supervisor KAS-supervisor-Sofia
+State: running unattended (user AFK) · 2 decisions open (fact check a/b/c/d; Dana's stuck prompt) · GPU transcribe+diarize keeps up · describe HELD · video copy slow
+Last: counts TOTAL video 282 · manifest/transcribed 161 (media is the bottleneck) · described 11 · DCS4 copy 61 GB of about 190 (10.6 MB/s, ETA 19:20) · 0 deletes · Note5 free 96 GB · 7d 37 %
+Budget: step 5: 3 of 24 pts spent (7d 34 → 37 %). run-watch shows each lane the account-wide delta, so the 3-pt lanes (Mila) show 'budget reached'; that's a measurement artifact, not a stop
 
 | Lane / job | State | Heartbeat | Done when |
 | --- | --- | --- | --- |
 | fetch PID 17244 | DONE 12:37: 285 lesson.json, 282 mp4 = 282 video lessons, 0 FAILED | 12:37 | done |
 | label-Lara (step 4) · kas-knowledge-assimilation-84 | CLOSED b720ecf: final round 2 = 6/7, quotes 112/112 grounded; S4-01 OPEN (see Needs the user); 11.4 has 0 facts → Gaia relabels at parallel 1 | 11:57 | done except the open item |
 | gpu-Gaia (step 5 GPU queue) · KAS-gpu-Gaia | PID 3284, transcribe + diarize only (re-embed fix 3b4760f, 120 s lock gap after each batch) · 159/159 transcribed · plans 01+02 DONE 3b4760f (160/160 transcribed, 12/12 diarized), tester 4/4 PASS · plan 03 HELD for your fact-check decision | 14:20 | all transcribed, diarized, verified, described, embedded |
-| media-Mila (step 5 media) · KAS-media-Mila | loop stopped 14:1x · last child PID 23972 finishing turma39 (about 9 lessons, 1.5–2.5 h), then idle; Dana takes the manifest after that | 14:12 | turma39 done |
+| media-Mila (step 5 media) · KAS-media-Mila | child 23972 finishing turma39 · loop PID 11872 queued for bonus + outros on Note5 (taken back from Dana at 15:25) · still the manifest owner | 15:22 | turma39 + bonus + outros done |
 | check-Cora (step 5 acceptance) · KAS-check-Cora | DONE 5796b46 · tester 5/5 PASS · idle until the final audit | 11:40 | counts --strict exits 0, cite --n 10 |
 | verify-Vera (S4-01 option B) · KAS-verify-Vera | BLOCKED f11991f: 2 rounds, 11 facts dropped (112 → 101), but the known distorted fact item:22 was judged 'supported' both times · S4B-02/03/04 pass · goes to you · lock free | 14:56 | known bad fact dropped (FAIL), ≥ 3 facts per 362 lesson, query still passes |
-| store-Dana (videos → DCS4) · KAS-store-Dana | ⚠ session WAITING (probably a permission prompt) · robocopy PID 15080: 21 GB on DCS4, 10 MB/s, about 4.5 h left · 0 deletes · handoff missing | 14:54 | verify 282/282, mp4 282 via symlink, Note5 C: ≥ 250 GB |
+| store-Dana (videos → DCS4) · KAS-store-Dana | ⚠ WAITING on a prompt since about 14:00 · robocopy 15080: 61 GB, 10.6 MB/s, ETA 19:20 · DCS4 media now turma38 only (bonus/outros moved back to Mila) · 0 deletes · handoff missing | 15:22 | verify 282/282, mp4 282 via symlink, Note5 C: ≥ 250 GB |
 | monitor-Nina · KAS-monitor-Nina | usage watch every 15 min (level ok) | 11:51 | until told to stop |
 | tester-Tania (subagent) | Lara: plans 6/6, final 6/7 (S4-06 FAIL → round 2) · Cora 5/5 · next: Lara round 2 re-test | 11:51 | per plan |
 
@@ -33,8 +33,9 @@ Budget: step 4 (Lara) 2 of 12, closed · step 5 now 24 pts (Gaia 10, Mila 3, Cor
 | Step 5 GPU 02 diarize immersions | Gaia | 14:06 | follows media | done for current media (12 of 12), tester 4/4 |
 | Step 5 GPU 03 describe + embed full course | Gaia | after Vera's check is wired in + 01 drains | est. 19:00–20:00 (describe + verify at parallel 1) | queued (option B) |
 | Step 4 option B fact check (verify_facts.py) | Vera | 14:11 | est. 15:00 | running |
-| Videos → DCS4 copy + verify | Dana | 14:11 | est. 19:00 at 10 MB/s | running (21 GB) |
-| Media on DCS4 CPU (turma38, bonus, outros) | Dana | after copy | est. 15:30–16:30 | queued |
+| Videos → DCS4 copy + verify | Dana | 14:11 | est. 19:20 at 10.6 MB/s | running (61 GB) |
+| Media on DCS4 CPU (turma38 only) | Dana | when she's unblocked | — | blocked (prompt) |
+| Media bonus + outros on Note5 | Mila | after turma39 (about 16:30) | est. 21:00 (74 GB at about 0.25 GB/min) | queued |
 | Cutover: verified deletes on Note5 + symlink | Dana | after Mila stops + verify | est. 16:30 | queued |
 | Step 5 check_corpus.py counts + cite | Cora | 11:29 | 11:40 | done, tester 5/5 |
 | Step 5 final audit (counts --strict, 10 citations) | Sofia + Tania | after all | — | queued |

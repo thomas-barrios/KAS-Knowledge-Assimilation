@@ -193,6 +193,13 @@
     "file": "2026-11-29-10-00-13---10-00-13-task-ba6ofj1w1.txt"
    },
    {
+    "kind": "task",
+    "key": "btv4wp10m",
+    "depth": 1,
+    "short": "btv4wp10m",
+    "file": "2026-11-29-10-00-13---10-00-13-task-btv4wp10m.txt"
+   },
+   {
     "kind": "agent",
     "key": "ae116b2877b9dc52b",
     "depth": 1,
@@ -272,8 +279,8 @@
   ],
   "title": "KAS-supervisor-Sofia",
   "start": "2026-11-29T13:00:13.967Z",
-  "summary": "Tania passed all 4 checks on Gaia's work: transcription, speaker labels, the GPU lock, and no overlapping GPU jobs between lanes.",
-  "mtime": 1795975808856.2117
+  "summary": "The run is stalled on media extraction and two decisions of yours.",
+  "mtime": 1795978868758
  },
  "b6918713-2dde-470e-82c2-146274169764": {
   "file": "2026-11-29-10-00-36---00-KAS-owner-Anny.md",
@@ -442,7 +449,7 @@
   "title": "KAS-monitor-Nina",
   "start": "2026-11-29T14:16:25.883Z",
   "summary": "The usage watch is still running and the level is still ok (5-hour window 7%, 7-day window 36%), so it had nothing to report and I sent no messages.",
-  "mtime": 1795974614555.647
+  "mtime": 1795976184504
  },
  "61e09aa1-d203-4ea2-99fe-b8aea6be1401": {
   "file": "2026-11-29-11-29-20---00-KAS-check-Cora.md",
@@ -450,7 +457,7 @@
   "title": "KAS-check-Cora",
   "start": "2026-11-29T14:29:20.040Z",
   "summary": "The tester passed this lane 5 of 5 at a9e0abe, and the supervisor's own count matches mine.",
-  "mtime": 1795973353488
+  "mtime": 1795976953491
  },
  "77b1b310-0b13-4aba-860b-69bb111aaaf1": {
   "file": "2026-11-29-11-29-15---00-KAS-gpu-Gaia.md",
@@ -566,23 +573,23 @@
     "depth": 1,
     "short": "benlvunhk",
     "file": "2026-11-29-11-29-15---14-58-04-task-benlvunhk.txt"
+   },
+   {
+    "kind": "task",
+    "key": "ba7pev785",
+    "depth": 1,
+    "short": "ba7pev785",
+    "file": "2026-11-29-11-29-15---15-28-16-task-ba7pev785.txt"
    }
   ],
   "title": "KAS-gpu-Gaia",
   "start": "2026-11-29T14:29:15.624Z",
-  "summary": "Plan 03 (labeled facts and embeddings) stays on hold until you choose how fact quality is fixed.",
-  "mtime": 1795975584307.1057
+  "summary": "Everything in the manifest is done: 161 of 161 lessons transcribed, and all 13 immersion recordings have speaker labels.",
+  "mtime": 1795978765320.3845
  },
  "fa433e3b-88cd-4132-855b-e80eabda66fd": {
   "file": "2026-11-29-11-29-15---00-KAS-media-Mila.md",
   "comps": [
-   {
-    "kind": "task",
-    "key": "bufovs09m",
-    "depth": 1,
-    "short": "bufovs09m",
-    "file": "2026-11-29-11-29-15---11-29-15-task-bufovs09m.txt"
-   },
    {
     "kind": "task",
     "key": "b8jy00y4x",
@@ -617,12 +624,19 @@
     "depth": 1,
     "short": "bwp58z4db",
     "file": "2026-11-29-11-29-15---13-34-29-task-bwp58z4db.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bufovs09m",
+    "depth": 1,
+    "short": "bufovs09m",
+    "file": "2026-11-29-11-29-15---15-23-48-task-bufovs09m.txt"
    }
   ],
   "title": "KAS-media-Mila",
   "start": "2026-11-29T14:29:15.988Z",
-  "summary": "The last turma39 media process is still running.",
-  "mtime": 1795975914106.8572
+  "summary": "I've taken back the bonus and outros slugs, as the supervisor asked: store-Dana has been stuck on a prompt since about 14:00, so nobody else was making that…",
+  "mtime": 1795976953062
  },
  "8e352f09-e1dd-4d81-b5c9-2d51886e25b3": {
   "file": "2026-11-29-14-05-56---00-KAS-verify-Vera.md",
@@ -675,6 +689,6 @@
   "title": "KAS-store-Dana",
   "start": "2026-11-29T17:08:47.899Z",
   "summary": "Copy running (robocopy PID 15080).",
-  "mtime": 1795975710350
+  "mtime": 1795976496584.8281
  }
 }
