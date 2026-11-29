@@ -1,6 +1,6 @@
 # Handoff: media-Mila
 
-Updated: 2026-11-29 14:15 · state: finishing · last commit: 115f1ab wip: auto-sync NOTE5 2026-11-29T11:20:03
+Updated: 2026-11-29 15:24 · state: running · last commit: 115f1ab wip: auto-sync NOTE5 2026-11-29T11:20:03
 Brief: `.planning/prompts/media-Mila-brief.md`
 
 ## Progress
@@ -10,7 +10,8 @@ Brief: `.planning/prompts/media-Mila-brief.md`
 
 ## Next
 
-1. Scope change (supervisor, user-approved): store-Dana does turma38, bonus and outros on DCS4. Loop pwsh 18184 was stopped at 14:1x; its child `lessons.py media --slug imersao-turma39-mentoriadza` PID 23972 finishes turma39 and exits. When it exits: count the manifest rows, then message KAS-supervisor-Sofia "media loop stopped, manifest <n> rows". After that Dana owns manifest.jsonl and this lane is idle. Do NOT relaunch the loop.
+1. Scope (supervisor, 15:20): this lane does turma39 (child PID 23972 finishing), then bonus and outros. turma38 is store-Dana's on DCS4; do not touch it. This lane stays the only writer to manifest.jsonl.
+2. Loop PID 11872 (`media-loop.ps1 -SlugList modulos-bonus-mentoria-dza,outros-conteudos-mentoria-dza-1746633599692 -WaitPid 23972`) waits for 23972, then runs. Floor 40 GB; it ends after a pass that adds 0 rows. Then run the count check and message KAS-supervisor-Sofia (turma38 rows will be missing: that slug is Dana's).
 
 ## Blockers
 
