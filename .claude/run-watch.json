@@ -1,0 +1,7 @@
+{
+  "guards": [
+    { "name": "no secrets or media in repo", "changed": ["secrets/**", "*.token", "*.env", "*.mp4", "*.db"] },
+    { "name": "no corpus data in repo", "changed": ["learning/**", "corpus/**", "runs/**", "downloads/**"] }
+  ],
+  "testPaths": ["tests/**"]
+}
