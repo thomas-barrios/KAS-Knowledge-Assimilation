@@ -1,0 +1,4 @@
+{"slug": "s1", "fetched_at": "2026-11-29T00:00:00+00:00", "modules": [{"id": 10, "uuid": "m", "title": "M10", "lessons": [
+ {"id": 100, "uuid": "a", "title": "Aula 100", "videoId": "v100", "type": "video", "status": "ok"},
+ {"id": 101, "uuid": "b", "title": "Aula 101", "videoId": "v101", "type": "video", "status": "ok"},
+ {"id": 102, "uuid": "c", "title": "Texto 102", "videoId": null, "type": "text", "status": "ok"}]}]}

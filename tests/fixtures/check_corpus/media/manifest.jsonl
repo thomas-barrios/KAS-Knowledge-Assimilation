@@ -1,0 +1,3 @@
+{"status": "ok", "audio": "aaaaaaaaaaaaaaaa.opus", "sha256": "aaaaaaaaaaaaaaaaff", "lesson": {"id": 100, "slug": "s1", "module": {"id": 10}}}
+{"status": "failed", "lesson": {"id": 101, "slug": "s1"}}
+not json
