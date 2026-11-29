@@ -51,9 +51,12 @@ SYSTEM = (
     "- contradicted: a transcrição diz o contrário ou outra coisa incompatível.\n"
     "- not_stated: a transcrição não diz isso; o fato é uma dedução, um conselho genérico ou uma inversão.\n"
     "- partial: parte do fato está na transcrição, mas o fato acrescenta, generaliza ou exagera algo.\n"
-    "Seja estrito: 'supported' só se a transcrição diz o que o fato afirma. Um fato que transforma uma frase "
-    "em outra instrução não é 'supported' (ex.: 'não deixe de comprar só porque está caro' não apoia "
-    "'verifique se está caro antes de comprar'). Leia a frase inteira, incluindo negações.\n"
+    "Seja estrito: 'supported' só se a transcrição diz o que o fato afirma, com a mesma ação e o mesmo sentido. "
+    "Leia a frase inteira do quote, incluindo negações. Um fato que transforma uma frase em outra instrução não é "
+    "'supported': 'não deixe de X porque Y' quer dizer que Y não é motivo para desistir de X; não quer dizer "
+    "'verifique Y antes de X' (isso é not_stated). Do mesmo modo 'não precisa de Z' não apoia 'confira Z'.\n"
+    "Primeiro escreva em transcricao_diz o que a transcrição diz sobre o assunto do fato (paráfrase fiel, com as "
+    "negações); depois compare com o fato e dê o verdict.\n"
     "reason: uma frase curta explicando a decisão.\n"
     "Devolva um item por fato, com o mesmo id."
 )
@@ -62,9 +65,9 @@ SCHEMA = {
     "type": "object",
     "properties": {"checks": {"type": "array", "items": {
         "type": "object",
-        "properties": {"id": {"type": "string"}, "verdict": {"type": "string", "enum": VERDICTS},
+        "properties": {"id": {"type": "string"}, "transcricao_diz": {"type": "string"}, "verdict": {"type": "string", "enum": VERDICTS},
                        "reason": {"type": "string"}},
-        "required": ["id", "verdict", "reason"]}}},
+        "required": ["id", "transcricao_diz", "verdict", "reason"]}}},
     "required": ["checks"],
 }
 
@@ -138,7 +141,7 @@ def groups(blocks, size=MAX_INPUT):
 
 def ask(title, group, model):
     user = f"Aula: {title}\n\n" + "\n".join(b for _, b in group) + "\n\nDevolva o JSON com um item por id."
-    out, _ = common.chat_json(model, SYSTEM, user, SCHEMA, num_ctx=12288, temperature=0, num_predict=4000,
+    out, _ = common.chat_json(model, SYSTEM, user, SCHEMA, num_ctx=12288, temperature=0, num_predict=6000,
                               keep_alive=KEEP_ALIVE)
     return out
 
