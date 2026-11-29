@@ -102,6 +102,65 @@ def test_db_retry():
     assert G.db_retry(flaky) == "ok" and len(n) == 3
 
 
+def test_pending_diarize_only_immersions_with_transcript():
+    tdir = TMP / "t3"
+    tdir.mkdir()
+    rows = [row(1), row(2, slug="imersao-turma39-mentoriadza"), row(3, slug="imersao-turma38-mentoriadza"),
+            row(4, slug="imersao-turma38-mentoriadza")]
+    for r in rows[:3]:
+        (tdir / f"{G.stem(r)}.json").write_text("{}")
+    (tdir / f"{G.stem(rows[2])}.diar.json").write_text("{}")
+    assert [r["lesson"]["id"] for r in G.pending_diarize(rows, tdir)] == [2]
+
+
+def test_step4_done():
+    p = TMP / "lara.md"
+    p.write_text("# H\n\n## Progress\n\n- [x] 01\n- [ ] 02\n\n## Next\n\n- [ ] x\n")
+    assert not G.step4_done(p)
+    p.write_text("# H\n\n## Progress\n\n- [x] 01\n- [x] 02\n\n## Next\n\n- [ ] x\n")
+    assert G.step4_done(p)
+    assert not G.step4_done(TMP / "missing.md")
+
+
+def test_course_state_ready_modules():
+    tdir, db = TMP / "t4", TMP / "cs.db"
+    tdir.mkdir()
+    rows = [row(1, mod=500), row(2, mod=500), row(3, mod=501), row(4, mod=502, slug="imersao-turma39-mentoriadza"),
+            row(5, mod=362), row(6, mod=503)]
+    con = sqlite3.connect(db)
+    con.execute("CREATE TABLE items (id INTEGER, kind TEXT, path TEXT, dup_of INTEGER)")
+    con.execute("CREATE TABLE describe (ref TEXT, dossier TEXT, model TEXT)")
+    con.execute("CREATE TABLE embed (ref TEXT, model TEXT)")
+    for r in rows[:5]:
+        con.execute("INSERT INTO items VALUES (?, 'transcript', ?, NULL)", (r["lesson"]["id"], f"transcripts/{G.stem(r)}.txt"))
+    con.execute("INSERT INTO describe VALUES ('item:1', '{\"concepts\": [{\"text\": \"a\"}]}', 'qwen3:14b')")
+    con.execute("INSERT INTO describe VALUES ('item:3', '{\"concepts\": []}', 'qwen3:14b')")
+    con.execute("INSERT INTO embed VALUES ('item:3', 'bge-m3')")
+    con.commit()
+    con.close()
+    cs = G.course_state(rows, db, tdir)
+    assert cs["describe"] == [500]          # 2 undescribed; 502 not diarized; 503 not registered; 362 skipped
+    assert cs["embed"] == []                 # 501 done: no facts, transcript embedded
+    assert 362 not in cs["mods"] and cs["mods"][501]["unemb"] == 0
+
+
+def test_next_job_respects_stages():
+    saved = {k: getattr(G, k) for k in ("pending_transcribe", "pending_diarize", "step4_done", "course_state")}
+    try:
+        G.pending_transcribe = lambda failed=(): [row(1)]
+        G.pending_diarize = lambda failed=(): [row(2, slug="imersao-turma39-mentoriadza")]
+        assert G.next_job({}, ("transcribe", "diarize"))[0] == "transcribe"
+        assert G.next_job({}, ("diarize",))[0] == "diarize"
+        G.step4_done = lambda: True
+        G.course_state = lambda: {"describe": [500], "embed": [], "mods": {}}
+        assert G.next_job({}, ("describe",)) == ("describe", [500])
+        assert G.next_job({("describe", 500): 2}, ("describe",)) is None
+        assert G.next_job({}, ("embed",)) is None
+        assert G.next_job({}, ("transcribe", "diarize")) is not None and             G.next_job({}, ("transcribe", "diarize"))[0] != "describe"
+    finally:
+        for k, v in saved.items():
+            setattr(G, k, v)
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for t in tests:

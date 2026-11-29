@@ -219,6 +219,179 @@ def run_transcribe(batch):
     return missing
 
 
+DIAR_PY = r"D:\Projects\data\venv-diar\Scripts\python.exe"  # GTM's env, read-only; HF_TOKEN from DCS4 user env
+
+
+def pending_diarize(rows=None, tdir=None, failed=()):
+    tdir = tdir or MEDIA / "transcripts"
+    rows = ok_rows() if rows is None else rows
+    return [r for r in sorted(rows, key=order_key) if r["lesson"]["slug"] in DIAR_SLUGS and stem(r) not in failed
+            and (tdir / f"{stem(r)}.json").exists() and not (tdir / f"{stem(r)}.diar.json").exists()]
+
+
+def run_diarize(batch):
+    work = L.DCS4_SHARE / CORPUS_ROOT.name
+    code = L.DCS4_SHARE / "code"
+    code.mkdir(parents=True, exist_ok=True)
+    for f in ("diarize.py", "config.py"):
+        shutil.copy2(Path(__file__).with_name(f), code / f)
+    stems = [stem(r) for r in batch]
+    for s, r in zip(stems, batch):  # the DCS4 copy needs the transcript and its audio
+        for sub, name in (("transcripts", f"{s}.json"), ("audio", r["audio"])):
+            dst = work / sub / name
+            if not dst.exists():
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(MEDIA / sub / name, dst)
+    remote = rf'{DIAR_PY} {L.DCS4_DIR}\code\diarize.py --out {L.DCS4_DIR}\{CORPUS_ROOT.name} --only ' + " ".join(stems)
+    mins = sum(float(r.get("duration_s") or 0) for r in batch) / 60
+    log(f"GPU START diarize {len(batch)} lessons {mins:.0f} min audio lock={LANE} pid={os.getpid()}")
+    t0 = time.time()
+    r = L.ssh(remote)
+    for line in (r.stdout or "").strip().splitlines()[-12:]:
+        log(f"  dcs4: {line}")
+    if r.returncode:
+        log(f"  dcs4 stderr: {(r.stderr or '').strip().splitlines()[-1:]}")
+    log(f"GPU END diarize exit {r.returncode} in {time.time() - t0:.0f}s")
+    got = []
+    for s in stems:  # diarize rewrites .json/.txt in place: copy all three back over the local ones
+        if (work / "transcripts" / f"{s}.diar.json").exists():
+            for ext in (".json", ".txt", ".diar.json"):
+                shutil.copy2(work / "transcripts" / f"{s}{ext}", MEDIA / "transcripts" / f"{s}{ext}")
+            got.append(s)
+    missing = [s for s in stems if s not in got]
+    if missing:
+        log(f"FAIL no diarization for {' '.join(missing)}")
+    if got:
+        import register
+        db_retry(register.main)
+        for slug, mod in sorted({(x["lesson"]["slug"], x["lesson"]["module"]["id"]) for x in batch if stem(x) in got}):
+            L.cmd_md(argparse.Namespace(slug=slug, module=mod))
+    log(f"BATCH diarize done {len(got)}/{len(stems)}")
+    return missing
+
+
+# ---- describe + embed (step 4 code by label-Lara, called as CLIs with OLLAMA_HOST on this lane's tunnel) -------
+
+DESCRIBE_MODEL, EMBED_MODEL = "qwen3:14b", "bge-m3"
+OLLAMA_PORT = 11436
+LARA_HANDOFF = Path(__file__).resolve().parents[1] / ".planning" / "handoff" / "label-Lara.md"
+DESCRIBE_N, EMBED_N = 10, 40
+_tunnel = None
+
+
+def step4_done(p=None):
+    p = p or LARA_HANDOFF
+    try:
+        t = p.read_text(encoding="utf-8")
+    except OSError:
+        return False
+    prog = t.split("## Progress", 1)[-1].split("##", 1)[0]
+    return "- [x]" in prog and "- [ ]" not in prog
+
+
+def course_state(rows=None, db=None, tdir=None):
+    """Per module of the manifest (outside SKIP_MODULES): ready-to-describe / ready-to-embed and pending counts.
+    A module is ready to describe when all its known rows are registered (and, for immersions, diarized),
+    ready to embed when also all described, so no text is embedded or labeled before it is final."""
+    db, tdir = db or DB_PATH, tdir or MEDIA / "transcripts"
+    rows = ok_rows() if rows is None else rows
+    regd = registered_stems(db)
+    con = sqlite3.connect(f"file:{db}?mode=ro", uri=True, timeout=30)
+    try:
+        items = {Path(p).stem: f"item:{i}" for i, p in con.execute(
+            "SELECT id, path FROM items WHERE kind='transcript' AND dup_of IS NULL AND path LIKE 'transcripts/%.txt'")}
+        desc = {r: any(v for v in json.loads(d or "{}").values()) for r, d in con.execute(
+            "SELECT ref, dossier FROM describe WHERE model=?", (DESCRIBE_MODEL,))}
+        emb = {r for (r,) in con.execute("SELECT DISTINCT ref FROM embed WHERE model=?", (EMBED_MODEL,))}
+    except sqlite3.OperationalError:
+        desc, emb = {}, set()
+    finally:
+        con.close()
+    mods = {}
+    for r in rows:
+        m = r["lesson"]["module"]["id"]
+        if m in SKIP_MODULES:
+            continue
+        s = stem(r)
+        d = mods.setdefault(m, {"final": True, "undesc": 0, "unemb": 0, "n": 0})
+        d["n"] += 1
+        diar_ok = r["lesson"]["slug"] not in DIAR_SLUGS or (tdir / f"{s}.diar.json").exists()
+        ref = items.get(s)
+        if s not in regd or not ref or not diar_ok:
+            d["final"] = False
+            continue
+        if ref not in desc:
+            d["undesc"] += 1
+        elif ref not in emb or (desc[ref] and f"facts:{ref}" not in emb):
+            d["unemb"] += 1
+    describe = sorted(m for m, d in mods.items() if d["final"] and d["undesc"])
+    embed = sorted(m for m, d in mods.items() if d["final"] and not d["undesc"] and d["unemb"])
+    return {"describe": describe, "embed": embed, "mods": mods}
+
+
+def ensure_tunnel():
+    import socket
+    import subprocess
+    global _tunnel
+
+    def up():
+        with socket.socket() as s:
+            s.settimeout(2)
+            return s.connect_ex(("127.0.0.1", OLLAMA_PORT)) == 0
+    if up():
+        return True
+    _tunnel = subprocess.Popen(["ssh", "-o", "BatchMode=yes", "-N", "-L", f"{OLLAMA_PORT}:127.0.0.1:11434", L.DCS4],
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=0x08000000)
+    for _ in range(20):
+        time.sleep(1)
+        if up():
+            log(f"TUNNEL ollama 127.0.0.1:{OLLAMA_PORT} -> dcs4 (pid {_tunnel.pid})")
+            return True
+    log("FAIL ollama tunnel did not come up")
+    return False
+
+
+def stop_tunnel():
+    global _tunnel
+    if _tunnel and _tunnel.poll() is None:
+        _tunnel.terminate()
+        log(f"TUNNEL stopped (pid {_tunnel.pid})")
+    _tunnel = None
+
+
+def run_cli(stage, args, logname):
+    import subprocess
+    if not ensure_tunnel():
+        return 1
+    env = dict(os.environ, OLLAMA_HOST=f"http://127.0.0.1:{OLLAMA_PORT}")
+    log(f"GPU START {stage} {' '.join(args)} lock={LANE} pid={os.getpid()}")
+    t0 = time.time()
+    with open(CORPUS_ROOT / logname, "a", encoding="utf-8") as f:
+        f.write(f"\n=== {time.strftime('%Y-%m-%d %H:%M:%S')} {' '.join(args)}\n")
+        f.flush()
+        for i in range(DB_RETRY):
+            p = subprocess.run([sys.executable, str(Path(__file__).with_name(args[0]))] + args[1:], env=env,
+                               stdout=f, stderr=subprocess.STDOUT, cwd=Path(__file__).resolve().parents[1])
+            if p.returncode == 0 or "database is locked" not in (CORPUS_ROOT / logname).read_text(
+                    encoding="utf-8", errors="replace")[-3000:]:
+                break
+            log(f"DB locked in {stage}, retry {i + 1}/{DB_RETRY} in {DB_WAIT}s")
+            time.sleep(DB_WAIT)
+    tail = (CORPUS_ROOT / logname).read_text(encoding="utf-8", errors="replace").strip().splitlines()[-1:]
+    log(f"GPU END {stage} exit {p.returncode} in {time.time() - t0:.0f}s: {tail[0][:200] if tail else ''}")
+    return p.returncode
+
+
+def run_describe(mods):
+    return run_cli("describe", ["describe_course.py", "--modules", ",".join(map(str, mods)), "--limit",
+                                str(DESCRIBE_N), "--parallel", "2", "--no-gpu-wait"], "gpu-describe.log")
+
+
+def run_embed(mods):
+    return run_cli("embed", ["embed.py", "--course", "--modules", ",".join(map(str, mods)), "--limit", str(EMBED_N),
+                             "--keep-alive", "5m"], "gpu-embed.log")
+
+
 def registered_stems(db=None):
     db = db or DB_PATH
     if not Path(db).exists():
@@ -246,37 +419,77 @@ def disk_free_gb(path="C:\\"):
     return shutil.disk_usage(path).free / 2**30
 
 
-def run(once=False, idle_exit_min=120):
+STAGES = ("transcribe", "diarize", "describe", "embed")
+
+
+def next_job(failed, stages=STAGES):
+    """(stage, payload) in priority order transcribe > diarize > describe > embed, or None. A stem / module
+    that failed (or made no progress) twice is left out and named in the log for the human."""
+    bad = {k for k, n in failed.items() if n >= 2}
+    if "transcribe" in stages and (b := pick_batch(pending_transcribe(
+            failed={k[1] for k in bad if k[0] == "transcribe"}))):
+        return "transcribe", b
+    if "diarize" in stages and (b := pick_batch(pending_diarize(failed={k[1] for k in bad if k[0] == "diarize"}))):
+        return "diarize", b
+    if {"describe", "embed"} & set(stages) and step4_done():
+        cs = course_state()
+        if "describe" in stages and (m := [x for x in cs["describe"] if ("describe", x) not in bad]):
+            return "describe", m
+        if "embed" in stages and (m := [x for x in cs["embed"] if ("embed", x) not in bad]):
+            return "embed", m
+    return None
+
+
+def do_job(stage, payload, failed):
+    if stage in ("transcribe", "diarize"):
+        for s in (run_transcribe if stage == "transcribe" else run_diarize)(payload):
+            failed[(stage, s)] = failed.get((stage, s), 0) + 1
+        return
+    key = "undesc" if stage == "describe" else "unemb"
+    before = {m: d[key] for m, d in course_state()["mods"].items() if m in payload}
+    rc = (run_describe if stage == "describe" else run_embed)(payload)
+    after = {m: d[key] for m, d in course_state()["mods"].items() if m in payload}
+    for m in payload:
+        if rc or after.get(m, 0) >= before.get(m, 0):  # no progress on this module
+            failed[(stage, m)] = failed.get((stage, m), 0) + 1
+            if failed[(stage, m)] >= 2:
+                log(f"FAIL {stage} module {m}: no progress twice, left for the human")
+
+
+def run(once=False, idle_exit_min=120, stages=STAGES):
     failed, empty_since = {}, None
-    log(f"RUN start pid={os.getpid()}")
-    while True:
-        if STOP.exists():
-            log("STOP file present: exit")
-            return
-        if (gb := disk_free_gb()) < MIN_FREE_GB:
-            log(f"STOP C: free {gb:.0f} GB < {MIN_FREE_GB} GB")
-            return
-        batch = pick_batch(pending_transcribe(failed={s for s, n in failed.items() if n >= 2}))
-        if not batch:
-            empty_since = empty_since or time.time()
-            if once or time.time() - empty_since > idle_exit_min * 60:
-                log("RUN no work left: exit")
+    log(f"RUN start pid={os.getpid()} stages={','.join(stages)}")
+    try:
+        while True:
+            if STOP.exists():
+                log("STOP file present: exit")
                 return
-            time.sleep(300)
-            continue
-        empty_since = None
-        wait_lock_free()
-        idle_gate()
-        if not acquire():
-            log("LOCK taken by another lane after the gate: back to waiting")
-            continue
-        try:
-            for s in run_transcribe(batch):
-                failed[s] = failed.get(s, 0) + 1
-        finally:
-            release()
-        if once:
-            return
+            if (gb := disk_free_gb()) < MIN_FREE_GB:
+                log(f"STOP C: free {gb:.0f} GB < {MIN_FREE_GB} GB")
+                return
+            job = next_job(failed, stages)
+            if not job:
+                empty_since = empty_since or time.time()
+                if once or time.time() - empty_since > idle_exit_min * 60:
+                    log("RUN no work left: exit")
+                    return
+                time.sleep(300)
+                continue
+            empty_since = None
+            wait_lock_free()
+            idle_gate()
+            if not acquire():
+                log("LOCK taken by another lane after the gate: back to waiting")
+                continue
+            try:
+                job = next_job(failed, stages) or job  # the manifest may have grown during the gate
+                do_job(*job, failed)
+            finally:
+                release()
+            if once:
+                return
+    finally:
+        stop_tunnel()
 
 
 def main():
@@ -284,15 +497,21 @@ def main():
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--run", action="store_true")
     ap.add_argument("--once", action="store_true")
+    ap.add_argument("--stages", default=",".join(STAGES), help="comma list of " + ",".join(STAGES))
     ap.add_argument("--idle-exit", type=int, default=120, help="minutes with no work before --run exits")
     a = ap.parse_args()
     if a.run:
-        return run(a.once, a.idle_exit)
+        return run(a.once, a.idle_exit, tuple(x for x in a.stages.split(",") if x))
     s = status()
     h = lock_holder()
     print(f"transcribed={s['transcribed'][0]} of {s['transcribed'][1]}")
     print(f"diarized={s['diarized'][0]} of {s['diarized'][1]}")
     print(f"pending_transcribe={s['pending']} (outside {sorted(SKIP_MODULES)})")
+    cs = course_state()
+    n = sum(d["n"] for d in cs["mods"].values())
+    print(f"undescribed={sum(d['undesc'] for d in cs['mods'].values())} unembedded="
+          f"{sum(d['unemb'] for d in cs['mods'].values())} of {n} lessons outside {sorted(SKIP_MODULES)}"
+          f" (step 4 {'done' if step4_done() else 'not done'})")
     print(f"lock={'free' if not h else h.get('lane') + ' pid ' + str(h.get('pid'))}")
 
 
