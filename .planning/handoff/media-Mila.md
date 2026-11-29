@@ -1,12 +1,12 @@
 # Handoff: media-Mila
 
-Updated: 2026-11-29 12:49 · state: running · last commit: 115f1ab wip: auto-sync NOTE5 2026-11-29T11:20:03
+Updated: 2026-11-29 13:05 · state: running · last commit: 115f1ab wip: auto-sync NOTE5 2026-11-29T11:20:03
 Brief: `.planning/prompts/media-Mila-brief.md`
 
 ## Progress
 
 - [ ] 01 media for all fetched slugs (S5-M1): loop PID 18184 (log `C:\KAS-Corpus\learning\media-all.log`), pass 1. modulos-mentoria-dza done at 12:24 (exit 0, no errors); imersao-turma39 running. **media=155 of 282** at 12:49. The fetch has been ALL DONE since 12:37 (282 video lessons).
-- Rate: about 0.7 lessons/min on the long imersão lessons (about 1.8/min overall since 11:30). ETA for 282: about 15:30-16:00, then one final pass that adds 0 rows ends the loop. C: has 98 GB free and is no longer falling much, since the fetch is done.
+- Rate (13:05): about 0.25 GB of video per minute (a 1.6 GB lesson takes about 6-11 min). Left: 126 lessons, 133 GB (turma39 10/18 GB, turma38 19/41, bonus 75/44, outros 22/30). ETA about 22:00-23:00, not the 16:00 given earlier. C: 98 GB free.
 
 ## Next
 
