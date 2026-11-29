@@ -60,3 +60,29 @@ def test_quote_spanning_two_lines():
 def test_secs_mmss():
     assert D.secs("[03:07") == 187 and D.secs("03:07") == 187 and D.secs("") is None
     assert D.mmss(187) == "03:07"
+
+
+def test_all_covers_every_module(tmp_path=None):
+    import json
+    import subprocess
+    import tempfile
+    import sqlite3
+    db = Path(tmp_path or tempfile.mkdtemp()) / "t.db"
+    sqlite3.connect(db).execute("CREATE TABLE attachments (msg_id INTEGER, name TEXT, sha256 TEXT)").connection.close()
+    con = D.connect(str(db))
+    for iid, mod in ((1, 362), (2, 371), (3, 999)):
+        lesson = {"lesson": {"title": f"aula {iid}", "module": {"id": mod}}}
+        con.execute("INSERT INTO items (id, source_key, path, kind, extra) VALUES (?, 'curseduca', ?, 'transcript', ?)",
+                    (iid, f"p{iid}", json.dumps(lesson)))
+        con.execute("INSERT INTO content (ref, text) VALUES (?, '[00:01 ?] x')", (f"item:{iid}",))
+    con.commit()
+    assert [m for _, _, m, _ in D.lessons(con)] == [362, 371]          # default unchanged
+    assert [m for _, _, m, _ in D.lessons(con, None)] == [362, 371, 999]
+    con.close()
+    script = Path(__file__).resolve().parents[1] / "kas" / "describe_course.py"
+    out = subprocess.run([sys.executable, str(script), "--db", str(db), "--stats", "--all"], capture_output=True, text=True,
+                         encoding="utf-8").stdout
+    assert out.strip().splitlines()[-1] == "lessons_described=0 of 3"
+    out = subprocess.run([sys.executable, str(script), "--db", str(db), "--stats"], capture_output=True, text=True,
+                         encoding="utf-8").stdout
+    assert out.strip().splitlines()[-1] == "lessons_described=0 of 2"

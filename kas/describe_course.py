@@ -138,12 +138,12 @@ def parts(lines, size=MAX_INPUT):
 
 
 def lessons(con, modules=MODULES):
-    """[(ref, title, module_id, text)] for transcript items of the given modules."""
+    """[(ref, title, module_id, text)] for transcript items of the given modules (None = all)."""
     out = []
     for iid, extra in con.execute("SELECT id, extra FROM items WHERE kind='transcript' AND dup_of IS NULL ORDER BY id"):
         le = json.loads(extra or "{}").get("lesson") or {}
         mod = (le.get("module") or {}).get("id")
-        if mod in modules:
+        if modules is None or mod in modules:  # None = every registered transcript (--all)
             ref = f"item:{iid}"
             r = con.execute("SELECT text FROM content WHERE ref=? LIMIT 1", (ref,)).fetchone()
             out.append((ref, le.get("title") or ref, mod, r[0] if r else ""))
@@ -314,6 +314,7 @@ def main():
     ap.add_argument("--db")
     ap.add_argument("--model", default=MODEL)
     ap.add_argument("--modules", type=lambda s: tuple(int(x) for x in s.split(",")), default=MODULES)
+    ap.add_argument("--all", action="store_true", help="every registered transcript, not only --modules (stats, describe, query)")
     ap.add_argument("--parallel", type=int, default=2)
     ap.add_argument("--limit", type=int)
     ap.add_argument("--redo", action="store_true")
@@ -322,6 +323,8 @@ def main():
     ap.add_argument("--k", type=int, default=10)
     ap.add_argument("--check", action="store_true", help="query: every @mm:ss must be <= the lesson's last stamp")
     a = ap.parse_args()
+    if a.all:
+        a.modules = None
     con = connect(a.db)
     if a.stats:
         return cmd_stats(con, a)
