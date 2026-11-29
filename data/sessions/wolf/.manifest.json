@@ -279,8 +279,8 @@
   ],
   "title": "KAS-supervisor-Sofia",
   "start": "2026-11-29T13:00:13.967Z",
-  "summary": "The run is stalled on media extraction and two decisions of yours.",
-  "mtime": 1795978868758
+  "summary": "Little has changed, and media is now far behind.",
+  "mtime": 1795981688367.6538
  },
  "b6918713-2dde-470e-82c2-146274169764": {
   "file": "2026-11-29-10-00-36---00-KAS-owner-Anny.md",
@@ -441,7 +441,7 @@
   "title": "KAS-label-Lara lane coordination",
   "start": "2026-11-29T14:07:22.492Z",
   "summary": "That was the last of my old monitors expiring; nothing left running.",
-  "mtime": 1795975641342
+  "mtime": 1795982843602
  },
  "0b7dc2a9-bddf-47bb-b621-a48fe8b5008d": {
   "file": "2026-11-29-11-16-25---00-KAS-monitor-Nina.md",
@@ -449,7 +449,7 @@
   "title": "KAS-monitor-Nina",
   "start": "2026-11-29T14:16:25.883Z",
   "summary": "The usage watch is still running and the level is still ok (5-hour window 7%, 7-day window 36%), so it had nothing to report and I sent no messages.",
-  "mtime": 1795976184504
+  "mtime": 1795979785510
  },
  "61e09aa1-d203-4ea2-99fe-b8aea6be1401": {
   "file": "2026-11-29-11-29-20---00-KAS-check-Cora.md",
@@ -457,7 +457,7 @@
   "title": "KAS-check-Cora",
   "start": "2026-11-29T14:29:20.040Z",
   "summary": "The tester passed this lane 5 of 5 at a9e0abe, and the supervisor's own count matches mine.",
-  "mtime": 1795976953491
+  "mtime": 1795980554497
  },
  "77b1b310-0b13-4aba-860b-69bb111aaaf1": {
   "file": "2026-11-29-11-29-15---00-KAS-gpu-Gaia.md",
@@ -580,12 +580,26 @@
     "depth": 1,
     "short": "ba7pev785",
     "file": "2026-11-29-11-29-15---15-28-16-task-ba7pev785.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bawyblwdm",
+    "depth": 1,
+    "short": "bawyblwdm",
+    "file": "2026-11-29-11-29-15---15-59-06-task-bawyblwdm.txt"
+   },
+   {
+    "kind": "task",
+    "key": "birvirk4z",
+    "depth": 1,
+    "short": "birvirk4z",
+    "file": "2026-11-29-11-29-15---16-29-37-task-birvirk4z.txt"
    }
   ],
   "title": "KAS-gpu-Gaia",
   "start": "2026-11-29T14:29:15.624Z",
-  "summary": "Everything in the manifest is done: 161 of 161 lessons transcribed, and all 13 immersion recordings have speaker labels.",
-  "mtime": 1795978765320.3845
+  "summary": "I've restarted the watch for 30 minutes, now limited to failures, the queue exiting, and labeling or embedding starting.",
+  "mtime": 1795982404900.3542
  },
  "fa433e3b-88cd-4132-855b-e80eabda66fd": {
   "file": "2026-11-29-11-29-15---00-KAS-media-Mila.md",
@@ -635,8 +649,8 @@
   ],
   "title": "KAS-media-Mila",
   "start": "2026-11-29T14:29:15.988Z",
-  "summary": "I've taken back the bonus and outros slugs, as the supervisor asked: store-Dana has been stuck on a prompt since about 14:00, so nobody else was making that…",
-  "mtime": 1795976953062
+  "summary": "Both watchers are working; turma39 is just slow.",
+  "mtime": 1795983132285.3684
  },
  "8e352f09-e1dd-4d81-b5c9-2d51886e25b3": {
   "file": "2026-11-29-14-05-56---00-KAS-verify-Vera.md",
@@ -673,7 +687,7 @@
   "title": "KAS-verify-Vera",
   "start": "2026-11-29T17:05:56.658Z",
   "summary": "Sofia has put the bad-fact decision on the board for you and recommends option (a), the fixed negation rule.",
-  "mtime": 1795975534954
+  "mtime": 1795982735976
  },
  "a2315f27-5e92-4d82-abc0-d8f0fff19e6f": {
   "file": "2026-11-29-14-08-47---00-KAS-store-Dana.md",
@@ -689,6 +703,6 @@
   "title": "KAS-store-Dana",
   "start": "2026-11-29T17:08:47.899Z",
   "summary": "Copy running (robocopy PID 15080).",
-  "mtime": 1795976496584.8281
+  "mtime": 1795982911361
  }
 }

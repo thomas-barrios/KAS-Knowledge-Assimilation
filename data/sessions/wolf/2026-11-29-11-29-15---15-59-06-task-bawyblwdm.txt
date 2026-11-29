@@ -1,0 +1,3 @@
+2026-11-29 16:26:03 GPU START transcribe 1 lessons 480 min audio lock=gpu-Gaia pid=3284
+
+[killed]

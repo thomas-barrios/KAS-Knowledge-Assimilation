@@ -1,0 +1,8 @@
+2026-11-29 16:35:17 GPU START diarize 1 lessons 480 min audio lock=gpu-Gaia pid=3284
+2026-11-29 16:39:51 BATCH diarize done 1/1
+2026-11-29 16:45:58 GPU START transcribe 1 lessons 116 min audio lock=gpu-Gaia pid=3284
+2026-11-29 16:47:28 BATCH transcribe done 1/1
+2026-11-29 16:53:33 GPU START diarize 1 lessons 116 min audio lock=gpu-Gaia pid=3284
+2026-11-29 16:54:47 BATCH diarize done 1/1
+
+[killed]
