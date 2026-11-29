@@ -6,7 +6,8 @@
 
 Rules (gpu-Gaia brief): a DCS4 GPU job starts only when C:\\KAS-Corpus\\learning\\gpu.lock is free and taken
 exclusively by this process, and after lessons.gpu_util() <= 10 on 5 checks 60 s apart. A batch is at most
-~60 min of audio / 10 lessons, so GTM gets the GPU back within an hour. Modules 362 and 371 belong to label-Lara.
+~10 min of estimated GPU time (transcribe <= 13 h audio / 40 lessons, describe <= 24 lessons, diarize by measured
+speed), so GTM gets the GPU back within ~10 min. Modules 362 and 371 belong to label-Lara.
 Transcribe batch = lessons.cmd_transcribe_dcs4 path (pack -> transcribe.py --only <stems> on DCS4 -> unpack ->
 register.main() -> cmd_md), large-v3, language auto. Stop between batches: create gpu-queue.STOP or C: < 40 GB.
 """
@@ -31,7 +32,10 @@ STOP = CORPUS_ROOT / "gpu-queue.STOP"
 SKIP_MODULES = {362, 371}  # label-Lara's
 SLUG_ORDER = ["modulos-mentoria-dza", "imersao-turma39-mentoriadza", "imersao-turma38-mentoriadza", "modulos-bonus"]
 DIAR_SLUGS = {"imersao-turma38-mentoriadza", "imersao-turma39-mentoriadza"}
-BATCH_S, BATCH_N = 3600, 10
+# batch cap = ~10 min of estimated GPU wall time (brief, supervisor 12:50): transcribe ~ audio / 80
+GPU_S = 600
+BATCH_S, BATCH_N = 13 * 3600, 40
+DIAR_X = 20.0  # diarize speed (x real time) until measured; set from the OK lines of each batch
 MIN_FREE_GB = 40
 IDLE_PCT, IDLE_CHECKS, POLL_S = L.IDLE_PCT, L.IDLE_CHECKS, L.POLL_S
 DB_RETRY, DB_WAIT = 12, 5
@@ -251,8 +255,14 @@ def run_diarize(batch):
     log(f"GPU START diarize {len(batch)} lessons {mins:.0f} min audio lock={LANE} pid={os.getpid()}")
     t0 = time.time()
     r = L.ssh(remote)
+    global DIAR_X
     for line in (r.stdout or "").strip().splitlines()[-12:]:
         log(f"  dcs4: {line}")
+    import re
+    speeds = [float(x) for x in re.findall(r"\((\d+(?:\.\d+)?)x\) speakers=", r.stdout or "")]
+    if speeds:
+        DIAR_X = max(1.0, min(speeds))
+        log(f"  diarize speed {DIAR_X:.0f}x: next batch <= {DIAR_X * GPU_S / 3600:.1f} h audio")
     if r.returncode:
         log(f"  dcs4 stderr: {(r.stderr or '').strip().splitlines()[-1:]}")
     log(f"GPU END diarize exit {r.returncode} in {time.time() - t0:.0f}s")
@@ -279,7 +289,7 @@ def run_diarize(batch):
 DESCRIBE_MODEL, EMBED_MODEL = "qwen3:14b", "bge-m3"
 OLLAMA_PORT = 11436
 LARA_HANDOFF = Path(__file__).resolve().parents[1] / ".planning" / "handoff" / "label-Lara.md"
-DESCRIBE_N, EMBED_N = 10, 40
+DESCRIBE_N, EMBED_N = 24, 200  # describe ~25 s per lesson at parallel 1
 _tunnel = None
 
 
@@ -468,7 +478,8 @@ def next_job(failed, stages=STAGES):
     if "transcribe" in stages and (b := pick_batch(pending_transcribe(
             failed={k[1] for k in bad if k[0] == "transcribe"}))):
         return "transcribe", b
-    if "diarize" in stages and (b := pick_batch(pending_diarize(failed={k[1] for k in bad if k[0] == "diarize"}))):
+    if "diarize" in stages and (b := pick_batch(pending_diarize(failed={k[1] for k in bad if k[0] == "diarize"}),
+                                                max_s=DIAR_X * GPU_S)):
         return "diarize", b
     if {"describe", "embed"} & set(stages) and step4_done():
         cs = course_state()

@@ -60,11 +60,12 @@ def test_idle_gate_abort_on_busy():
 
 
 def test_pick_batch_limits():
-    rows = [row(i, dur=900) for i in range(1, 8)]
-    assert len(G.pick_batch(rows)) == 4  # 4 x 15 min = 60 min
-    assert len(G.pick_batch([row(i, dur=60) for i in range(1, 20)])) == 10
-    assert len(G.pick_batch([row(1, dur=9000), row(2)])) == 1  # one long file still runs alone
+    assert len(G.pick_batch([row(i, dur=900) for i in range(1, 8)], max_s=3600, max_n=10)) == 4  # explicit caps
+    assert len(G.pick_batch([row(i, dur=60) for i in range(1, 60)])) == 40                      # lesson cap
+    assert len(G.pick_batch([row(i, dur=4 * 3600) for i in range(1, 9)])) == 3                  # 13 h audio cap
+    assert len(G.pick_batch([row(1, dur=99 * 3600), row(2)])) == 1  # one long file still runs alone
     assert G.pick_batch([]) == []
+    assert G.BATCH_S / 80 <= G.GPU_S  # transcribe at ~80x stays within ~10 min of GPU
 
 
 def test_pending_order_skip_and_done():
