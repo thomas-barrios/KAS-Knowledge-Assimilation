@@ -237,8 +237,8 @@
   ],
   "title": "KAS-supervisor-Sofia",
   "start": "2026-11-29T13:00:13.967Z",
-  "summary": "The fetch won't hit the disk stop after all.",
-  "mtime": 1795965546482.1113
+  "summary": "The run now looks set to finish around 01:00–02:00, not this afternoon.",
+  "mtime": 1795968353134.0864
  },
  "b6918713-2dde-470e-82c2-146274169764": {
   "file": "2026-11-29-10-00-36---00-KAS-owner-Anny.md",
@@ -399,15 +399,15 @@
   "title": "KAS-label-Lara lane coordination",
   "start": "2026-11-29T14:07:22.492Z",
   "summary": "That was the last of my old monitors expiring; nothing left running.",
-  "mtime": 1795965151447.674
+  "mtime": 1795968271429.8018
  },
  "0b7dc2a9-bddf-47bb-b621-a48fe8b5008d": {
   "file": "2026-11-29-11-16-25---00-KAS-monitor-Nina.md",
   "comps": [],
   "title": "KAS-monitor-Nina",
   "start": "2026-11-29T14:16:25.883Z",
-  "summary": "The usage watch is still running and looks healthy.",
-  "mtime": 1795965384435
+  "summary": "The usage watch is still running normally and the usage level never left ok, so it had nothing to report and I sent no messages.",
+  "mtime": 1795967218708.52
  },
  "61e09aa1-d203-4ea2-99fe-b8aea6be1401": {
   "file": "2026-11-29-11-29-20---00-KAS-check-Cora.md",
@@ -415,7 +415,7 @@
   "title": "KAS-check-Cora",
   "start": "2026-11-29T14:29:20.040Z",
   "summary": "The tester passed this lane 5 of 5 at a9e0abe, and the supervisor's own count matches mine.",
-  "mtime": 1795962929251.5815
+  "mtime": 1795966153655
  },
  "77b1b310-0b13-4aba-860b-69bb111aaaf1": {
   "file": "2026-11-29-11-29-15---00-KAS-gpu-Gaia.md",
@@ -443,30 +443,51 @@
    },
    {
     "kind": "task",
-    "key": "byqp9eupq",
+    "key": "b73ofoeg9",
     "depth": 1,
-    "short": "byqp9eupq",
-    "file": "2026-11-29-11-29-15---11-35-35-task-byqp9eupq.txt"
+    "short": "b73ofoeg9",
+    "file": "2026-11-29-11-29-15---11-58-30-task-b73ofoeg9.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b7igzockd",
+    "depth": 1,
+    "short": "b7igzockd",
+    "file": "2026-11-29-11-29-15---12-02-38-task-b7igzockd.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bnutuxahm",
+    "depth": 1,
+    "short": "bnutuxahm",
+    "file": "2026-11-29-11-29-15---12-32-52-task-bnutuxahm.txt"
    },
    {
     "kind": "task",
     "key": "bba2sw4d7",
     "depth": 1,
     "short": "bba2sw4d7",
-    "file": "2026-11-29-11-29-15---11-53-11-task-bba2sw4d7.txt"
+    "file": "2026-11-29-11-29-15---12-51-05-task-bba2sw4d7.txt"
    },
    {
     "kind": "task",
-    "key": "b73ofoeg9",
+    "key": "byqp9eupq",
     "depth": 1,
-    "short": "b73ofoeg9",
-    "file": "2026-11-29-11-29-15---11-58-30-task-b73ofoeg9.txt"
+    "short": "byqp9eupq",
+    "file": "2026-11-29-11-29-15---12-51-05-task-byqp9eupq.txt"
+   },
+   {
+    "kind": "task",
+    "key": "btdw52d6a",
+    "depth": 1,
+    "short": "btdw52d6a",
+    "file": "2026-11-29-11-29-15---12-51-36-task-btdw52d6a.txt"
    }
   ],
   "title": "KAS-gpu-Gaia",
   "start": "2026-11-29T14:29:15.624Z",
-  "summary": "I've restarted the log watch for the next 30 minutes.",
-  "mtime": 1795964561321.8796
+  "summary": "That was the expiry of the previous watch.",
+  "mtime": 1795968189380.656
  },
  "fa433e3b-88cd-4132-855b-e80eabda66fd": {
   "file": "2026-11-29-11-29-15---00-KAS-media-Mila.md",
@@ -477,11 +498,25 @@
     "depth": 1,
     "short": "b8jy00y4x",
     "file": "2026-11-29-11-29-15---11-31-19-task-b8jy00y4x.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bf4ma9ql3",
+    "depth": 1,
+    "short": "bf4ma9ql3",
+    "file": "2026-11-29-11-29-15---12-01-33-task-bf4ma9ql3.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bx4x73ioi",
+    "depth": 1,
+    "short": "bx4x73ioi",
+    "file": "2026-11-29-11-29-15---12-31-45-task-bx4x73ioi.txt"
    }
   ],
   "title": "KAS-media-Mila",
   "start": "2026-11-29T14:29:15.988Z",
-  "summary": "The media loop (PID 18184) is still on its first slug, modulos-mentoria-dza, and is making progress.",
-  "mtime": 1795964497893.4243
+  "summary": "The supervisor agrees: the media loop stays as it is, one process with one ffmpeg, and I'm making no changes.",
+  "mtime": 1795968355071.9045
  }
 }

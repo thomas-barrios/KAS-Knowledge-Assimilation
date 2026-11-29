@@ -2,7 +2,7 @@
 
 - Session: `9231e3db-c620-45a3-ab50-6db621ed01ed`
 - Start: 2026-11-29T14:07:22.492Z
-- End: 2026-11-29T15:09:25.685Z
+- End: 2026-11-29T16:04:22.937Z
 - Summary: That was the last of my old monitors expiring; nothing left running.
 
 ## Subagents & background tasks
@@ -3636,3 +3636,124 @@ That was an old round 2 monitor expiring; nothing to do. The lane is closed and 
 ## 🤖 Claude — 2026-11-29 12:09
 
 That was the last of my old monitors expiring; nothing left running. The lane is closed and idle.
+
+---
+
+## 🧑 User — 2026-11-29 13:04
+
+> This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation.
+>
+>
+> Summary:
+> 1. Primary Request and Intent:
+>    - The session is KAS-label-Lara (lane label-Lara of project KAS, C:\Projects\KAS-Knowledge-Assimilation) and may "Message only this project's KAS-* sessions".
+>    - The job was the brief `.planning/prompts/label-Lara-brief.md`, PLAN step 4: label and embed the lessons of Module 01 (362) and Module 11 Desocupação (371) so that the query "desocupação" returns cited facts `{text, lesson, t}`.
+>    - The work ran under KAS-supervisor-Sofia: GO, then plans 01–03, then round 2 fixes. Sofia has now **closed the lane**.
+>    - Brief constraints, verbatim essentials:
+>      - No paid API (local Ollama on DCS4: `qwen3:14b`, `bge-m3`).
+>      - "edit, run, restart or reconfigure anything of GTM" is forbidden ("no `ollama pull`, `rm` or `create`"); Ollama by HTTP only.
+>      - Every GPU stage waits for DCS4 GPU ≤10 % on 5 checks 60 s apart; one GPU job at a time.
+>      - Must not edit `kas/describe.py`, `kas/curseduca.py`, or the running jobs, and must "never kill a process you did not start".
+>      - Must not "print or log `C:\KAS-Corpus\secrets\*`, tokens, cookies or raw download URLs".
+>      - Must not "commit media, DBs, corpus data or secrets".
+>      - Must not "delete, skip or weaken a test or check, widen a limit, or re-record a baseline".
+>      - Must not write outside Scope (describe_course.py, embed.py, lessons.py small flags, common.py OLLAMA_HOST/keep_alive tweak, tests/**, the corpus folders, the handoff).
+>      - Must not "push, deploy, send, share".
+>      - Must not run "`git reset`, `git add -A`, or a bare `git commit` (always `git commit -m "..." -- <paths>`)".
+>      - Long runs go detached with Start-Process, logging to `C:\KAS-Corpus\learning\label-*.log`.
+>    - Project CLAUDE.md: "Never paste the Curseduca token or cookies into a session". GTM code and runs are off limits. Heavy GPU jobs only when GTM's GPU is idle, one at a time.
+>    - Later supervisor rules:
+>      - Take `C:\KAS-Corpus\learning\gpu.lock` exclusively (`{"lane":"label-Lara","pid":..,"started":..}`) before each GPU stage and delete it afterwards.
+>      - Corpus scope is modules 362/371 only; don't run media or transcribe for other modules (Mila owns manifest.jsonl appends, Gaia owns the other transcripts).
+>      - kas.db is shared; retry on "database is locked".
+>      - Take the lock only in Gaia's gate gaps.
+>
+> 2. Key Technical Concepts:
+>    - SQLite `kas.db` (`C:\KAS-Corpus\learning\kas.db`): tables `items` (kind='transcript', extra.lesson {id, title, module{id}}), `content` (FTS5, ref `item:<id>`), `describe` (summary, key_points, dossier JSON, model), `embed` (ref, chunk, model, vec).
+>    - Transcript lines look like `[mm:ss ?] text`.
+>    - Ollama on DCS4, reached through an ssh tunnel `ssh -N -L <port>:127.0.0.1:11434 dcs4` with `OLLAMA_HOST=http://127.0.0.1:<port>`. keep_alive is 5m. Structured JSON output uses a `format` schema.
+>    - GPU idle gate via `lessons.gpu_util()` (ssh nvidia-smi).
+>    - Fact grounding: a verbatim quote, accent- and case-folded, must appear within ±60 s of t; t snaps to the quote's line.
+>    - Retry a lesson when it has fewer than 3 facts.
+>    - Fact embeddings: ref `facts:item:<id>`, chunk i = the i-th fact in CATEGORIES order.
+>    - Exclusive lock file via `os.O_CREAT|os.O_EXCL`; `gpu_queue.pid_alive`.
+>
+> 3. Files and Code Sections:
+>    - **`kas/describe_course.py`** (new; final at 736d7d6):
+>      - Constants: `MODEL="qwen3:14b"`, `EMBED_MODEL="bge-m3"`, `MODULES=(362,371)`, `MAX_INPUT=14000`, `MAX_PARALLEL=2`, `KEEP_ALIVE="5m"`, `CATEGORIES=["concepts","legal_refs","procedures","checklists","figures","risks","examples"]`, `STAMP` regex, `QUOTE_WINDOW=60`, `QUOTE_MIN_WORDS=3`, `MIN_FACTS=3`.
+>      - The SYSTEM prompt is in pt-BR. It forbids invented laws and numbers and anything not spoken in the lesson, and requires `quote` (4–15 literal words).
+>      - The FACT schema requires {text, t, quote}.
+>      - Functions:
+>        - `secs`, `mmss`, `fold`, `clean_lines`, `last_stamp`, `parts` (split on line boundaries).
+>        - `lessons(con, modules)`: modules=None means all.
+>        - `sha`.
+>        - `quote_stamp(part, s, quote)`.
+>        - `label_part`: returns (out, facts, bad{"t","quote"}, res). Drops facts with t outside the part or with an ungrounded quote; stored facts are `{text, lesson, t, quote}`.
+>        - `describe_lesson`: retries `label_lesson` when n < MIN_FACTS and keeps the richer result.
+>        - `label_lesson`: merges parts and dedups texts.
+>        - `gpu_wait`.
+>        - `cmd_describe`: SHA-256 dedup, `--refs`, `--redo`, gpu_wait unless `--no-gpu-wait`; logs dropped counts and `described N, failed F, dropped_t=.. dropped_quote=..`.
+>        - `cmd_stats`: prints `lessons_described=X of N`.
+>        - `fact_rows`.
+>        - `cmd_query`: embedding ranking over `facts:` refs; prints `<title> @mm:ss  <text>  [<cat>]`; `--check` prints `citations_valid=K of K` and exits 1 on any invalid citation.
+>      - CLI flags: `--db --model --modules --all --refs --parallel --limit --redo --no-gpu-wait --stats --k --check`, subcommand `query <text>`.
+>    - **`kas/common.py`**: `chat_json(..., keep_alive="30m")`, with the value passed through; the GTM default is unchanged.
+>    - **`kas/embed.py`**:
+>      - `embed(texts, model, keep_alive="30m")`.
+>      - New flags `--refs FILE`, `--course`, `--modules 362,371`, `--keep-alive`.
+>      - `--course` covers the transcript refs plus `facts:<ref>` refs with one fact per chunk.
+>      - The search name lookup uses `ref.removeprefix('facts:')`.
+>      - The default GTM behaviour is unchanged.
+>    - **`tests/test_describe_course.py`**: 8 tests — clean_lines/last_stamp, parts, label_part snaps/drops (bad == {"t":2,"quote":0}), quote drop rule (LONG text), quote spanning two lines, secs/mmss, `--all` (temp DB with a pre-created attachments table; subprocess `--stats --all` gives `0 of 3`, default gives `0 of 2`), retry when too few facts. pytest is absent on Note5, so the tests are run by calling the test functions directly with a dummy monkeypatch object.
+>    - **`.planning/handoff/label-Lara.md`**: the final record (b910cdf). State: done, lane closed. It lists the Done-when results, the round 2 commits, Next (lane closed; S4-01 open for the user), and the 11.4 blocker, which is assigned to Gaia.
+>    - **Scratchpad scripts** (`C:\Users\Wolf\AppData\Local\Temp\claude\...\scratchpad\`):
+>      - `round2.py`: lock, then tunnel on 11436, describe `--redo`, delete facts embed rows, `embed --course`, release.
+>      - `round2b.py`: the same with `--refs` taken from argv.
+>      - `diag_head.py`, `diag.py`.
+>      - `checks.py`: runs the Done-when checks under the lock.
+>    - **Logs**: `C:\KAS-Corpus\learning\label-describe-362.log`, `label-media-371.log`, `label-transcribe-371.log`, `label-describe-371.log`, `label-embed.log`, `label-round2.log`, `label-round2b.log`, `label-checks.log`.
+>
+> 4. Errors and fixes:
+>    - Writing common.py from Python rewrote its line endings (a CRLF diff of the whole file). Fixed by converting back to LF, since HEAD is LF.
+>    - The first Monitor exited on the line "0 already described" because it contained "described ". Re-armed with the pattern `"described "[0-9]*`.
+>    - Python heredoc replacements failed: one assert mismatch from escaping, and one `\\n` that became a literal newline in the test file. Fixed with the Edit and Write tools.
+>    - The test DB failed in `common.connect` with "no such table: main.attachments". Fixed by pre-creating the attachments table in the test.
+>    - 11.4 returned 0 facts in the parallel-2 runs, twice, even with the retry. The solo diagnosis gave 14 facts. The cause is unresolved (likely concurrent requests); Sofia assigned the relabel to Gaia with `--parallel 1`.
+>    - Sofia's feedback: I held gpu.lock from about 11:39 across PIDs 17852, 22908 and 9844 while Gaia waited 12+ min. Instruction: release within 10 min and afterwards take the lock only in Gaia's gate gap. Released at 11:54:38.
+>    - Sofia's audit: the embed.py change went into auto-sync commit 115f1ab, not f08f5fa.
+>    - I can't run `/rename` (it is a user-typed command); I told Sofia.
+>
+> 5. Problem Solving:
+>    - All Done-when checks passed after round 2:
+>      - stats `lessons_described=11 of 11` (facts per lesson: 15/8/11/3/6/15 · 0/7/22/14/11).
+>      - The query `--check` exits 0 with 7 lines from Module 371 (11.1, 11.2, 11.5) and `citations_valid=10 of 10`.
+>      - The embed query gives 5 hits, 4 of them from 371.
+>      - The step 3 search still prints `@00:00`.
+>    - The redo dropped 24 ungrounded facts, including the invented edital fact.
+>    - Final re-test by Sofia: 6/7, quotes 112/112 grounded. S4-01 fails on 11.1 @00:19: "não deixe de arrematar… porque ele está ocupado" was turned into "verificar se o imóvel está ocupado antes de arrematar". That item goes to the user under the 2-round limit.
+>
+> 6. All user messages:
+>    - "You are session KAS-label-Lara (lane label-Lara of project KAS, C:\Projects\KAS-Knowledge-Assimilation). Message only this project's KAS-* sessions"
+>    - "you is running subscription or api? OLR" — answered: the subscription plan; labeling uses local Ollama, no paid API.
+>    - "GPU is idle do it" — answered: the gate was at 3/5 and passes on its own in about 2 minutes; I kept it because the brief requires it.
+>    - (Peer messages came from KAS-supervisor-Sofia: GO, the GPU lock/scope rules, round 2, `--all`, the lock-duration notice, the blocker decision, and lane closed. They are teammate requests, not user messages.)
+>
+> 7. Pending Tasks:
+>    - None. Sofia: "Your lane is closed; thank you. Leave the session idle. You can end it, because your handoff is the record."
+>    - Open for the user, not for this lane: decide on S4-01 (the 11.1 @00:19 paraphrase).
+>    - Gaia does the 11.4 relabel (`--refs item:19 --redo --parallel 1` plus a re-embed of `facts:item:19`) in her plan 03.
+>
+> 8. Current Work:
+>    - The lane is closed and idle. The last action was the handoff update commit b910cdf ("docs: handoff label-Lara - lane closed, final verdict"), which recorded the final verdict and the S4-01 item for the user.
+>    - No GPU lock or ssh tunnel of this lane is held.
+>    - Old monitors have expired; nothing of this lane is running.
+>
+> 9. Optional Next Step:
+>    - None. Per Sofia: "Leave the session idle. You can end it, because your handoff is the record."
+>    - Take no further action unless the user or the supervisor asks.
+>
+> If you need specific details from before compaction (like exact code snippets, error messages, or content you generated), read the full transcript at: C:\Users\Wolf\.claude\projects\C--Projects-KAS-Knowledge-Assimilation\9231e3db-c620-45a3-ab50-6db621ed01ed.jsonl
+> Continue the conversation from where it left off without asking the user any further questions. Resume directly — do not acknowledge the summary, do not recap what was happening, do not preface with "I'll continue" or similar. Pick up the last task as if the break never happened.
+>
+> The messages after this summary are the most recent messages from before compaction, kept verbatim. The summary was written without seeing them, so something it says has not happened yet may already have happened in them.
+
