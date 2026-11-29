@@ -1,0 +1,18 @@
+lock: {"lane": "gpu-Gaia", "pid": 3284, "started": "2026-11-29T18:19:21-0300"}
+11872 alive: True
+15080 alive: True
+3284 alive: True
+2026-11-29 18:18:45   2922 ok 720s frames=4 Aula 04 - Documenta├º├úo e registro parte 01
+2026-11-29 18:19:31   2923 ok 130s frames=4 Aula 05 - Documenta├º├úo e registro parte 02
+2026-11-29 18:16:25 GPU START transcribe 4 lessons 54 min audio lock=gpu-Gaia pid=3284
+2026-11-29 18:17:09 GPU END transcribe exit 0 in 44s
+145,4 GB on DCS4
+deletes: 0
+Note5 free 95,8 GB
+18:20
+TOTAL                                        285   282         285 282      172        170        170 170        11       11
+short=22
+
+c5dc86d docs: handoff media-Mila - take back bonus+outros
+
+[killed]

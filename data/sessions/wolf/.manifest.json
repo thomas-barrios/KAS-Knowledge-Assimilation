@@ -275,12 +275,19 @@
     "depth": 2,
     "short": "bcdyaxmzw",
     "file": "2026-11-29-10-00-13---15-05-21---15-05-26-task-bcdyaxmzw.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b0e7qyg3z",
+    "depth": 1,
+    "short": "b0e7qyg3z",
+    "file": "2026-11-29-10-00-13---18-22-44-task-b0e7qyg3z.txt"
    }
   ],
   "title": "KAS-supervisor-Sofia",
   "start": "2026-11-29T13:00:13.967Z",
-  "summary": "Mila finished turma39 at 17:48, and 166 lessons now have audio and keyframes.",
-  "mtime": 1795985401516.0857
+  "summary": "The video copy to DCS4 is nearly done: 175 of 200 GB, finishing around 19:50.",
+  "mtime": 1795990270709.2556
  },
  "b6918713-2dde-470e-82c2-146274169764": {
   "file": "2026-11-29-10-00-36---00-KAS-owner-Anny.md",
@@ -441,15 +448,15 @@
   "title": "KAS-label-Lara lane coordination",
   "start": "2026-11-29T14:07:22.492Z",
   "summary": "That was the last of my old monitors expiring; nothing left running.",
-  "mtime": 1795982843602
+  "mtime": 1795990043603
  },
  "0b7dc2a9-bddf-47bb-b621-a48fe8b5008d": {
   "file": "2026-11-29-11-16-25---00-KAS-monitor-Nina.md",
   "comps": [],
   "title": "KAS-monitor-Nina",
   "start": "2026-11-29T14:16:25.883Z",
-  "summary": "The usage watch is still running and the level is still ok (5-hour window 7%, 7-day window 36%), so it had nothing to report and I sent no messages.",
-  "mtime": 1795983386538
+  "summary": "The usage watch is still running and the level is still ok (5-hour window 2%, 7-day window 37%), so it had nothing to report and I sent no messages.",
+  "mtime": 1795988833771.1821
  },
  "61e09aa1-d203-4ea2-99fe-b8aea6be1401": {
   "file": "2026-11-29-11-29-20---00-KAS-check-Cora.md",
@@ -457,7 +464,7 @@
   "title": "KAS-check-Cora",
   "start": "2026-11-29T14:29:20.040Z",
   "summary": "The tester passed this lane 5 of 5 at a9e0abe, and the supervisor's own count matches mine.",
-  "mtime": 1795984155092
+  "mtime": 1795987755106
  },
  "77b1b310-0b13-4aba-860b-69bb111aaaf1": {
   "file": "2026-11-29-11-29-15---00-KAS-gpu-Gaia.md",
@@ -608,12 +615,26 @@
     "depth": 1,
     "short": "bb59776e2",
     "file": "2026-11-29-11-29-15---17-30-31-task-bb59776e2.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bts8bvld4",
+    "depth": 1,
+    "short": "bts8bvld4",
+    "file": "2026-11-29-11-29-15---18-01-06-task-bts8bvld4.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bjrifvvj7",
+    "depth": 1,
+    "short": "bjrifvvj7",
+    "file": "2026-11-29-11-29-15---18-31-43-task-bjrifvvj7.txt"
    }
   ],
   "title": "KAS-gpu-Gaia",
   "start": "2026-11-29T14:29:15.624Z",
-  "summary": "Every lesson in the manifest is transcribed (166 of 166), and 17 of the 18 immersion recordings have speaker labels.",
-  "mtime": 1795986073170.5908
+  "summary": "No failures. 176 of 177 lessons are transcribed; the one new lesson goes in the next batch.",
+  "mtime": 1795989748190.4502
  },
  "fa433e3b-88cd-4132-855b-e80eabda66fd": {
   "file": "2026-11-29-11-29-15---00-KAS-media-Mila.md",
@@ -671,7 +692,7 @@
   "title": "KAS-media-Mila",
   "start": "2026-11-29T14:29:15.988Z",
   "summary": "imersao-turma39 is finished, and I've told the supervisor.",
-  "mtime": 1795985379860.077
+  "mtime": 1795987754718
  },
  "8e352f09-e1dd-4d81-b5c9-2d51886e25b3": {
   "file": "2026-11-29-14-05-56---00-KAS-verify-Vera.md",
@@ -708,7 +729,7 @@
   "title": "KAS-verify-Vera",
   "start": "2026-11-29T17:05:56.658Z",
   "summary": "Sofia has put the bad-fact decision on the board for you and recommends option (a), the fixed negation rule.",
-  "mtime": 1795982735976
+  "mtime": 1795989935970
  },
  "a2315f27-5e92-4d82-abc0-d8f0fff19e6f": {
   "file": "2026-11-29-14-08-47---00-KAS-store-Dana.md",
@@ -724,6 +745,6 @@
   "title": "KAS-store-Dana",
   "start": "2026-11-29T17:08:47.899Z",
   "summary": "Copy running (robocopy PID 15080).",
-  "mtime": 1795982911361
+  "mtime": 1795990111357
  }
 }
