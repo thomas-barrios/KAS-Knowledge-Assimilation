@@ -168,20 +168,27 @@
     "depth": 1,
     "short": "bzc3i1re5",
     "file": "2026-11-29-08-30-16---09-46-40-task-bzc3i1re5.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bod4ia3ta",
+    "depth": 1,
+    "short": "bod4ia3ta",
+    "file": "2026-11-29-08-30-16---09-54-47-task-bod4ia3ta.txt"
    }
   ],
   "title": "Claude in Chrome browser automation",
   "start": "2026-11-29T11:30:16.730Z",
-  "summary": "The transcription job (pid 23192) is still waiting for DCS4's GPU to go idle.",
-  "mtime": 1795958205916.7563
+  "summary": "I've handed everything to Supervisor-Sofia; she hasn't read either message yet.",
+  "mtime": 1795958276576.8335
  },
  "c60b0f73-eb04-4d34-85bd-68be87174aeb": {
   "file": "2026-11-29-10-00-13---00-Supervisor-Sofia.md",
   "comps": [],
   "title": "Supervisor-Sofia",
   "start": "2026-11-29T13:00:13.967Z",
-  "summary": "I've taken over watching Clara's two jobs on Note5, and both are running fine.",
-  "mtime": 1795958158752.0884
+  "summary": "Clara's session has closed, so I now own the whole KAS run and I'm the only one watching both jobs.",
+  "mtime": 1795958285711.0713
  },
  "b6918713-2dde-470e-82c2-146274169764": {
   "file": "2026-11-29-10-00-36---00-Owner-Anny.md",
