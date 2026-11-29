@@ -1,14 +1,14 @@
 # Handoff: gpu-Gaia
 
-Updated: 2026-11-29 12:54 · state: running · last commit: 6229858 feat(step5): gpu_queue batch cap = ~10 min GPU
+Updated: 2026-11-29 14:18 · state: running (describe/embed held) · last commit: 6229858 feat(step5): gpu_queue batch cap = ~10 min GPU
 Brief: `.planning/prompts/gpu-Gaia-brief.md`
 
 ## Progress
 
 - [x] 01 S5-G1 gpu_queue.py lock + idle gate + batch loop (c910426); diarize/describe/embed stages + `--stages` (a1e6513); `python tests/test_gpu_queue.py` = 12 passed
-- [ ] 01 S5-G2 transcribe all manifest ok rows: transcribed=60 of 155 (manifest 155 of 282; fetch all done 12:37). Queue PID 12784 `--run --redo item:19 --idle-exit 240`, all four stages, batch cap ~10 min GPU (13 h audio / 40 lessons; describe 24; diarize by measured speed)
-- [ ] 02 S5-G3 diarize turma38/39: stage built, runs once their transcripts exist (diarized=0 of 0 so far)
-- [ ] 03 describe + embed: GO from supervisor (b720ecf); queue runs them only after transcribe/diarize drain, --parallel 1; item:19 redo + facts re-embed done once first
+- [ ] 01 S5-G2 transcribe: transcribed=159 of 159 (manifest still growing; media-Mila). Queue PID 17116 `--run --stages transcribe,diarize --idle-exit 240`
+- [ ] 02 S5-G3 diarize turma38/39: diarized=6 of 11 at 113-118x; [SPEAKER_nn] tags in lesson.md via cmd_md
+- [ ] 03 describe + embed: HELD (user chose B: verify-Vera writes kas/verify_facts.py). On supervisor go: add a verify stage after each describe batch (same refs, <= 10 min GPU), then restart with all stages + `--redo item:19`
 
 ## Next
 
