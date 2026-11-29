@@ -12,7 +12,8 @@ import assimilate  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from config import MEDIA as OUT  # noqa: E402
-SOURCE_KEY = "youtube:infonova"
+SOURCE_KEY = "curseduca:learning"  # KAS (was youtube:infonova)
+COMPANY = "learning"
 BATCH = 200
 
 
@@ -50,11 +51,10 @@ def main():
         if r.get("audio"):
             rows.setdefault(Path(r["audio"]).stem, []).append(r)
     files = []
-    for diar in sorted((OUT / "transcripts").glob("*.diar.json")):
-        stem = diar.name[:-len(".diar.json")]
-        tj, tt = diar.with_name(stem + ".json"), diar.with_name(stem + ".txt")
-        if not tj.exists():
-            continue
+    # KAS: every transcript, diarized or not (GTM registered only *.diar.json)
+    for tj in sorted(p for p in (OUT / "transcripts").glob("*.json") if not p.name.endswith(".diar.json")):
+        stem = tj.stem
+        diar, tt = tj.with_name(stem + ".diar.json"), tj.with_name(stem + ".txt")
         doc = json.loads(tj.read_text(encoding="utf-8"))
         text = render(doc)
         if not tt.exists() or tt.read_text(encoding="utf-8") != text:
@@ -65,10 +65,10 @@ def main():
         first = (yt or rec or [{}])[0]
         # one transcript per blob: filed under YouTube if the video is there, else under the recording's source
         skey = SOURCE_KEY if yt or not rec else rec[0]["source_key"]
-        recordings = ([f"youtube:{stem}"] if yt else []) + [f"item:{m['item_id']}" for m in rec]
+        recordings = ([f"curseduca:{stem}"] if yt else []) + [f"item:{m['item_id']}" for m in rec]
         fidx = OUT / "frames" / stem / "index.json"
         files.append({
-            "source_key": skey, "company": first.get("company") or "infonova",
+            "source_key": skey, "company": first.get("company") or COMPANY,
             "path": f"transcripts/{stem}.txt",
             "local_path": str(tt),
             "name": Path(doc.get("name") or stem).stem + ".txt",
@@ -77,13 +77,14 @@ def main():
             "remote_id": doc.get("sha256"),
             "text": text, "lang": doc.get("language") if doc.get("language_probability") else "pt",
             "extra": {
-                "kind": "transcript", "recording": recordings[0] if recordings else f"youtube:{stem}",
+                "kind": "transcript", "recording": recordings[0] if recordings else f"curseduca:{stem}",
                 "recordings": recordings, "video_sha256": doc.get("sha256"),
                 "video_names": sorted({m["name"] for m in mrows}), "takeout_members": sorted({m["member"] for m in mrows}),
                 "video_size": first.get("size"), "duration_s": round(doc.get("duration_s") or 0, 1),
                 "speakers": len(doc.get("speakers") or []), "model": doc.get("model"),
                 "diarization": (doc.get("diarization") or {}).get("model"), "repeat_segments": doc.get("repeat_segments"),
-                "json": str(tj), "diar_json": str(diar), "audio": str(OUT / "audio" / (stem + ".opus")),
+                "json": str(tj), "diar_json": str(diar) if diar.exists() else None,
+                "lesson": first.get("lesson"), "audio": str(OUT / "audio" / (stem + ".opus")),
                 "frames_index": str(fidx) if fidx.exists() else None,
             },
         })
@@ -95,7 +96,7 @@ def main():
         "SELECT source_key, path, size, id FROM items WHERE kind='transcript' AND path LIKE 'transcripts/%'")}
     done = {k for k, iid in regd.items() if has_content(con, iid)}
     new = [f for f in files if (f["source_key"], f["path"], f["size"]) not in done]
-    with assimilate.run(con, "youtube-register", "infonova", notes=f"{len(new)} new of {len(files)}") as run:
+    with assimilate.run(con, "curseduca-register", COMPANY, notes=f"{len(new)} new of {len(files)}") as run:
         for i in range(0, len(new), BATCH):
             batch = new[i:i + BATCH]
             for f in batch:
@@ -125,9 +126,9 @@ def main():
     copied = copy_to_repo()
     hours = sum(f["extra"]["duration_s"] for f in files) / 3600
     nyt = sum(1 for f in files if f["source_key"] == SOURCE_KEY)
-    assimilate.system(con, "youtube", "infonova", items=nyt, cursor=f"{len(files)} transcripts ({nyt} youtube)",
+    assimilate.system(con, "curseduca", COMPANY, items=nyt, cursor=f"{len(files)} transcripts",
                       last_run_at=assimilate.db.now(),
-                      notes=f"Takeout videos -> audio/transcripts/keyframes; transcripts registered as items ({hours:.1f} h)")
+                      notes=f"course videos -> audio/transcripts/keyframes; transcripts registered as items ({hours:.1f} h)")
     print(f"registered {len(new)} new, {len(files)} total transcripts ({hours:.1f} h); repo copy {copied}")
 
 
@@ -138,9 +139,9 @@ def companions(con, f, iid):
     """The .json, .diar.json and .opus of a transcript as v2 items next to it (same source_key), for the repo."""
     ex = f["extra"]
     rows = [(f"transcripts/{Path(ex['json']).name}", ex["json"], "transcript-json"),
-            (f"transcripts/{Path(ex['diar_json']).name}", ex["diar_json"], "transcript-diar"),
+            (f"transcripts/{Path(ex['diar_json']).name}", ex["diar_json"], "transcript-diar") if ex["diar_json"] else None,
             (f"audio/{Path(ex['audio']).name}", ex["audio"], "transcript-audio")]
-    for path, local, kind in rows:
+    for path, local, kind in filter(None, rows):
         p = Path(local)
         if not p.exists():
             continue

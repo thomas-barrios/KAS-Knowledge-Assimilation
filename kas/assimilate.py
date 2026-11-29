@@ -19,7 +19,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import db  # noqa: E402
 
-COMPANIES = ("infonova", "plenty")
+COMPANIES = ("infonova", "plenty", "learning")  # KAS: corpus name
 from config import RAW as DATA  # noqa: E402
 
 REGISTRY = """
