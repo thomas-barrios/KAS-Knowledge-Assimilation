@@ -1,0 +1,8 @@
+.planning/run-watch-state-check-Cora.json
+.planning/run-watch-state-gpu-Gaia.json
+.planning/run-watch-state-label-Lara.json
+.planning/run-watch-state-media-Mila.json
+.planning\run-watch-state-check-Cora.json ['a1e6513', 'dbf76f1', '6229858']
+.planning\run-watch-state-gpu-Gaia.json ['a1e6513', 'dbf76f1', '6229858']
+.planning\run-watch-state-label-Lara.json ['a1e6513', 'dbf76f1', '6229858']
+.planning\run-watch-state-media-Mila.json ['a1e6513', 'dbf76f1', '6229858']

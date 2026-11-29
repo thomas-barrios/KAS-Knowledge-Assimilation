@@ -1,0 +1,42 @@
+5: duration in manifest.jsonl, keeps non-video files under meta/, deletes the zip.
+7: import argparse, hashlib, json, os, re, shutil, subprocess, sys, threading, time, zipfile
+8: from concurrent.futures import ThreadPoolExecutor
+9: from pathlib import Path
+18: from config import MEDIA as OUT  # noqa: E402
+50: def manifest_done():
+52:     m = OUT / "manifest.jsonl"
+64: def append_manifest(row):
+65:     with lock, open(OUT / "manifest.jsonl", "a", encoding="utf-8") as f:
+99:     r = subprocess.run(["ffmpeg", "-v", "info", "-hide_banner", "-y", "-skip_frame", "nokey", "-i", str(tmp),
+108:             p.unlink()
+117: def encode(tmp, sha, row):
+128:             r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp), "-vn", "-ac", "1",
+134:                     "Output file does not contain" in r.stderr else "ffmpeg-error"
+136:                 part.unlink(missing_ok=True)
+146:         tmp.unlink(missing_ok=True)
+147:         append_manifest(row)
+152:     done = manifest_done()
+183:                 tmp.unlink(missing_ok=True)
+186:                 append_manifest({"zip": zpath.name, "member": info.filename, "size": info.file_size,
+230:     m = OUT / "manifest.jsonl"
+260:     m = OUT / "manifest.jsonl"
+279:         t.unlink()
+297:                 z.unlink()
+315:                 z.unlink()
+2: import json
+3: import os
+4: import socket
+5: import sys
+6: import threading
+7: import time
+8: from pathlib import Path
+11: import db  # noqa: E402
+55:         from classify import Clients
+165:         import requests
+lessons with file: 282
+
+[32;1mId    [0m[32;1m Name           [0m[32;1m PSJobTypeName  [0m[32;1m State        [0m[32;1m HasMoreData    [0m[32;1m Location            [0m[32;1m Command[0m
+[32;1m--    [0m [32;1m----           [0m [32;1m-------------  [0m [32;1m-----        [0m [32;1m-----------    [0m [32;1m--------            [0m [32;1m-------[0m
+1      Job1            BackgroundJob   Running       True            localhost            where ffmpeg
+[31;1mGet-ChildItem: [31;1mCannot find path 'C:\b' because it does not exist.[0m
+

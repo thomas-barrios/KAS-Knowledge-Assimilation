@@ -1,7 +1,7 @@
 # check-Cora brief: PLAN.md step 5 acceptance: corpus reconciliation and a citation spot-check tool
 
 Lane: check-Cora · supervisor: KAS-supervisor-Sofia · start: 05febe5
-Phase budget: 4 pts
+Phase budget: 2 pts
 Round limit: 2
 Model: sonnet. It's read-only over the corpus: no GPU and no API.
 

@@ -1,0 +1,7 @@
+17116
+2026-11-29 14:16:39   diarize speed 113x: next batch <= 18.8 h audio
+2026-11-29 14:16:39 GPU END diarize exit 0 in 593s
+2026-11-29 14:17:08 BATCH diarize done 5/5
+2026-11-29 14:17:08 STOP file present: exit
+
+[exited with code 0]

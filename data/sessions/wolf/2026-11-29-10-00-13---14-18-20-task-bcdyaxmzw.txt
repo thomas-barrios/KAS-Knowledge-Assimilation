@@ -1,0 +1,2 @@
+PROGRESS lane=gpu-Gaia head=f1888f4 pass=0 fail=0 untested=0 of=0 summaries=0 commits feat=8 fix=3 test=0 docs=13 other=3 decisions=0 defaults=0 d7=36 spent=2 pts/pass=? handoff=141m
+TRIGGER HANDOFF gpu-Gaia: 12 commits since .planning/handoff/label-Lara.md was updated -> lane updates it

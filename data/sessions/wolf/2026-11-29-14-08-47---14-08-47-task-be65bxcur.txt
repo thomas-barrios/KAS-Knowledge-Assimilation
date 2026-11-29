@@ -1,0 +1,56 @@
+
+Name                    Length
+----                    ------
+__pycache__             
+assimilate.py           12600
+check_corpus.py         8412
+common.py               7687
+config.py               742
+curseduca.py            14346
+db.py                   4865
+describe_course.py      15575
+describe.py             26689
+diarize.py              5767
+embed.py                4357
+export_fetch.py         7339
+frames_repo.py          5319
+gpu_queue.py            25101
+lessons.py              10405
+register.py             9520
+repo.py                 47581
+takeout_audio.py        16579
+transcribe.py           5384
+__pycache__             
+fixtures                
+test_check_corpus.py    6002
+test_describe_course.py 5033
+test_gpu_queue.py       7695
+
+{"zip": "curseduca", "member": "raw\\curseduca\\modulos-mentoria-dza\\362\\2733\\lesson.json", "name": "2733 1.1 - O plano.mp4", "size": 14970207, "sha256": "2c50ca769cb5ac540ca9f8868cc89706565b2b8e4630dbe880db51379c4f5d09", "zip_date": "2026-11-29 11:59", "company": "learning", "lesson": {"id": 2733, "title": "1.1 - O plano", "slug": "modulos-mentoria-dza", "module": {"id": 362, "title": "Módulo 01 - Primeiros Passos"}, "url": "https://portal.imobeduc.com.br/m/lessons/modulos-mentoria-dza?classId=2733", "json": "C:\\KAS-Corpus\\learning\\raw\\curseduca\\modulos-mentoria-dza\\362\\2733\\lesson.json"}, "duration_s": 250.046667, "status": "ok", "audio": "2c50ca769cb5ac54.opus", "frames": 5, "frames_s": 0.8}
+{"zip": "curseduca", "member": "raw\\curseduca\\modulos-mentoria-dza\\362\\2734\\lesson.json", "name": "2734 1.2 - Quem somos nós.mp4", "size": 78179238, "sha256": "728b34a14e36e523e9bfaacaba17ab8396f0c198ee7f43bf7a82ffe82c4384b2", "zip_date": "2026-11-29 11:59", "company": "learning", "lesson": {"id": 2734, "title": "1.2 - Quem somos nós", "slug": "modulos-mentoria-dza", "module": {"id": 362, "title": "Módulo 01 - Primeiros Passos"}, "url": "https://portal.imobeduc.com.br/m/lessons/modulos-mentoria-dza?classId=2734", "json": "C:\\KAS-Corpus\\learning\\raw\\curseduca\\modulos-mentoria-dza\\362\\2734\\lesson.json"}, "duration_s": 559.125, "status": "ok", "audio": "728b34a14e36e523.opus", "frames": 7, "frames_s": 3.7}
+159
+3:   lessons.py media [--slug S] [--module ID]   MP4 -> 16 kHz Opus + keyframes via takeout_audio.encode; manifest.jsonl
+4:   lessons.py gpu-pack DIR                      copy manifest + new audio to a GPU work folder (e.g. \\\\DCS4\\D$\\...)
+29: MANIFEST = MEDIA / "manifest.jsonl"
+32: def stamp(s):
+37: def lesson_files(slug=None, module=None):
+45: def manifest():
+47:     if MANIFEST.exists():
+48:         for line in MANIFEST.read_text(encoding="utf-8").splitlines():
+58: def sha256(p):
+66: def cmd_media(a):
+69:     done = manifest()
+91: def cmd_gpu_pack(a):
+95:     shutil.copy2(MANIFEST, w / "manifest.jsonl")
+97:     for r in manifest().values():
+104:     print(f"packed {n} audio files + manifest into {w}")
+107: def cmd_gpu_unpack(a):
+125: def ssh(cmd, timeout=None):
+130: def gpu_util():
+138: def cmd_transcribe_dcs4(a):
+165: def cmd_md(a):
+166:     rows = manifest()
+188:         def flush():
+211: def fold(s):
+216: def cmd_search(a):
+238: def main():

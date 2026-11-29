@@ -1,0 +1,4 @@
+opened 1 tabs in window 'new': KAS-verify-Vera  (claude: C:\Users\Wolf\.vscode\extensions\anthropic.claude-cod
+C:\Users\Wolf\AppData\Local\Microsoft\WinGet\Links\ffmpeg.exe
+False
+AMD Ryzen 7 9800X3D 8-Core Processor           

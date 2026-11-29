@@ -1,7 +1,7 @@
 # Supervisor prompt: KAS step 5 parallel lanes (gpu-Gaia, media-Mila, check-Cora) + step 4 (label-Lara) · KAS-supervisor-Sofia
 
-Workers: gpu-Gaia, media-Mila, check-Cora (briefs `.planning/prompts/<lane>-brief.md`) and label-Lara (`label-Lara-supervisor.md`). Start: 05febe5. Start 7d: 34 %.
-Phase budget: 17 pts (gpu 10 + media 3 + check 4), plus label-Lara's own 12 pts
+Workers: gpu-Gaia, media-Mila, check-Cora, verify-Vera (added 13:40, user chose S4-01 option B), store-Dana (added 13:50, user: videos to DCS4, delete Note5 copies) (briefs `.planning/prompts/<lane>-brief.md`) and label-Lara (`label-Lara-supervisor.md`). Start: 05febe5. Start 7d: 34 %.
+Phase budget: 24 pts (gpu 10 + media 3 + check 2 (was 4; done at 1) + verify 5 + store 4), plus label-Lara's own 12 pts
 Round limit: 2
 Log: `.planning/prompts/supervisor-Sofia-log.md`. Board: `.planning/prompts/SUPERVISOR-STATUS.md` (keep the Timeline table current).
 Guards: `.claude/run-watch.json`, plus each brief's Must not. GPU: one job at a time through `C:\KAS-Corpus\learning\gpu.lock`, only when DCS4 is idle. Fetch: 1–2 requests (the detached PID 17244, untouched). GTM off limits.
