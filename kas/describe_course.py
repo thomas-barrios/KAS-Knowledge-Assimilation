@@ -129,7 +129,7 @@ def label_part(title, part, model):
     facts, bad = {c: [] for c in CATEGORIES}, 0
     for c in CATEGORIES:
         for f in (out.get("facts") or {}).get(c) or []:
-            text, s = (f.get("text") or "").strip(), secs(f.get("t"))
+            text, s = STAMP.sub("", (f.get("text") or "").strip()).strip(), secs(f.get("t"))
             if not text:
                 continue
             if s is None or s < stamps[0] or s > stamps[-1]:
