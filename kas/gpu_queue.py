@@ -115,8 +115,9 @@ def wait_lock_free(poll=POLL_S):
 
 # ---- idle gate --------------------------------------------------------------------------------------------------
 
-def idle_gate(util=None, checks=IDLE_CHECKS, pct=IDLE_PCT, poll=POLL_S, sleep=time.sleep):
-    """Block until util() <= pct on `checks` consecutive polls `poll` s apart. A busy/unknown reading resets."""
+def idle_gate(util=None, checks=IDLE_CHECKS, pct=IDLE_PCT, poll=POLL_S, sleep=time.sleep, abort_on_busy=False):
+    """Block until util() <= pct on `checks` consecutive polls `poll` s apart. A busy/unknown reading resets,
+    or with abort_on_busy returns False at once (the caller holds the lock and must give it back)."""
     util = util or L.gpu_util
     quiet, busy_logged = 0, False
     while quiet < checks:
@@ -124,6 +125,9 @@ def idle_gate(util=None, checks=IDLE_CHECKS, pct=IDLE_PCT, poll=POLL_S, sleep=ti
         if u is not None and u <= pct:
             quiet += 1
         else:
+            if abort_on_busy:
+                log(f"GATE DCS4 GPU {u}% busy: lock released, waiting")
+                return False
             if quiet or not busy_logged:
                 log(f"GATE DCS4 GPU {u}% busy: waiting (GTM keeps it)")
                 busy_logged = True
@@ -476,10 +480,14 @@ def run(once=False, idle_exit_min=120, stages=STAGES):
                 time.sleep(300)
                 continue
             empty_since = None
+            # lock first, then the idle gate under it (taking it after the gate let other lanes take it during
+            # the gate, 3 times on 2026-11-29); a busy reading gives the lock back and waits for GTM without it
             wait_lock_free()
-            idle_gate()
             if not acquire():
-                log("LOCK taken by another lane after the gate: back to waiting")
+                continue
+            if not idle_gate(abort_on_busy=True):
+                release()
+                idle_gate(checks=1)
                 continue
             try:
                 job = next_job(failed, stages) or job  # the manifest may have grown during the gate

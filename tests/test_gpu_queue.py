@@ -53,6 +53,12 @@ def test_idle_gate_needs_consecutive_quiet_checks():
     assert len(calls) == 10  # 5,(50 reset),3,4,(None reset),1..5
 
 
+def test_idle_gate_abort_on_busy():
+    seq = iter([1, 2, 40])
+    assert G.idle_gate(util=lambda: next(seq), checks=5, poll=0, sleep=lambda s: None, abort_on_busy=True) is False
+    assert G.idle_gate(util=lambda: 0, checks=3, poll=0, sleep=lambda s: None, abort_on_busy=True) is True
+
+
 def test_pick_batch_limits():
     rows = [row(i, dur=900) for i in range(1, 8)]
     assert len(G.pick_batch(rows)) == 4  # 4 x 15 min = 60 min
