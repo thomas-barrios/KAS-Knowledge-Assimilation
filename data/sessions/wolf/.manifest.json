@@ -180,22 +180,135 @@
   "title": "Claude in Chrome browser automation",
   "start": "2026-11-29T11:30:16.730Z",
   "summary": "I've handed everything to Supervisor-Sofia; she hasn't read either message yet.",
-  "mtime": 1795958276576.8335
+  "mtime": 1795958355073.8257
  },
  "c60b0f73-eb04-4d34-85bd-68be87174aeb": {
-  "file": "2026-11-29-10-00-13---00-Supervisor-Sofia.md",
-  "comps": [],
-  "title": "Supervisor-Sofia",
+  "file": "2026-11-29-10-00-13---00-KAS-supervisor-Sofia.md",
+  "comps": [
+   {
+    "kind": "agent",
+    "key": "ae116b2877b9dc52b",
+    "depth": 1,
+    "short": "tester",
+    "file": "2026-11-29-10-00-13---11-18-21---00-agent-tester.md"
+   },
+   {
+    "kind": "task",
+    "key": "bejjdxmww",
+    "depth": 2,
+    "short": "bejjdxmww",
+    "file": "2026-11-29-10-00-13---11-18-21---11-18-22-task-bejjdxmww.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bjmz55224",
+    "depth": 2,
+    "short": "bjmz55224",
+    "file": "2026-11-29-10-00-13---11-18-21---11-18-22-task-bjmz55224.txt"
+   }
+  ],
+  "title": "KAS-supervisor-Sofia",
   "start": "2026-11-29T13:00:13.967Z",
-  "summary": "Clara's session has closed, so I now own the whole KAS run and I'm the only one watching both jobs.",
-  "mtime": 1795958285711.0713
+  "summary": "Tania's test of Lara's first plan (Module 01) passed all 3 checks: S4-01, S4-02 and the search regression.",
+  "mtime": 1795961943444.0835
  },
  "b6918713-2dde-470e-82c2-146274169764": {
-  "file": "2026-11-29-10-00-36---00-Owner-Anny.md",
+  "file": "2026-11-29-10-00-36---00-KAS-owner-Anny.md",
   "comps": [],
-  "title": "Owner-Anny",
+  "title": "KAS-owner-Anny",
   "start": "2026-11-29T13:00:36.094Z",
-  "summary": "As owner-Anny, I can't give you a run status yet, because KAS has no status board.",
-  "mtime": 1795957663225.3374
+  "summary": "I updated the Gantt to 11:17 (same link: https://claude.ai/artifact/7cnU2cLm6VV14pC1YrE7cG).",
+  "mtime": 1795961904384.7227
+ },
+ "8d054c75-6a0b-4d66-98ea-246e43f9ab2d": {
+  "file": "2026-11-29-10-57-55---00-You-are-session-KAS-label-Lara-(lane-label-Lara-of-project-KAS,-C--Projects-KAS-.md",
+  "comps": [],
+  "title": "You are session KAS-label-Lara (lane label-Lara of project KAS, C:\\Projects\\KAS-",
+  "start": "2026-11-29T13:57:55.988Z",
+  "summary": "API Error: 400 This API key is not scoped to a workspace, so this request must include the anthropic-workspace-id header with the ID of the workspace to use.",
+  "mtime": 1795960960208.1643
+ },
+ "c2b090d2-526e-49c8-9962-474d8dce9048": {
+  "file": "2026-11-29-11-03-32---00-Responde-solo--OK.md",
+  "comps": [],
+  "title": "Responde solo: OK",
+  "start": "2026-11-29T14:03:32.561Z",
+  "summary": "API Error: 400 This API key is not scoped to a workspace, so this request must include the anthropic-workspace-id header with the ID of the workspace to use.",
+  "mtime": 1795961013783.923
+ },
+ "fb80fc96-0429-4f55-b4f5-655d93c95224": {
+  "file": "2026-11-29-11-03-50---00-Responde-solo--OK.md",
+  "comps": [],
+  "title": "Responde solo: OK",
+  "start": "2026-11-29T14:03:50.054Z",
+  "summary": "",
+  "mtime": 1795961032616.8264
+ },
+ "6dedaea0-5f4a-4db0-ac36-a51d8ef78611": {
+  "file": "2026-11-29-11-05-24---00-Browser-automation-worker-launch-error.md",
+  "comps": [],
+  "title": "Browser automation worker launch error",
+  "start": "2026-11-29T14:05:24.338Z",
+  "summary": "I fixed the launcher so this tab error won't happen again.",
+  "mtime": 1795961367915.958
+ },
+ "9231e3db-c620-45a3-ab50-6db621ed01ed": {
+  "file": "2026-11-29-11-07-22---00-KAS-label-Lara-lane-coordination.md",
+  "comps": [
+   {
+    "kind": "task",
+    "key": "b0zpq0wup",
+    "depth": 1,
+    "short": "b0zpq0wup",
+    "file": "2026-11-29-11-07-22---11-10-36-task-b0zpq0wup.txt"
+   },
+   {
+    "kind": "task",
+    "key": "btg6rvzn8",
+    "depth": 1,
+    "short": "btg6rvzn8",
+    "file": "2026-11-29-11-07-22---11-11-03-task-btg6rvzn8.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bzakb68dc",
+    "depth": 1,
+    "short": "bzakb68dc",
+    "file": "2026-11-29-11-07-22---11-11-52-task-bzakb68dc.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bja2zvswk",
+    "depth": 1,
+    "short": "bja2zvswk",
+    "file": "2026-11-29-11-07-22---11-12-39-task-bja2zvswk.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bw6zjcpkt",
+    "depth": 1,
+    "short": "bw6zjcpkt",
+    "file": "2026-11-29-11-07-22---11-16-29-task-bw6zjcpkt.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bwsw0467h",
+    "depth": 1,
+    "short": "bwsw0467h",
+    "file": "2026-11-29-11-07-22---11-16-36-task-bwsw0467h.txt"
+   }
+  ],
+  "title": "KAS-label-Lara lane coordination",
+  "start": "2026-11-29T14:07:22.492Z",
+  "summary": "I told Sofia plan 01 is done at 05febe5, with the handoff updated.",
+  "mtime": 1795961886342.1997
+ },
+ "0b7dc2a9-bddf-47bb-b621-a48fe8b5008d": {
+  "file": "2026-11-29-11-16-25---00-KAS-monitor-Nina.md",
+  "comps": [],
+  "title": "KAS-monitor-Nina",
+  "start": "2026-11-29T14:16:25.883Z",
+  "summary": "The usage watch is running: the 5-hour window is at 51% and the 7-day window at 34% (level ok), so I sent no messages and wrote no log line.",
+  "mtime": 1795961817677.0505
  }
 }

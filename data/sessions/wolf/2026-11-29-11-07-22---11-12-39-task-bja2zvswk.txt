@@ -1,0 +1,8 @@
+11:14:39 DCS4 GPU 1% (idle 5/5)
+item:4 7 facts, 0 dropped (t outside lesson), 19s
+item:7 16 facts, 0 dropped (t outside lesson), 16s
+item:1 26 facts, 0 dropped (t outside lesson), 36s
+item:10 5 facts, 0 dropped (t outside lesson), 13s
+item:13 10 facts, 0 dropped (t outside lesson), 17s
+item:16 33 facts, 0 dropped (t outside lesson), 25s
+described 6, failed 0

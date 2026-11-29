@@ -1,0 +1,11 @@
+e330c79 fix(step4): strip [mm:ss] prefix from fact texts
+73af2e8 feat(step4): describe_course.py - labeled facts {text, lesson, t} per lesson; chat_json keep_alive kwarg
+True
+
+LastWriteTime          Length
+-------------          ------
+2026-11-29 11:16:11 AM  12720
+2026-11-29 11:15:35 imersao-turma38-mentoriadza 945 4564 done  MasterClass | Im├│veis Populares (31/03/2026)
+175
+193 GB free
+0
