@@ -42,6 +42,7 @@ OUT = RAW / "curseduca"
 VIDEOS = MEDIA / "videos"
 LOG = CORPUS_ROOT / "curseduca.log"
 PAUSE = 1.5          # seconds between API requests
+RETRY_409 = 15        # x 60 s
 MIN_FREE = 20 << 30  # keep 20 GB free beyond the file being downloaded
 URL_KEYS = {"url", "hls", "embed", "file", "headers",  # dropped from saved metadata (signed / keyed / secret)
             "key", "api_key", "apiKey", "token", "access_token", "secret", "signature", "password"}
@@ -49,6 +50,10 @@ URL_KEYS = {"url", "hls", "embed", "file", "headers",  # dropped from saved meta
 
 class SessionExpired(SystemExit):
     pass
+
+
+class LessonFailed(Exception):
+    """One lesson failed (message already redacted); the run goes on with the next lesson."""
 
 
 def log(msg):
@@ -59,8 +64,9 @@ def log(msg):
         f.write(line + "\n")
 
 
-def safe(url):
-    return url.split("?")[0]
+def safe(text):
+    """Drop every query string (download links carry the api_key)."""
+    return re.sub(r"\?[^\s'\"<>]*", "", str(text))
 
 
 def session():
@@ -81,7 +87,8 @@ def get(s, url, kind="json"):
     r = s.get(url, timeout=60, allow_redirects=kind == "html")
     if r.status_code in (401, 403) or (kind == "html" and "/login" in r.url):
         raise SessionExpired(f"STOP: {r.status_code} on {safe(url)} - session expired; refresh {TOKEN_FILE}")
-    r.raise_for_status()
+    if r.status_code >= 400:
+        raise LessonFailed(f"HTTP {r.status_code} on {safe(url)}")
     return r.json() if kind == "json" else r.text
 
 
@@ -226,10 +233,18 @@ def download(s, url, dst, seconds):
     part = dst.with_suffix(dst.suffix + ".part")
     have = part.stat().st_size if part.exists() else 0
     hdr = {"Range": f"bytes={have}-"} if have else {}
-    with s.get(url, headers=hdr, stream=True, timeout=(30, 120)) as r:
+    for attempt in range(RETRY_409):
+        r = s.get(url, headers=hdr, stream=True, timeout=(30, 120))
+        if r.status_code != 409:  # 409 = platform still preparing the download copy
+            break
+        r.close()
+        log(f"{dst.name}: 409 (download being prepared), retry {attempt + 1}/{RETRY_409} in 60s")
+        time.sleep(60)
+    with r:
         if r.status_code in (401, 403):
             raise SessionExpired(f"STOP: {r.status_code} on download {safe(url)}")
-        r.raise_for_status()
+        if r.status_code >= 400:
+            raise LessonFailed(f"HTTP {r.status_code} on download {safe(url)}")
         if have and r.status_code != 206:
             have = 0
         cr = r.headers.get("Content-Range", "")
@@ -239,10 +254,10 @@ def download(s, url, dst, seconds):
                 f.write(chunk)
     got = part.stat().st_size
     if size and got != size:
-        raise SystemExit(f"STOP: {dst.name} size {got} != Content-Length {size}; .part kept for resume")
+        raise LessonFailed(f"{dst.name} size {got} != Content-Length {size}; .part kept for resume")
     dur = probe_seconds(part)
     if dur is None or abs(dur - seconds) > 3:
-        raise SystemExit(f"STOP: {dst.name} duration {dur} != expected {seconds}s; .part kept")
+        raise LessonFailed(f"{dst.name} duration {dur} != expected {seconds}s; .part kept")
     part.replace(dst)
     return got
 
@@ -286,7 +301,11 @@ def cmd_fetch(s, slug, module=None):
     n = {}
     for m in mods:
         for le in m["lessons"]:
-            r = lesson(s, slug, m, le)
+            try:
+                r = lesson(s, slug, m, le)
+            except (LessonFailed, requests.RequestException) as e:
+                r = "failed"
+                log(f"FAILED {slug} {m['id']} {le['id']}: {safe(str(e))}")
             n[r] = n.get(r, 0) + 1
             log(f"{slug} {m['id']} {le['id']} {r}  {le['title']}")
     log(f"fetch {slug} module={module}: {n}")
@@ -312,4 +331,10 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except SystemExit:
+        raise
+    except BaseException as e:  # never let a traceback print a keyed URL
+        log(f"STOP: {type(e).__name__}: {safe(e)}")
+        raise SystemExit(1)

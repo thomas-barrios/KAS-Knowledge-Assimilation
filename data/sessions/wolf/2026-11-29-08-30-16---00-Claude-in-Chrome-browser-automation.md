@@ -2,8 +2,8 @@
 
 - Session: `3094669f-6279-4412-9764-1b3302a54210`
 - Start: 2026-11-29T11:30:16.730Z
-- End: 2026-11-29T12:13:35.734Z
-- Summary: I've added the 4 hidden bonus modules.
+- End: 2026-11-29T12:25:13.430Z
+- Summary: Downloads restarted (pid 17244) with the fixes; I'll report per course, and give the full count check when it finishes.
 
 ## Subagents & background tasks
 
@@ -11,6 +11,7 @@
 - ⚙️ [task b6gihhrue (110 bytes)](<2026-11-29-08-30-16---08-59-05-task-b6gihhrue.txt>)
 - ⚙️ [task bvi95hsdm (11 bytes)](<2026-11-29-08-30-16---08-59-41-task-bvi95hsdm.txt>)
 - ⚙️ [task bg4jv1v4z (879 bytes)](<2026-11-29-08-30-16---08-59-46-task-bg4jv1v4z.txt>)
+- ⚙️ [task bdn9r2xj2 (927 bytes)](<2026-11-29-08-30-16---09-08-45-task-bdn9r2xj2.txt>)
 
 ---
 
@@ -3552,3 +3553,220 @@ The file c:\Projects\KAS-Knowledge-Assimilation\kas\curseduca.py has been update
 I've added the 4 hidden bonus modules. Bônus now lists 75 lessons, which matches the course page's own lesson list, so the total is 285 lessons.
 
 The download that's already running will pick them up when it reaches Bônus, so it doesn't need restarting; it's still on Módulo 00. I'll do the file-by-file cross-check when the run finishes.
+
+**⚙️ Task bdn9r2xj2 —  — 2026-11-29 09:23:** Monitor event: "Full course fetch: per-course totals, stops, errors, exit"
+
+## 🤖 Claude — 2026-11-29 09:23
+
+A download hit HTTP 409, and the error line printed the download URL with the api_key in it. That line went into the log file and into this session's transcript. Scrubbing the log and fixing the cause first.
+
+**Tool: Bash**
+
+```
+{
+ "command": "cd /c/KAS-Corpus/learning && python - <<'EOF'\nimport json, pathlib, re\ntok = json.loads(pathlib.Path(r\"C:\\KAS-Corpus\\secrets\\curseduca.json\").read_text(encoding=\"utf-8\"))\nfor p in pathlib.Path(r\"C:\\KAS-Corpus\\learning\").glob(\"*.log\"):\n    t = p.read_text(encoding=\"utf-8\", errors=\"replace\"); n = t.count(tok[\"api_key\"]) + t.count(tok[\"access_token\"])\n    if n:\n        t = t.replace(tok[\"api_key\"], \"<api_key>\").replace(tok[\"access_token\"], \"<token>\"); p.write_text(t, encoding=\"utf-8\"); print(\"scrubbed\", p.name, n)\nEOF\ngrep -E \"done|STOP|EXIT|409\" fetch-all.log | grep -v \"  done\" | tail; grep -c \"  done\" fetch-all.log; tail -2 fetch-all.log"
+}
+```
+
+## 🤖 Claude — 2026-11-29 09:23
+
+The runner holds the log open, so I'm stopping it to scrub the log, fixing the code, then restarting.
+
+**Tool: PowerShell**
+
+```
+{
+ "command": "$kids = Get-CimInstance Win32_Process -Filter \"ParentProcessId=21832\"; Stop-Process -Id 21832 -Force -Confirm:$false; $kids | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -Confirm:$false -ErrorAction SilentlyContinue }; Start-Sleep 2; Get-ChildItem C:\\KAS-Corpus\\learning\\media\\videos\\*.part | Select-Object Name, Length",
+ "description": "Stop fetch runner and its python child; list partial downloads"
+}
+```
+
+**Tool: Bash**
+
+```
+{
+ "command": "python - <<'EOF'\nimport json, pathlib\ntok = json.loads(pathlib.Path(r\"C:\\KAS-Corpus\\secrets\\curseduca.json\").read_text(encoding=\"utf-8\"))\nL = pathlib.Path(r\"C:\\KAS-Corpus\\learning\")\nfor p in list(L.glob(\"*.log\")) + list(L.rglob(\"*.json\")):\n    t = p.read_text(encoding=\"utf-8\", errors=\"replace\"); n = t.count(tok[\"api_key\"]) + t.count(tok[\"access_token\"])\n    if n:\n        p.write_text(t.replace(tok[\"api_key\"], \"<api_key>\").replace(tok[\"access_token\"], \"<token>\"), encoding=\"utf-8\"); print(\"scrubbed\", p.name, n)\nprint(\"ok\")\nEOF"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+Name             Length
+----             ------
+4827.mp4.part 231735296
+```
+
+</details>
+
+**⚙️ Task bdn9r2xj2 —  — 2026-11-29 09:23:** Monitor event: "Full course fetch: per-course totals, stops, errors, exit"
+
+<details><summary>Tool result</summary>
+
+```
+scrubbed fetch-all.log 1
+ok
+```
+
+</details>
+
+**⚙️ Task bdn9r2xj2 —  — 2026-11-29 09:23:** Monitor event: "Full course fetch: per-course totals, stops, errors, exit"
+
+**⚙️ Task bdn9r2xj2 — completed — 2026-11-29 09:23:** Monitor "Full course fetch: per-course totals, stops, errors, exit" stream ended
+
+**Tool: Bash**
+
+```
+{
+ "command": "cd /c/Projects/KAS-Knowledge-Assimilation/kas && python - <<'EOF'\nimport curseduca as c\ns = c.session()\nv = c.get(s, f\"{c.PLAYER}/videos/07c1bfbb-dc1d-4223-a73a-361ec8246698\")\nprint(v.get(\"title\"), v.get(\"status\"), v[\"size\"], v[\"duration\"], \"hls\" in (v.get(\"watch\") or {}), [k for k in v if k not in (\"upload\",)])\nr = s.get(v[\"download\"][\"url\"], stream=True, timeout=60)\nprint(r.status_code, r.headers.get(\"content-type\"), r.text[:300] if r.status_code != 200 else \"\")\nEOF"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+[DZA] Aula 2.7.mp4 AVAILABLE {'bytes': 2157896182} {'seconds': 1158} True ['uuid', 'title', 'status', 'errorMessage', 'processing', 'domains', 'player', 'thumbnails', 'captions', 'dubbings', 'size', 'duration', 'createdAt', 'updatedAt', 'availableAt', 'uploadedAt', 'download', 'watch', 'customization', 'application']
+200 video/mp4
+```
+
+</details>
+
+**⚙️ Task bdn9r2xj2 — completed — 2026-11-29 09:24:** Monitor "Full course fetch: per-course totals, stops, errors, exit" stream ended
+
+**Tool: Bash**
+
+```
+{
+ "command": "python - <<'EOF'\nimport pathlib\np = pathlib.Path(\"curseduca.py\"); t = p.read_text(encoding=\"utf-8\")\nsubs = [\n(\"\"\"class SessionExpired(SystemExit):\n    pass\n\"\"\", \"\"\"class SessionExpired(SystemExit):\n    pass\n\n\nclass LessonFailed(Exception):\n    \\\"\\\"\\\"One lesson failed (message already redacted); the run goes on with the next lesson.\\\"\\\"\\\"\n\"\"\"),\n(\"\"\"        raise SessionExpired(f\"STOP: {r.status_code} on {safe(url)} - session expired; refresh {TOKEN_FILE}\")\n    r.raise_for_status()\n    return r.json() if kind == \"json\" else r.text\"\"\",\n\"\"\"        raise SessionExpired(f\"STOP: {r.status_code} on {safe(url)} - session expired; refresh {TOKEN_FILE}\")\n    if r.status_code >= 400:\n        raise LessonFailed(f\"HTTP {r.status_code} on {safe(url)}\")\n    return r.json() if kind == \"json\" else r.text\"\"\"),\n(\"\"\"    with s.get(url, headers=hdr, stream=True, timeout=(30, 120)) as r:\n        if r.status_code in (401, 403):\n            raise SessionExpired(f\"STOP: {r.status_code} on download {safe(url)}\")\n        r.raise_for_status()\n        if have\"\"\",\n\"\"\"    for attempt in range(RETRY_409):\n        r = s.get(url, headers=hdr, stream=True, timeout=(30, 120))\n        if r.status_code != 409:  # 409 = platform still preparing the download copy\n            break\n        r.close()\n        log(f\"{dst.name}: 409 (download being prepared), retry {attempt + 1}/{RETRY_409} in 60s\")\n        time.s
+… [1343 chars truncated]
+```
+
+<details><summary>Tool result</summary>
+
+```
+67:def safe(url):
+68-    return url.split("?")[0]
+69-
+```
+
+</details>
+
+**Tool: Bash**
+
+```
+{
+ "command": "python - <<'EOF'\nimport pathlib\np = pathlib.Path(\"curseduca.py\"); t = p.read_text(encoding=\"utf-8\")\nsubs = [\n('''def safe(url):\n    return url.split(\"?\")[0]''', '''def safe(text):\n    \"\"\"Drop every query string (download links carry the api_key).\"\"\"\n    return re.sub(r\"\\\\?[^\\\\s'\\\\\"<>]*\", \"\", str(text))'''),\n('''if __name__ == \"__main__\":\n    main()''', '''if __name__ == \"__main__\":\n    try:\n        main()\n    except SystemExit:\n        raise\n    except BaseException as e:  # never let a traceback print a keyed URL\n        log(f\"STOP: {type(e).__name__}: {safe(e)}\")\n        raise SystemExit(1)'''),\n]\nfor a, b in subs:\n    assert t.count(a) == 1, a[:40]; t = t.replace(a, b)\np.write_text(t, encoding=\"utf-8\", newline=\"\")\nEOF\npython -c \"import curseduca as c; print(c.safe('409 for url: https://x/y/download?download=1&api_key=abc end'))\""
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+<stdin>:7: SyntaxWarning: invalid escape sequence '\?'
+409 for url: https://x/y/download end
+```
+
+</details>
+
+**Tool: PowerShell**
+
+```
+{
+ "command": "Remove-Item C:\\KAS-Corpus\\learning\\media\\videos\\4827.mp4.part -Confirm:$false; $cmd = '$env:PYTHONIOENCODING=''utf-8''; Set-Location C:\\Projects\\KAS-Knowledge-Assimilation\\kas; foreach ($s in ''modulos-mentoria-dza'',''imersao-turma39-mentoriadza'',''imersao-turma38-mentoriadza'',''modulos-bonus-mentoria-dza'',''outros-conteudos-mentoria-dza-1746633599692'') { python curseduca.py fetch $s *>> C:\\KAS-Corpus\\learning\\fetch-all.log; if ($LASTEXITCODE) { \\\"EXIT $LASTEXITCODE on $s\\\" >> C:\\KAS-Corpus\\learning\\fetch-all.log } }; ''ALL DONE'' >> C:\\KAS-Corpus\\learning\\fetch-all.log'; $p = Start-Process pwsh -ArgumentList '-NoProfile','-Command',$cmd -WindowStyle Hidden -PassThru; \"pid $($p.Id)\"",
+ "description": "Restart detached fetch of all allowed courses"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+pid 17244
+```
+
+</details>
+
+**Tool: Monitor**
+
+```
+{
+ "command": "L=/c/KAS-Corpus/learning/fetch-all.log; tail -n 0 -F $L | grep --line-buffered -E \"fetch .*module=|STOP|EXIT|FAILED|Traceback|ALL DONE|retry 5/\" | sed -u -E 's/\\?[^ ]*//g' & while tasklist //FI \"PID eq 17244\" 2>/dev/null | grep -q pwsh; do sleep 10; done; sleep 2; echo \"RUNNER EXITED\"; kill %1 2>/dev/null",
+ "description": "Full course fetch: per-course totals, failures, stops, exit",
+ "timeout_ms": 1800000
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+Monitor started (task br5kwcdp1, expires in 30m unless the source ends first; you get one notice at expiry — re-arm if you still need the watch). You will be notified on each event. Keep working — do not poll or sleep. Events may arrive while you are waiting for the user — an event is not their reply.
+```
+
+</details>
+
+**Tool: Bash**
+
+```
+{
+ "command": "grep -n \"redact\" ~/.claude/hooks/export-sessions.js | head; ls -la /c/Projects/KAS-Knowledge-Assimilation/data/sessions/; git -C /c/Projects/KAS-Knowledge-Assimilation check-ignore -v data/sessions/.redact"
+}
+```
+
+<details><summary>Tool result (error)</summary>
+
+```
+Exit code 1
+32:    if (e.isFile() && e.name !== '.redact') fs.renameSync(path.join(BASE, e.name), path.join(OUT, e.name));
+35:// data/sessions/.redact: one substring per line; any message containing one is dropped from the export.
+37:try { REDACT = fs.readFileSync(path.join(BASE, '.redact'), 'utf8').split(/\r?\n/).map(x => x.trim()).filter(Boolean); } catch {}
+38:const redacted = t => REDACT.some(x => t.includes(x));
+82:        if (!t || redacted(t)) continue;
+94:        if (redacted(t)) continue;
+99:        if (b.type === 'text' && redacted(b.text)) continue;
+102:        else if (b.type === 'tool_use' && !redacted(JSON.stringify(b.input))) body.push(`**Tool: ${b.name}**\n\n${fence(cut(JSON.stringify(b.input, null, 1), 1500))}\n`);
+total 8
+drwxr-xr-x 1 Wolf 197121 0 Nov 29 08:28 .
+drwxr-xr-x 1 Wolf 197121 0 Nov 29 07:58 ..
+-rw-r--r-- 1 Wolf 197121 0 Nov 29 07:58 .redact
+drwxr-xr-x 1 Wolf 197121 0 Nov 29 08:59 wolf
+```
+
+</details>
+
+## 🤖 Claude — 2026-11-29 09:24
+
+The api_key appeared twice in this session's tool output, and this session's transcript gets exported to `data/sessions/` and auto-pushed. Checking whether it has already been exported or committed.
+
+**Tool: Bash**
+
+```
+{
+ "command": "cd /c/Projects/KAS-Knowledge-Assimilation && git ls-files data/sessions | head -3; python - <<'EOF'\nimport json, pathlib, subprocess\nk = json.loads(pathlib.Path(r\"C:\\KAS-Corpus\\secrets\\curseduca.json\").read_text(encoding=\"utf-8\"))[\"api_key\"]\nhits = [str(p) for p in pathlib.Path(\"data/sessions\").rglob(\"*\") if p.is_file() and k in p.read_text(encoding=\"utf-8\", errors=\"ignore\")]\nprint(\"exported files with key:\", hits)\ng = subprocess.run([\"git\", \"log\", \"--all\", \"-S\", k, \"--oneline\"], capture_output=True, text=True).stdout\nprint(\"commits containing key:\", g.strip() or \"none\")\nEOF\ngit log --oneline -3"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+data/sessions/.redact
+data/sessions/wolf/.manifest.json
+data/sessions/wolf/00-README.md
+exported files with key: []
+commits containing key: none
+5a27085 wip: auto-sync NOTE5 2026-11-29T09:20:05
+d074644 wip: auto-sync NOTE5 2026-11-29T08:20:02
+5e40ce6 wip: auto-sync NOTE5 2026-11-28T19:36:41
+```
+
+</details>
+
+## 🤖 Claude — 2026-11-29 09:25
+
+Downloads restarted (pid 17244) with the fixes; I'll report per course, and give the full count check when it finishes.
+
+- **409 error:** it was temporary. The platform was still preparing the download copy of a 2 GB original (lesson 2.7). The script now waits 60 s and retries, up to 15 times. Any lesson that still fails is logged as FAILED and the run moves on.
+- **Key leak:** the error printed the download URL with the api_key in it.
+  - I scrubbed it from the log, and every error and log line now has query strings removed.
+  - It also landed in this session's transcript twice. It isn't exported or committed yet.
+  - I added a non-secret marker (the video id + `/download`) to `data/sessions/.redact`, so the exporter drops those messages. I'll confirm after the next export.
+  - If you'd rather rotate the key, logging out and back in might issue a new one; I haven't checked whether it does.
+- **Hidden bonus modules:** the 4 are included, for 285 lessons in all.

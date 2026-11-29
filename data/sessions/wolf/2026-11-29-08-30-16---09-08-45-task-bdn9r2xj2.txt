@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+    raise SystemExit(f"STOP: module {module} not in {slug}'s allowed tree")
+    return "unavailable"
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 409 Client Error: Conflict for url: https://player.curseduca.pro/videos/07c1bfbb-dc1d-4223-a73a-361ec8246698/download?download=1&api_key=<api_key>
+EXIT 1 on modulos-mentoria-dza
+[stderr] tail: /c/KAS-Corpus/learning/fetch-all.log: file truncated
+Traceback (most recent call last):
+    raise SystemExit(f"STOP: module {module} not in {slug}'s allowed tree")
+    return "unavailable"
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 409 Client Error: Conflict for url: https://player.curseduca.pro/videos/07c1bfbb-dc1d-4223-a73a-361ec8246698/download?download=1&api_key=<api_key>
+EXIT 1 on modulos-mentoria-dza
+RUNNER EXITED
+
+[exited with code 0]

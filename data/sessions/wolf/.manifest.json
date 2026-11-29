@@ -140,11 +140,18 @@
     "depth": 1,
     "short": "bg4jv1v4z",
     "file": "2026-11-29-08-30-16---08-59-46-task-bg4jv1v4z.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bdn9r2xj2",
+    "depth": 1,
+    "short": "bdn9r2xj2",
+    "file": "2026-11-29-08-30-16---09-08-45-task-bdn9r2xj2.txt"
    }
   ],
   "title": "Claude in Chrome browser automation",
   "start": "2026-11-29T11:30:16.730Z",
-  "summary": "I've added the 4 hidden bonus modules.",
-  "mtime": 1795954415822.3188
+  "summary": "Downloads restarted (pid 17244) with the fixes; I'll report per course, and give the full count check when it finishes.",
+  "mtime": 1795955113509.0215
  }
 }
