@@ -279,8 +279,8 @@
   ],
   "title": "KAS-supervisor-Sofia",
   "start": "2026-11-29T13:00:13.967Z",
-  "summary": "Little has changed, and media is now far behind.",
-  "mtime": 1795981688367.6538
+  "summary": "Mila finished turma39 at 17:48, and 166 lessons now have audio and keyframes.",
+  "mtime": 1795985401516.0857
  },
  "b6918713-2dde-470e-82c2-146274169764": {
   "file": "2026-11-29-10-00-36---00-KAS-owner-Anny.md",
@@ -449,7 +449,7 @@
   "title": "KAS-monitor-Nina",
   "start": "2026-11-29T14:16:25.883Z",
   "summary": "The usage watch is still running and the level is still ok (5-hour window 7%, 7-day window 36%), so it had nothing to report and I sent no messages.",
-  "mtime": 1795979785510
+  "mtime": 1795983386538
  },
  "61e09aa1-d203-4ea2-99fe-b8aea6be1401": {
   "file": "2026-11-29-11-29-20---00-KAS-check-Cora.md",
@@ -457,7 +457,7 @@
   "title": "KAS-check-Cora",
   "start": "2026-11-29T14:29:20.040Z",
   "summary": "The tester passed this lane 5 of 5 at a9e0abe, and the supervisor's own count matches mine.",
-  "mtime": 1795980554497
+  "mtime": 1795984155092
  },
  "77b1b310-0b13-4aba-860b-69bb111aaaf1": {
   "file": "2026-11-29-11-29-15---00-KAS-gpu-Gaia.md",
@@ -594,12 +594,26 @@
     "depth": 1,
     "short": "birvirk4z",
     "file": "2026-11-29-11-29-15---16-29-37-task-birvirk4z.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b11wugb6d",
+    "depth": 1,
+    "short": "b11wugb6d",
+    "file": "2026-11-29-11-29-15---16-59-52-task-b11wugb6d.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bb59776e2",
+    "depth": 1,
+    "short": "bb59776e2",
+    "file": "2026-11-29-11-29-15---17-30-31-task-bb59776e2.txt"
    }
   ],
   "title": "KAS-gpu-Gaia",
   "start": "2026-11-29T14:29:15.624Z",
-  "summary": "I've restarted the watch for 30 minutes, now limited to failures, the queue exiting, and labeling or embedding starting.",
-  "mtime": 1795982404900.3542
+  "summary": "Every lesson in the manifest is transcribed (166 of 166), and 17 of the 18 immersion recordings have speaker labels.",
+  "mtime": 1795986073170.5908
  },
  "fa433e3b-88cd-4132-855b-e80eabda66fd": {
   "file": "2026-11-29-11-29-15---00-KAS-media-Mila.md",
@@ -641,6 +655,13 @@
    },
    {
     "kind": "task",
+    "key": "baynrg3hz",
+    "depth": 1,
+    "short": "baynrg3hz",
+    "file": "2026-11-29-11-29-15---14-11-19-task-baynrg3hz.txt"
+   },
+   {
+    "kind": "task",
     "key": "bufovs09m",
     "depth": 1,
     "short": "bufovs09m",
@@ -649,8 +670,8 @@
   ],
   "title": "KAS-media-Mila",
   "start": "2026-11-29T14:29:15.988Z",
-  "summary": "Both watchers are working; turma39 is just slow.",
-  "mtime": 1795983132285.3684
+  "summary": "imersao-turma39 is finished, and I've told the supervisor.",
+  "mtime": 1795985379860.077
  },
  "8e352f09-e1dd-4d81-b5c9-2d51886e25b3": {
   "file": "2026-11-29-14-05-56---00-KAS-verify-Vera.md",
