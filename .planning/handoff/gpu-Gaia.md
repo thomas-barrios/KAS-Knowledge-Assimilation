@@ -1,19 +1,19 @@
 # Handoff: gpu-Gaia
 
-Updated: 2026-11-29 11:55 · state: running (waiting on gpu.lock) · last commit: a1e6513 feat(step5): gpu_queue diarize, describe, embed stages; --stages; tests
+Updated: 2026-11-29 12:01 · state: running · last commit: bf0991b feat(step5): gpu_queue describe --parallel 1, --redo refs
 Brief: `.planning/prompts/gpu-Gaia-brief.md`
 
 ## Progress
 
 - [x] 01 S5-G1 gpu_queue.py lock + idle gate + batch loop (c910426); diarize/describe/embed stages + `--stages` (a1e6513); `python tests/test_gpu_queue.py` = 12 passed
-- [ ] 01 S5-G2 transcribe all manifest ok rows: `--status` transcribed=11 of 62, 51 pending. Queue PID 11256 waiting: label-Lara held gpu.lock at 11:37 (pid 17852), 11:43 (22908), now pid 9844; gate passed twice, lock sniped both times
+- [ ] 01 S5-G2 transcribe all manifest ok rows: transcribed=15 of 87 (batch 1: 4 lessons, 52 min in 42 s, 83x). Queue PID 23696 `--run --redo item:19 --idle-exit 240`, all four stages (transcribe > diarize > describe > embed)
 - [ ] 02 S5-G3 diarize turma38/39: stage built, runs once their transcripts exist (diarized=0 of 0 so far)
-- [ ] 03 describe + embed: HELD by supervisor until Lara's round 2 (grounding fix + `describe_course.py --all`)
+- [ ] 03 describe + embed: GO from supervisor (b720ecf); queue runs them only after transcribe/diarize drain, --parallel 1; item:19 redo + facts re-embed done once first
 
 ## Next
 
 1. Watch `C:\KAS-Corpus\learning\gpu-queue.log` for `GPU START transcribe`; then `--status` until transcribed=N of N and manifest complete
-2. On supervisor GO for plan 03: create `gpu-queue.STOP`, wait for exit, delete it, restart without `--stages`
+2. After drain: check `describe_course.py --stats --all` and `embed.py --query "desocupação" --k 5`
 
 ## Blockers
 
