@@ -86,3 +86,19 @@ def test_all_covers_every_module(tmp_path=None):
     out = subprocess.run([sys.executable, str(script), "--db", str(db), "--stats"], capture_output=True, text=True,
                          encoding="utf-8").stdout
     assert out.strip().splitlines()[-1] == "lessons_described=0 of 2"
+
+
+def test_retry_when_too_few_facts(monkeypatch):
+    calls = []
+
+    def fake(title, text, model):
+        calls.append(1)
+        n = 0 if len(calls) == 1 else 4
+        return "s", [], {"concepts": [{"text": f"f{i}", "lesson": title, "t": "00:01"} for i in range(n)]}, {"t": 0, "quote": 0}
+    monkeypatch.setattr(D, "label_lesson", fake)
+    _, _, _, merged, _, _ = D.describe_lesson("item:1", "Aula", "[00:01] x", "m")
+    assert len(calls) == 2 and len(merged["concepts"]) == 4
+    calls.clear()
+    monkeypatch.setattr(D, "label_lesson", lambda *a: (calls.append(1), ("s", [], {"concepts": [{}] * 5}, {}))[1])
+    D.describe_lesson("item:1", "Aula", "x", "m")
+    assert len(calls) == 1  # enough facts: no second call

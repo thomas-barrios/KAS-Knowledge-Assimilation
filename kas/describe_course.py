@@ -176,8 +176,24 @@ def label_part(title, part, model):
     return out, facts, bad, res
 
 
+MIN_FACTS = 3  # fewer grounded facts than this: label the lesson once more and keep the richer result
+
+
 def describe_lesson(ref, title, text, model):
     t0 = time.time()
+    best = None
+    for _ in range(2):  # sampling at temperature 0.2 sometimes returns empty lists (11.4: 0 facts, then 14)
+        res = label_lesson(title, text, model)
+        n = sum(len(v) for v in res[2].values())
+        if best is None or n > best[0]:
+            best = (n, res)
+        if n >= MIN_FACTS:
+            break
+    summary, points, merged, bad = best[1]
+    return ref, summary, points, merged, bad, time.time() - t0
+
+
+def label_lesson(title, text, model):
     summaries, points, merged, bad, seen = [], [], {c: [] for c in CATEGORIES}, {"t": 0, "quote": 0}, set()
     for part in parts(clean_lines(text)):
         out, facts, b, _ = label_part(title, part, model)
@@ -189,8 +205,7 @@ def describe_lesson(ref, title, text, model):
                 if f["text"] not in seen:  # merge parts, drop exact duplicate texts
                     seen.add(f["text"])
                     merged[c].append(f)
-    summary = " ".join(s for s in summaries if s)
-    return ref, summary, points[:5], merged, bad, time.time() - t0
+    return " ".join(s for s in summaries if s), points[:5], merged, bad
 
 
 def gpu_wait(checks=5, pct=10, poll=60):
@@ -210,7 +225,7 @@ def cmd_describe(con, a):
     done_sha = {sha(t) for ref, _, _, t in todo if ref in have}
     jobs, skipped = [], 0
     for ref, title, _, text in todo:
-        if not text.strip():
+        if not text.strip() or (a.refs and ref not in a.refs):
             continue
         if not a.redo and (ref in have or sha(text) in done_sha):
             skipped += 1
@@ -315,6 +330,7 @@ def main():
     ap.add_argument("--model", default=MODEL)
     ap.add_argument("--modules", type=lambda s: tuple(int(x) for x in s.split(",")), default=MODULES)
     ap.add_argument("--all", action="store_true", help="every registered transcript, not only --modules (stats, describe, query)")
+    ap.add_argument("--refs", type=lambda s: set(s.split(",")), help="only these refs, e.g. item:13,item:19")
     ap.add_argument("--parallel", type=int, default=2)
     ap.add_argument("--limit", type=int)
     ap.add_argument("--redo", action="store_true")
