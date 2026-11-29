@@ -168,6 +168,56 @@ def test_next_job_respects_stages():
         for k, v in saved.items():
             setattr(G, k, v)
 
+def _course_db(path):
+    """Empty copy of the kas.db schema (tables + indexes, no FTS shadow tables), so common.connect works."""
+    src = sqlite3.connect(f"file:{G.DB_PATH}?mode=ro", uri=True)
+    shadow = ("_data", "_idx", "_content", "_docsize", "_config")
+    stmts = [s for n, s in src.execute("SELECT name, sql FROM sqlite_master WHERE sql IS NOT NULL "
+                                       "AND name NOT LIKE 'sqlite_%' ORDER BY type DESC")
+             if not any(n.endswith(x) and n != "content" for x in shadow)]
+    src.close()
+    con = sqlite3.connect(path)
+    for s in stmts:
+        try:
+            con.execute(s)
+        except sqlite3.OperationalError:
+            pass
+    con.commit()
+    return con
+
+
+def test_reembed_facts_changed_fact_gets_new_row():
+    import embed as E
+    db = TMP / "course.db"
+    con = _course_db(db)
+    extra = json.dumps({"lesson": {"id": 2760, "title": "11.4", "module": {"id": 371}}})
+    con.execute("INSERT INTO items (id, source_key, path, kind, extra) VALUES (19, 'curseduca:learning', "
+                "'transcripts/x.txt', 'transcript', ?)", (extra,))
+    con.execute("INSERT INTO content (ref, text, lang, ocr) VALUES ('item:19', '[00:01 ?] texto', 'pt', 0)")
+    dossier = lambda f: json.dumps({"concepts": [{"text": f, "t": "00:01"}]})
+    con.execute("INSERT INTO describe (ref, dossier, model) VALUES ('item:19', ?, 'qwen3:14b')", (dossier("fato velho"),))
+    con.executemany("INSERT INTO embed (ref, chunk, model, dim, vec, text) VALUES (?, 0, 'bge-m3', 1, x'00', ?)",
+                    [("item:19", "texto"), ("facts:item:19", "fato velho")])
+    con.execute("UPDATE describe SET dossier=? WHERE ref='item:19'", (dossier("fato novo"),))  # verify/redo changed it
+    con.commit()
+    con.close()
+
+    def inproc(stage, args, logname):
+        saved = (sys.argv, E.embed)
+        sys.argv, E.embed = ["embed.py"] + args[1:], lambda texts, model, keep_alive="30m": [[0.5] for _ in texts]
+        try:
+            E.main()
+        finally:
+            sys.argv, E.embed = saved
+        return 0
+    assert G.ref_modules(["item:19"], db) == [371]
+    assert G.reembed_facts(["item:19"], db=db, runner=inproc) == 0
+    con = sqlite3.connect(db)
+    rows = dict(con.execute("SELECT ref, text FROM embed WHERE model='bge-m3'"))
+    con.close()
+    assert rows["facts:item:19"] == "fato novo" and rows["item:19"] == "texto"
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for t in tests:

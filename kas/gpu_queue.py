@@ -39,6 +39,7 @@ DIAR_X = 20.0  # diarize speed (x real time) until measured; set from the OK lin
 MIN_FREE_GB = 40
 IDLE_PCT, IDLE_CHECKS, POLL_S = L.IDLE_PCT, L.IDLE_CHECKS, L.POLL_S
 DB_RETRY, DB_WAIT = 12, 5
+YIELD_S = 120  # after each batch the lock stays free this long, so a waiting lane (Lara, Vera) gets its gap
 
 
 def log(msg):
@@ -418,22 +419,51 @@ def redo(refs):
 
 def redo_locked(refs):
     """The redo work; the caller holds gpu.lock and has passed the idle gate."""
-    if True:
-        rc = run_cli("describe-redo", ["describe_course.py", "--all", "--refs", ",".join(refs), "--redo", "--parallel",
-                                       "1", "--no-gpu-wait"], "gpu-describe.log")
-        if rc:
-            return rc
-        con = sqlite3.connect(DB_PATH, timeout=60)
-        try:
-            n = db_retry(lambda: con.execute("DELETE FROM embed WHERE model=? AND ref IN (%s)" % ",".join("?" * len(refs)),
-                                             [EMBED_MODEL] + [f"facts:{r}" for r in refs]).rowcount)
+    rc = run_cli("describe-redo", ["describe_course.py", "--all", "--refs", ",".join(refs), "--redo", "--parallel",
+                                   "1", "--no-gpu-wait"], "gpu-describe.log")
+    return rc or reembed_facts(refs)
+
+
+def ref_modules(refs, db=None):
+    """Module ids of item refs (from items.extra lesson.module.id)."""
+    con = sqlite3.connect(f"file:{db or DB_PATH}?mode=ro", uri=True, timeout=30)
+    try:
+        out = set()
+        for r in refs:
+            row = con.execute("SELECT extra FROM items WHERE id=?", (int(r.split(":")[1]),)).fetchone()
+            m = ((json.loads(row[0] or "{}").get("lesson") or {}).get("module") or {}).get("id") if row else None
+            if m is not None:
+                out.add(m)
+        return sorted(out)
+    finally:
+        con.close()
+
+
+def drop_fact_embeds(refs, db=None):
+    con = sqlite3.connect(db or DB_PATH, timeout=60)
+    try:
+        def go():
+            n = con.execute("DELETE FROM embed WHERE model=? AND ref IN (%s)" % ",".join("?" * len(refs)),
+                            [EMBED_MODEL] + [f"facts:{r}" for r in refs]).rowcount
             con.commit()
-        finally:
-            con.close()
-        log(f"REDO deleted {n} facts: embed rows for {' '.join(refs)}")
-        lst = CORPUS_ROOT / "gpu-redo-refs.log"
-        lst.write_text("\n".join(f"facts:{r}" for r in refs), encoding="utf-8")
-        return run_cli("embed-redo", ["embed.py", "--refs", str(lst), "--keep-alive", "5m"], "gpu-embed.log")
+            return n
+        return db_retry(go)
+    finally:
+        con.close()
+
+
+def reembed_facts(refs, db=None, runner=None):
+    """Changed facts of these refs -> fresh embed rows. embed.py --refs can't (ref_text is None for facts:
+    refs), so drop the stale facts: rows and run embed.py --course on the refs' modules, which rebuilds
+    facts:<ref> from describe_course.fact_rows and skips everything already embedded."""
+    n = drop_fact_embeds(refs, db)
+    mods = ref_modules(refs, db)
+    log(f"REEMBED dropped {n} facts: embed rows for {' '.join(refs)}; embed --course --modules {mods}")
+    if not mods:
+        return 1
+    args = ["embed.py", "--course", "--modules", ",".join(map(str, mods)), "--keep-alive", "5m"] + (
+        ["--db", str(db)] if db else [])
+    return (runner or run_cli)("embed-redo", args, "gpu-embed.log")
 
 
 def run_embed(mods):
@@ -546,6 +576,7 @@ def run(once=False, idle_exit_min=120, stages=STAGES, redo_refs=()):
                 release()
             if once:
                 return
+            time.sleep(YIELD_S)
     finally:
         stop_tunnel()
 
