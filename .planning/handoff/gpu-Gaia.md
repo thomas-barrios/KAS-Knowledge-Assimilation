@@ -17,11 +17,11 @@ Brief: `.planning/prompts/gpu-Gaia-brief.md`
 
 ## Blockers
 
-- none (lock held by label-Lara for her round 2; supervisor asked her to release)
+- none
 
 ## Notes for the next session
 
-- Queue: `Start-Process python 'kas/gpu_queue.py','--run','--stages','transcribe,diarize','--idle-exit','240'`, stdout `gpu-queue.out.log`. Stop between batches: `C:\KAS-Corpus\learning\gpu-queue.STOP` (delete before restart).
+- Queue: `Start-Process python 'kas/gpu_queue.py','--run','--idle-exit','240'` (add `--redo item:19` only if the log has no `REDO item:19 exit 0`), stdout `gpu-queue.out.log`. Stop between batches: `C:\KAS-Corpus\learning\gpu-queue.STOP` (delete before restart).
 - The lock is taken after the 5-min idle gate, so another lane can take it during the gate. If that keeps starving the queue: take the lock first, gate, release if the GPU is busy.
 - Done-when for describe is now `describe_course.py --stats --all` (brief edited by supervisor).
 - No pytest on Note5: `python tests/test_gpu_queue.py`.
