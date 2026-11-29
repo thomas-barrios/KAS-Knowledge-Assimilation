@@ -84,7 +84,7 @@
   "title": "WAS-Wolf-AI-Setup repository",
   "start": "2026-11-29T00:12:32.258Z",
   "summary": "",
-  "mtime": 1795911159058.5298
+  "mtime": 1795957112248.3442
  },
  "c82cbe67-42ca-4c5f-b3a3-51d8dca31e95": {
   "file": "2026-11-28-19-29-12---00-KAS-Knowledge-Assimilation-SmartLeiloes-corpus.md",
@@ -92,7 +92,7 @@
   "title": "KAS-Knowledge-Assimilation SmartLeiloes corpus",
   "start": "2026-11-28T22:29:12.260Z",
   "summary": "The WAS tooling was already set up in this repo, so I only made two small fixes.",
-  "mtime": 1795951705244.2505
+  "mtime": 1795957110114.8457
  },
  "cbb3ce3c-f6ca-4f27-a14d-ebb2524a9851": {
   "file": "2026-11-28-18-46-08---00-Phase-1-PLAN.md-creation.md",
@@ -147,11 +147,41 @@
     "depth": 1,
     "short": "bdn9r2xj2",
     "file": "2026-11-29-08-30-16---09-08-45-task-bdn9r2xj2.txt"
+   },
+   {
+    "kind": "task",
+    "key": "br5kwcdp1",
+    "depth": 1,
+    "short": "br5kwcdp1",
+    "file": "2026-11-29-08-30-16---09-24-40-task-br5kwcdp1.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bmqj7s4ec",
+    "depth": 1,
+    "short": "bmqj7s4ec",
+    "file": "2026-11-29-08-30-16---09-46-06-task-bmqj7s4ec.txt"
    }
   ],
   "title": "Claude in Chrome browser automation",
   "start": "2026-11-29T11:30:16.730Z",
-  "summary": "Downloads restarted (pid 17244) with the fixes; I'll report per course, and give the full count check when it finishes.",
-  "mtime": 1795955113509.0215
+  "summary": "The full-course download is still running: no lesson has failed so far, and it hasn't finished Módulos 00–11 yet.",
+  "mtime": 1795956893661.705
+ },
+ "c60b0f73-eb04-4d34-85bd-68be87174aeb": {
+  "file": "2026-11-29-10-00-13---00-Supervisor-Sofia-browser-automation.md",
+  "comps": [],
+  "title": "Supervisor Sofia browser automation",
+  "start": "2026-11-29T13:00:13.967Z",
+  "summary": "I couldn't open the grid; the dry run opened nothing.",
+  "mtime": 1795957652680.3516
+ },
+ "b6918713-2dde-470e-82c2-146274169764": {
+  "file": "2026-11-29-10-00-36---00-Claude-in-Chrome-browser-automation.md",
+  "comps": [],
+  "title": "Claude in Chrome browser automation",
+  "start": "2026-11-29T13:00:36.094Z",
+  "summary": "As owner-Anny, I can't give you a run status yet, because KAS has no status board.",
+  "mtime": 1795957261530.609
  }
 }

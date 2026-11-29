@@ -34,7 +34,7 @@ Then: transcribe.py on DCS4 (`D:\KAS-Work\learning`, GTM venv-whisper read-only)
 ## Notes for the next session
 
 - Token: `C:\KAS-Corpus\secrets\curseduca.json` (token + api_key + portal cookies). Never print it. On 401/403 fetch stops: the user re-copies it with the one-liner in `curseduca.py` docstring (DevTools console of the portal tab, context "top"), then the session writes the clipboard to the file without echoing.
-- Download URLs carry the api_key: `curseduca.safe()` strips query strings; never print raw request errors. A leak happened once (10:23 log line) and was scrubbed; `data/sessions/.redact` holds the marker for it.
+- Download URLs carry the api_key: `curseduca.safe()` strips query strings; never print raw request errors. A leak happened once (09:23 log line) and was scrubbed; `data/sessions/.redact` holds the marker for it.
 - HTTP 409 on download = platform preparing the 720p copy; script retries 15 x 60 s. Downloads are 720p re-encodes (smaller than `video.size`); checked by Content-Length + ffprobe duration.
 - Allowlist = `clas.curseduca.pro/showcases/1` (the courses page) + `EXTRA_MODULES` (4 hidden bonus modules, user-approved 2026-11-29). Lesson tree = Next.js flight payload of `/m/lessons/<slug>` (needs the cookies).
 - `ssh dcs4` (lowercase alias) works; remote shell is PowerShell. `\\DCS4\D$\KAS-Work` = `D:\KAS-Work`.
