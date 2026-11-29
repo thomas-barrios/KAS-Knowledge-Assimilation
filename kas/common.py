@@ -169,14 +169,14 @@ def ollama(path, payload, timeout=900):
     return r.json()
 
 
-def chat_json(model, system, user, schema, num_ctx=8192, temperature=0.2, num_predict=2500):
+def chat_json(model, system, user, schema, num_ctx=8192, temperature=0.2, num_predict=2500, keep_alive="30m"):
     res = ollama("/api/chat", {
         "model": model,
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
         "format": schema,
         "stream": False,
         "think": False,
-        "keep_alive": "30m",
+        "keep_alive": keep_alive,
         "options": {"num_ctx": num_ctx, "temperature": temperature, "num_predict": num_predict},
     })
     return json.loads(res["message"]["content"]), res
