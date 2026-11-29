@@ -1,0 +1,10 @@
+5 lessons to describe (0 already described or duplicate), qwen3:14b, parallel 2
+11:25:23 DCS4 GPU 1% (idle 5/5)
+item:22 9 facts, 0 dropped (t outside lesson), 21s
+item:19 16 facts, 0 dropped (t outside lesson), 23s
+item:25 16 facts, 0 dropped (t outside lesson), 14s
+item:28 19 facts, 0 dropped (t outside lesson), 15s
+item:31 22 facts, 0 dropped (t outside lesson), 17s
+described 5, failed 0
+
+[killed]

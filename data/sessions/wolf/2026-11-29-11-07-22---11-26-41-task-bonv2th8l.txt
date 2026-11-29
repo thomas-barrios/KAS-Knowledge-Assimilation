@@ -1,0 +1,4 @@
+11:30:38 DCS4 GPU 5% (idle 5/5)
+embedded 22, failed 0
+
+[killed]

@@ -1,0 +1,10 @@
+11:49:22 LOCK taken
+item:13 6 facts, dropped 0 (t outside lesson) + 0 (quote not in transcript +-60 s), 28s
+item:19 0 facts, dropped 0 (t outside lesson) + 0 (quote not in transcript +-60 s), 45s
+described 2, failed 0, dropped_t=0 dropped_quote=0
+11:54:13 deleted 1 old fact embedding rows of 2 lessons
+embedded 1, failed 0
+11:54:17 LOCK released
+11:54:17 DONE in 295s
+
+[killed]

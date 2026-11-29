@@ -1,1 +1,10 @@
 packed 5 audio files + manifest into \DCS4D$KAS-Worklearning
+11:20:33 DCS4 GPU 0% (idle 5/5)
+11:20:33 START on DCS4: D:Projectsdatavenv-whisperScriptspython.exe D:KAS-Workcodetranscribe.py --out D:KAS-Worklearning
+2026-11-29 11:20:38 START 5 of 11 files, model=large-v3 batch=8
+unpacked 10 files into C:KAS-Corpuslearningmediatranscripts
+transcripts: done 15, failed 0, dedup 0, 0.01 GB new
+registered 5 new, 11 total transcripts (1.9 h); repo copy 15 copied, 0 failed, 0 dedup
+wrote 11 lesson.md under C:KAS-Corpuslearninglessons
+
+[killed]

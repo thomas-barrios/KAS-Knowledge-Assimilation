@@ -205,20 +205,48 @@
     "depth": 2,
     "short": "bjmz55224",
     "file": "2026-11-29-10-00-13---11-18-21---11-18-22-task-bjmz55224.txt"
+   },
+   {
+    "kind": "agent",
+    "key": "aa4e1cb4d4357f4e9",
+    "depth": 1,
+    "short": "tester",
+    "file": "2026-11-29-10-00-13---11-29-19-agent-tester.md"
+   },
+   {
+    "kind": "agent",
+    "key": "a7440b6d2e824c38f",
+    "depth": 1,
+    "short": "tester",
+    "file": "2026-11-29-10-00-13---11-32-47-agent-tester.md"
+   },
+   {
+    "kind": "agent",
+    "key": "a3c7791ac2213d349",
+    "depth": 1,
+    "short": "tester",
+    "file": "2026-11-29-10-00-13---11-34-31-agent-tester.md"
+   },
+   {
+    "kind": "agent",
+    "key": "aea861fe4503c8949",
+    "depth": 1,
+    "short": "tester",
+    "file": "2026-11-29-10-00-13---11-55-22-agent-tester.md"
    }
   ],
   "title": "KAS-supervisor-Sofia",
   "start": "2026-11-29T13:00:13.967Z",
-  "summary": "Tania's test of Lara's first plan (Module 01) passed all 3 checks: S4-01, S4-02 and the search regression.",
-  "mtime": 1795961943444.0835
+  "summary": "The fetch won't hit the disk stop after all.",
+  "mtime": 1795965546482.1113
  },
  "b6918713-2dde-470e-82c2-146274169764": {
   "file": "2026-11-29-10-00-36---00-KAS-owner-Anny.md",
   "comps": [],
   "title": "KAS-owner-Anny",
   "start": "2026-11-29T13:00:36.094Z",
-  "summary": "I updated the Gantt to 11:17 (same link: https://claude.ai/artifact/7cnU2cLm6VV14pC1YrE7cG).",
-  "mtime": 1795961904384.7227
+  "summary": "The board is up to date (15-row timeline, rewritten 11:33) and the supervisor has put the disk decision under \"## Needs the user\".",
+  "mtime": 1795962725789.5854
  },
  "8d054c75-6a0b-4d66-98ea-246e43f9ab2d": {
   "file": "2026-11-29-10-57-55---00-You-are-session-KAS-label-Lara-(lane-label-Lara-of-project-KAS,-C--Projects-KAS-.md",
@@ -257,17 +285,10 @@
   "comps": [
    {
     "kind": "task",
-    "key": "b0zpq0wup",
+    "key": "b7o9p4jjz",
     "depth": 1,
-    "short": "b0zpq0wup",
-    "file": "2026-11-29-11-07-22---11-10-36-task-b0zpq0wup.txt"
-   },
-   {
-    "kind": "task",
-    "key": "btg6rvzn8",
-    "depth": 1,
-    "short": "btg6rvzn8",
-    "file": "2026-11-29-11-07-22---11-11-03-task-btg6rvzn8.txt"
+    "short": "b7o9p4jjz",
+    "file": "2026-11-29-11-07-22---11-07-22-task-b7o9p4jjz.txt"
    },
    {
     "kind": "task",
@@ -285,30 +306,182 @@
    },
    {
     "kind": "task",
-    "key": "bw6zjcpkt",
-    "depth": 1,
-    "short": "bw6zjcpkt",
-    "file": "2026-11-29-11-07-22---11-16-29-task-bw6zjcpkt.txt"
-   },
-   {
-    "kind": "task",
     "key": "bwsw0467h",
     "depth": 1,
     "short": "bwsw0467h",
     "file": "2026-11-29-11-07-22---11-16-36-task-bwsw0467h.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bki8id7oq",
+    "depth": 1,
+    "short": "bki8id7oq",
+    "file": "2026-11-29-11-07-22---11-21-26-task-bki8id7oq.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bonv2th8l",
+    "depth": 1,
+    "short": "bonv2th8l",
+    "file": "2026-11-29-11-07-22---11-26-41-task-bonv2th8l.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b0zpq0wup",
+    "depth": 1,
+    "short": "b0zpq0wup",
+    "file": "2026-11-29-11-07-22---11-31-32-task-b0zpq0wup.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b7826g956",
+    "depth": 1,
+    "short": "b7826g956",
+    "file": "2026-11-29-11-07-22---11-31-32-task-b7826g956.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b9zgbk86x",
+    "depth": 1,
+    "short": "b9zgbk86x",
+    "file": "2026-11-29-11-07-22---11-31-32-task-b9zgbk86x.txt"
+   },
+   {
+    "kind": "task",
+    "key": "btg6rvzn8",
+    "depth": 1,
+    "short": "btg6rvzn8",
+    "file": "2026-11-29-11-07-22---11-31-32-task-btg6rvzn8.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bw6zjcpkt",
+    "depth": 1,
+    "short": "bw6zjcpkt",
+    "file": "2026-11-29-11-07-22---11-31-32-task-bw6zjcpkt.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bjx6fcxok",
+    "depth": 1,
+    "short": "bjx6fcxok",
+    "file": "2026-11-29-11-07-22---11-37-12-task-bjx6fcxok.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bho3tz56t",
+    "depth": 1,
+    "short": "bho3tz56t",
+    "file": "2026-11-29-11-07-22---11-48-21-task-bho3tz56t.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bx8ftt78f",
+    "depth": 1,
+    "short": "bx8ftt78f",
+    "file": "2026-11-29-11-07-22---11-49-20-task-bx8ftt78f.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bebunevze",
+    "depth": 1,
+    "short": "bebunevze",
+    "file": "2026-11-29-11-07-22---11-49-22-task-bebunevze.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bfc5o8pm9",
+    "depth": 1,
+    "short": "bfc5o8pm9",
+    "file": "2026-11-29-11-07-22---11-54-32-task-bfc5o8pm9.txt"
    }
   ],
   "title": "KAS-label-Lara lane coordination",
   "start": "2026-11-29T14:07:22.492Z",
-  "summary": "I told Sofia plan 01 is done at 05febe5, with the handoff updated.",
-  "mtime": 1795961886342.1997
+  "summary": "That was the last of my old monitors expiring; nothing left running.",
+  "mtime": 1795965151447.674
  },
  "0b7dc2a9-bddf-47bb-b621-a48fe8b5008d": {
   "file": "2026-11-29-11-16-25---00-KAS-monitor-Nina.md",
   "comps": [],
   "title": "KAS-monitor-Nina",
   "start": "2026-11-29T14:16:25.883Z",
-  "summary": "The usage watch is running: the 5-hour window is at 51% and the 7-day window at 34% (level ok), so I sent no messages and wrote no log line.",
-  "mtime": 1795961817677.0505
+  "summary": "The usage watch is still running and looks healthy.",
+  "mtime": 1795965384435
+ },
+ "61e09aa1-d203-4ea2-99fe-b8aea6be1401": {
+  "file": "2026-11-29-11-29-20---00-KAS-check-Cora.md",
+  "comps": [],
+  "title": "KAS-check-Cora",
+  "start": "2026-11-29T14:29:20.040Z",
+  "summary": "The tester passed this lane 5 of 5 at a9e0abe, and the supervisor's own count matches mine.",
+  "mtime": 1795962929251.5815
+ },
+ "77b1b310-0b13-4aba-860b-69bb111aaaf1": {
+  "file": "2026-11-29-11-29-15---00-KAS-gpu-Gaia.md",
+  "comps": [
+   {
+    "kind": "task",
+    "key": "b3t300fk5",
+    "depth": 1,
+    "short": "b3t300fk5",
+    "file": "2026-11-29-11-29-15---11-32-31-task-b3t300fk5.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bfqmzki9d",
+    "depth": 1,
+    "short": "bfqmzki9d",
+    "file": "2026-11-29-11-29-15---11-34-43-task-bfqmzki9d.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bsdw58ec9",
+    "depth": 1,
+    "short": "bsdw58ec9",
+    "file": "2026-11-29-11-29-15---11-34-43-task-bsdw58ec9.txt"
+   },
+   {
+    "kind": "task",
+    "key": "byqp9eupq",
+    "depth": 1,
+    "short": "byqp9eupq",
+    "file": "2026-11-29-11-29-15---11-35-35-task-byqp9eupq.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bba2sw4d7",
+    "depth": 1,
+    "short": "bba2sw4d7",
+    "file": "2026-11-29-11-29-15---11-53-11-task-bba2sw4d7.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b73ofoeg9",
+    "depth": 1,
+    "short": "b73ofoeg9",
+    "file": "2026-11-29-11-29-15---11-58-30-task-b73ofoeg9.txt"
+   }
+  ],
+  "title": "KAS-gpu-Gaia",
+  "start": "2026-11-29T14:29:15.624Z",
+  "summary": "I've restarted the log watch for the next 30 minutes.",
+  "mtime": 1795964561321.8796
+ },
+ "fa433e3b-88cd-4132-855b-e80eabda66fd": {
+  "file": "2026-11-29-11-29-15---00-KAS-media-Mila.md",
+  "comps": [
+   {
+    "kind": "task",
+    "key": "b8jy00y4x",
+    "depth": 1,
+    "short": "b8jy00y4x",
+    "file": "2026-11-29-11-29-15---11-31-19-task-b8jy00y4x.txt"
+   }
+  ],
+  "title": "KAS-media-Mila",
+  "start": "2026-11-29T14:29:15.988Z",
+  "summary": "The media loop (PID 18184) is still on its first slug, modulos-mentoria-dza, and is making progress.",
+  "mtime": 1795964497893.4243
  }
 }

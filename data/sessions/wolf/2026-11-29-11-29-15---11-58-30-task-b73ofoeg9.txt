@@ -1,0 +1,15 @@
+23696
+2026-11-29 11:53:12 WAIT lock held by label-Lara pid 9844
+2026-11-29 11:59:14 GATE DCS4 GPU idle 5/5
+2026-11-29 11:59:17 GPU START transcribe 4 lessons 52 min audio lock=gpu-Gaia pid=22220
+2026-11-29 11:59:59   dcs4: 2026-11-29 11:59:22 START 4 of 4 files, model=large-v3 batch=8
+2026-11-29 11:59:59   dcs4: 2026-11-29 11:59:39 OK 1/4 2727 0.1 - Como usar a Calculadora do SmartApp.mp4 22.7 min in 16s (83x) segs=47 repeats=0
+2026-11-29 11:59:59   dcs4: 2026-11-29 11:59:47 OK 2/4 2728 0.2 - Como usar o BIP do SmartApp.mp4 10.7 min in 8s (80x) segs=22 repeats=0
+2026-11-29 11:59:59   dcs4: 2026-11-29 11:59:51 OK 3/4 2729 0.3 - Como usar o Smart Match.mp4 6.2 min in 5s (80x) segs=12 repeats=0
+2026-11-29 11:59:59   dcs4: 2026-11-29 12:00:00 OK 4/4 2730 0.5 - Como usar a Pasta Compartilhada.mp4 12.2 min in 8s (87x) segs=30 repeats=0
+2026-11-29 11:59:59   dcs4: 2026-11-29 12:00:00 DONE 0.86 h audio in 0.01 h = 83x
+2026-11-29 11:59:59 GPU END transcribe exit 0 in 42s
+2026-11-29 12:00:00 BATCH transcribe done 4/4
+2026-11-29 12:00:00 STOP file present: exit
+
+[exited with code 0]

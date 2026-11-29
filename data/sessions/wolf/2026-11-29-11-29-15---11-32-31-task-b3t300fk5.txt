@@ -1,0 +1,9 @@
+2026-11-29 11:39:38 LOCK taken by another lane after the gate: back to waiting
+2026-11-29 11:47:41 LOCK taken by another lane after the gate: back to waiting
+2026-11-29 11:52:43 LOCK taken by another lane after the gate: back to waiting
+2026-11-29 11:59:17 GPU START transcribe 4 lessons 52 min audio lock=gpu-Gaia pid=22220
+2026-11-29 11:59:59 GPU END transcribe exit 0 in 42s
+2026-11-29 12:00:00 BATCH transcribe done 4/4
+2026-11-29 12:00:00 STOP file present: exit
+
+[killed]

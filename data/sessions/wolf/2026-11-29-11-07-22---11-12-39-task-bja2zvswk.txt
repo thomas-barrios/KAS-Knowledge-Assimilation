@@ -6,3 +6,5 @@ item:10 5 facts, 0 dropped (t outside lesson), 13s
 item:13 10 facts, 0 dropped (t outside lesson), 17s
 item:16 33 facts, 0 dropped (t outside lesson), 25s
 described 6, failed 0
+
+[killed]

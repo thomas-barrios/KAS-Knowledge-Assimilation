@@ -1,0 +1,11 @@
+# Supervisor prompt: KAS step 5 parallel lanes (gpu-Gaia, media-Mila, check-Cora) + step 4 (label-Lara) · KAS-supervisor-Sofia
+
+Workers: gpu-Gaia, media-Mila, check-Cora (briefs `.planning/prompts/<lane>-brief.md`) and label-Lara (`label-Lara-supervisor.md`). Start: 05febe5. Start 7d: 34 %.
+Phase budget: 17 pts (gpu 10 + media 3 + check 4), plus label-Lara's own 12 pts
+Round limit: 2
+Log: `.planning/prompts/supervisor-Sofia-log.md`. Board: `.planning/prompts/SUPERVISOR-STATUS.md` (keep the Timeline table current).
+Guards: `.claude/run-watch.json`, plus each brief's Must not. GPU: one job at a time through `C:\KAS-Corpus\learning\gpu.lock`, only when DCS4 is idle. Fetch: 1–2 requests (the detached PID 17244, untouched). GTM off limits.
+Hard stops (user's standing instruction, user AFK): phase budget, C: below 40 GB free, 401/403 on the fetch, GTM needing its GPU.
+Why 4 workers, not 8: one `kas.db`, one `manifest.jsonl` writer, one GPU and one laptop CPU. Per-slug lanes would only queue behind the same GPU and fight over the same files.
+Testing: tester per finished plan (sonnet), items from each brief's Plans.
+Final audit: `python kas/check_corpus.py counts --strict` exits 0, and `check_corpus.py cite --n 10` gets reviewed: the PLAN step 5 done-when.

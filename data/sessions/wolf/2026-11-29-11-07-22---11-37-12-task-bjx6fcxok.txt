@@ -1,0 +1,20 @@
+11:37:07 LOCK taken
+11:41:14 DCS4 GPU 0% (idle 5/5)
+item:4 8 facts, dropped 0 (t outside lesson) + 0 (quote not in transcript +-60 s), 22s
+item:1 15 facts, dropped 0 (t outside lesson) + 2 (quote not in transcript +-60 s), 34s
+item:7 11 facts, dropped 0 (t outside lesson) + 1 (quote not in transcript +-60 s), 17s
+item:10 3 facts, dropped 0 (t outside lesson) + 1 (quote not in transcript +-60 s), 8s
+item:13 1 facts, dropped 0 (t outside lesson) + 5 (quote not in transcript +-60 s), 14s
+item:19 0 facts, dropped 0 (t outside lesson) + 0 (quote not in transcript +-60 s), 19s
+item:16 15 facts, dropped 0 (t outside lesson) + 6 (quote not in transcript +-60 s), 38s
+item:22 7 facts, dropped 0 (t outside lesson) + 3 (quote not in transcript +-60 s), 11s
+item:28 14 facts, dropped 0 (t outside lesson) + 2 (quote not in transcript +-60 s), 17s
+item:25 22 facts, dropped 0 (t outside lesson) + 1 (quote not in transcript +-60 s), 22s
+item:31 11 facts, dropped 0 (t outside lesson) + 3 (quote not in transcript +-60 s), 14s
+described 11, failed 0, dropped_t=0 dropped_quote=24
+11:43:08 deleted 179 old fact embedding rows of 11 lessons
+embedded 10, failed 0
+11:43:14 LOCK released
+11:43:14 DONE in 366s
+
+[killed]
