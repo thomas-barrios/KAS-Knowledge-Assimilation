@@ -17,7 +17,8 @@ Brief: role file `~/.claude/agents/owner.md` (no project brief; the owner only r
 
 ## Blockers
 
-- Pending user decisions (routed via WAS-owner-Anny): fact check "keep" (32b, default) or "14b"; the empty C:\KAS on DCS4 (the user deletes it or it waits for the switchover).
+- None open for the user. Decided 18:0x via the WAS session (forwarded to Sofia): keep 32b + guard; Note5 retired, GPU 03 resumes on DCS4 (switchover pulled ahead of the audit; Sofia sets restart point + ETA); the user deletes C:\KAS on DCS4.
+- The old KAS-owner-Anny on Note5 (Remote Control ref d1e147) should be closed by the user so messages don't split.
 
 ## Notes for the next session
 
