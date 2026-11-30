@@ -83,10 +83,10 @@ def test_missing_transcript_stays_pending():
 def test_pick_batch_limits():
     assert len(G.pick_batch([row(i, dur=900) for i in range(1, 8)], max_s=3600, max_n=10)) == 4  # explicit caps
     assert len(G.pick_batch([row(i, dur=60) for i in range(1, 60)])) == 40                      # lesson cap
-    assert len(G.pick_batch([row(i, dur=4 * 3600) for i in range(1, 9)])) == 3                  # 13 h audio cap
+    assert len(G.pick_batch([row(i, dur=4 * 3600) for i in range(1, 9)])) == 3                  # 15 h audio cap
     assert len(G.pick_batch([row(1, dur=99 * 3600), row(2)])) == 1  # one long file still runs alone
     assert G.pick_batch([]) == []
-    assert G.BATCH_S / 80 <= G.GPU_S  # transcribe at ~80x stays within ~10 min of GPU
+    assert G.BATCH_S / 90 <= G.GPU_S  # transcribe at ~90x (measured 88-104x, supervisor 2026-11-30) <= ~10 min GPU
 
 
 def test_pending_order_skip_and_done():
@@ -275,6 +275,41 @@ def test_do_job_describe_runs_verify_then_adapts_batch():
     finally:
         for k, v in saved.items():
             setattr(G, k, v)
+
+
+def test_run_gate_short_after_own_batch_full_at_start_and_after_foreign_load():
+    """Start: full 5x60 gate. After our own batch: short 2x15 gate. After a busy reading: full again."""
+    names = ["idle_gate", "next_job", "do_job", "acquire", "release", "wait_lock_free", "disk_free_gb",
+             "stop_tunnel", "STOP"]
+    saved = {k: getattr(G, k) for k in names}
+    saved_sleep = G.time.sleep
+    gates, verdicts = [], iter([True, False, True, True])  # start ok, short busy, full ok, short ok
+    jobs = iter([("transcribe", ["a"])] * 7)  # next_job runs before and after each passed gate
+
+    def gate(**kw):
+        if kw.get("abort_on_busy"):
+            gates.append((kw.get("checks"), kw.get("poll")))
+            return next(verdicts)
+        return True
+
+    try:
+        G.idle_gate = gate
+        G.next_job = lambda failed, stages: next(jobs, None)
+        G.do_job = lambda *a: None
+        G.acquire = lambda *a: True
+        G.release = lambda *a: None
+        G.wait_lock_free = lambda *a: None
+        G.disk_free_gb = lambda: 999
+        G.stop_tunnel = lambda: None
+        G.STOP = TMP / "no-such.STOP"
+        G.time.sleep = lambda s: None
+        G.run(idle_exit_min=0)
+    finally:
+        for k, v in saved.items():
+            setattr(G, k, v)
+        G.time.sleep = saved_sleep
+    full, short = (G.IDLE_CHECKS, G.POLL_S), (G.SHORT_CHECKS, G.SHORT_POLL)
+    assert gates == [full, short, full, short], gates
 
 
 if __name__ == "__main__":

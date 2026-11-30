@@ -34,12 +34,19 @@ SLUG_ORDER = ["modulos-mentoria-dza", "imersao-turma39-mentoriadza", "imersao-tu
 DIAR_SLUGS = {"imersao-turma38-mentoriadza", "imersao-turma39-mentoriadza"}
 # batch cap = ~10 min of estimated GPU wall time (brief, supervisor 12:50): transcribe ~ audio / 80
 GPU_S = 600
-BATCH_S, BATCH_N = 13 * 3600, 40
+BATCH_S, BATCH_N = 15 * 3600, 40  # ~900 min audio at the measured 88-104x ~ 9-10 min GPU (supervisor 2026-11-30)
 DIAR_X = 20.0  # diarize speed (x real time) until measured; set from the OK lines of each batch
 MIN_FREE_GB = 40
 IDLE_PCT, IDLE_CHECKS, POLL_S = L.IDLE_PCT, L.IDLE_CHECKS, L.POLL_S
 DB_RETRY, DB_WAIT = 12, 5
-YIELD_S = 120  # after each batch the lock stays free this long, so a waiting lane (Lara, Vera) gets its gap
+YIELD_S = 15  # after each batch the lock stays free this long, so a waiting lane (Lara, Vera) gets its gap
+# short gate right after our own batch (we just freed the GPU, a GTM job would show as load within it);
+# full 5x60 s gate at queue start and after any foreign load / unreachable reading (supervisor 2026-11-30)
+SHORT_CHECKS, SHORT_POLL = 2, 15
+
+
+def gate_args(short):
+    return {"checks": SHORT_CHECKS, "poll": SHORT_POLL} if short else {"checks": IDLE_CHECKS, "poll": POLL_S}
 
 
 def log(msg):
@@ -613,7 +620,7 @@ def do_job(stage, payload, failed):
 
 
 def run(once=False, idle_exit_min=120, stages=STAGES, redo_refs=()):
-    failed, empty_since = {}, None
+    failed, empty_since, short = {}, None, False  # full gate at queue start
     log(f"RUN start pid={os.getpid()} stages={','.join(stages)}")
     try:
         while True:
@@ -630,6 +637,7 @@ def run(once=False, idle_exit_min=120, stages=STAGES, redo_refs=()):
                     log("RUN no work left: exit")
                     return
                 time.sleep(300)
+                short = False
                 continue
             empty_since = None
             # lock first, then the idle gate under it (taking it after the gate let other lanes take it during
@@ -637,8 +645,9 @@ def run(once=False, idle_exit_min=120, stages=STAGES, redo_refs=()):
             wait_lock_free()
             if not acquire():
                 continue
-            if not idle_gate(abort_on_busy=True):
+            if not idle_gate(abort_on_busy=True, **gate_args(short)):
                 release()
+                short = False  # foreign load or no reading: next attempt runs the full gate
                 idle_gate(checks=1)
                 continue
             try:
@@ -652,6 +661,7 @@ def run(once=False, idle_exit_min=120, stages=STAGES, redo_refs=()):
                 release()
             if once:
                 return
+            short = True  # our own batch just ended
             time.sleep(YIELD_S)
     finally:
         stop_tunnel()
