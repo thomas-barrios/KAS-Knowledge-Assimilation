@@ -17,8 +17,13 @@ Brief: role file `~/.claude/agents/owner.md` (no project brief; the owner only r
 
 ## Blockers
 
-- None open for the user. Decided 18:0x via the WAS session (forwarded to Sofia): keep 32b + guard; Note5 retired, GPU 03 resumes on DCS4 (switchover pulled ahead of the audit; Sofia sets restart point + ETA); the user deletes C:\KAS on DCS4.
-- The old KAS-owner-Anny on Note5 (Remote Control ref d1e147) should be closed by the user so messages don't split.
+- CORRECTION 17:58: Note5 is NOT retired yet; its GPU queue still runs (ssh tunnel to DCS4's Ollama) and writes Note5's kas.db. Plan C: Note5 stays on and awake overnight, queue ends ~12-01 07:00-09:00. Asked the user to confirm "Note5 stays on"; forward the answer to Sofia.
+- Morning, ONLY after Sofia says DCS4 saw the Note5 tunnel close (earlier = the queue stops after its batch), the user runs on Note5:
+  git -C C:\Projects\KAS-Knowledge-Assimilation pull
+  powershell -ExecutionPolicy Bypass -File C:\Projects\KAS-Knowledge-Assimilation\kas-switchover-note5.ps1
+  (cable/share down: add -Usb E: with the stick's letter, then on DCS4 copy E:\KAS-final\* into C:\KAS-Corpus\learning\)
+  Script deletes nothing, kills nothing (cdf24bc). Then DCS4 runs check, end chain, audit; user does nothing more.
+- Decided: keep 32b + guard; the user deletes C:\KAS on DCS4. Old KAS-owner-Anny on Note5 (ref d1e147): the user closes it.
 
 ## Notes for the next session
 
