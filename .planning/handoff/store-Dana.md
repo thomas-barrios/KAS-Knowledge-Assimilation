@@ -1,7 +1,7 @@
 # Handoff: store-Dana
 
-Updated: 2026-11-29 21:20 · state: running (plan 01) · last commit: 1c4d24a (none by this lane yet)
-Brief: `.planning/prompts/store-Dana-brief.md` · scope narrowed by KAS-supervisor-Sofia 21:15: DCS4 media for `imersao-turma38-mentoriadza` only (Mila does bonus + outros on Note5)
+Updated: 2026-11-30 · state: DONE (plan 02 closed without cutover) · last commit: see `git log -- .planning/handoff/store-Dana.md`
+Brief: `.planning/prompts/store-Dana-brief.md` · scope narrowed by KAS-supervisor-Sofia 21:15: DCS4 media for `imersao-turma38-mentoriadza` only (Mila did bonus + outros on Note5)
 
 ## Progress
 
@@ -9,23 +9,23 @@ Brief: `.planning/prompts/store-Dana-brief.md` · scope narrowed by KAS-supervis
 - [x] 01 Note5 hashes: `C:\KAS-Corpus\learning\store-hash-note5.csv` 282 of 282 (183 manifest, 99 hashed), 0 errors
 - [x] 01 ST-01 `store-verify.csv` match=True 282 of 282 (DCS4 hashed locally, `store-hash-dcs4.csv`)
 - [x] 01 ST-02 turma38 media on DCS4: 19 ok (4534 Roadmap has no video); audio + frames copied to Note5 (sizes/counts match); merged: Note5 manifest 282 ok/dup, 282 unique ids (Mila stopped 07:51)
-- [ ] 02 cutover: only on KAS-supervisor-Sofia's go. No deletes before that
+- [-] 02 ST-03 symlink + counts: not applicable: the user kept the videos (2026-11-30)
+- [-] 02 ST-04 Note5 C: >= 250 GB: not applicable: the user kept the videos (2026-11-30). Manifest part (282 of 282) met in ST-02
 
 ## Next
 
-1. Hash verify: Note5 sha from manifest where present, else `Get-FileHash` on Note5; DCS4 hashes locally via `ssh dcs4`
-2. turma38 media on DCS4 (copy `kas/*.py` to `C:\KAS-Corpus\code`, lesson.json to DCS4 raw, `KAS_CORPUS=C:\KAS-Corpus\learning`, scratch `KAS_DB`, GTM python read-only)
-3. Wait for cutover go
+- none. Lane done. Videos stay on Note5 (282) and the verified copies stay on DCS4 `C:\KAS-Corpus\learning\media\videos` (282, 199.7 GB); `store-verify.csv` kept as is
 
 ## Blockers
 
-- 2026-11-30: cutover step (3) delete was DENIED by the Claude Code permission classifier (destructive action). 0 files deleted, 282 still on Note5. Needs the user, not a peer: either run it themselves (`! python kas/store_dcs4.py delete C:\KAS-Corpus\learning\store-verify.csv C:\KAS-Corpus\learning\media\videos C:\KAS-Corpus\learning\store-deletes.log`) or add a permission rule. After that: remove empty folder, `cmd /c mklink /D C:\KAS-Corpus\learning\media\videos \\DCS4\C$\KAS-Corpus\learning\media\videos`, `check_corpus.py counts` (mp4 282)
+- none. The delete was denied by the Claude Code permission classifier on 2026-11-30 (0 files deleted); the user then chose to keep the videos
 - (earlier) DCS4 was down 21:18 to 00:09
 
 ## Notes for the next session
 
+- If the user later wants the cutover: re-run `store_dcs4.py hash` on both sides first (files may have changed), `verify`, then the user runs `store_dcs4.py delete ...`, then rmdir, `cmd /c mklink /D C:\KAS-Corpus\learning\media\videos \\DCS4\C$\KAS-Corpus\learning\media\videos`, `check_corpus.py counts` (mp4 282)
 - Don't read outside the repo or `C:\KAS-Corpus` (a prompt for `~/.claude/templates` blocked the lane 14:14-21:15)
-- DCS4 ssh default shell is pwsh: send PowerShell, not cmd. ffmpeg is on PATH there (WinGet); GTM python is 3.14.5
-- Mila's media loop was PID 23972 at 14:10 (brief says 18184)
+- DCS4 ssh default shell is pwsh: send PowerShell, not cmd. ffmpeg is on PATH there (WinGet); GTM python is 3.14.5. Detach on DCS4 with `Invoke-CimMethod Win32_Process Create` (set PATH to WinGet Links)
+- robocopy over SMB: always pass `/R:2 /W:5` (the default retries stalled a copy for hours)
 - Videos are flat: `media\videos\<lessonid>.mp4`
-- `lessons.py media` hard-links the video into `media\tmp`, so work root and videos must be on the same DCS4 volume (C:)
+- `lessons.py media` hard-links the video into `media\tmp`, so work root and videos must be on the same volume
