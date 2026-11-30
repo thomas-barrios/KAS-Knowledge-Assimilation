@@ -133,10 +133,21 @@ def wait_lock_free(poll=POLL_S):
 
 # ---- idle gate --------------------------------------------------------------------------------------------------
 
+def local_gpu_util():
+    """nvidia-smi on this host (DCS4 local mode); None if it can't be read."""
+    import subprocess
+    try:
+        r = subprocess.run(["nvidia-smi", "--query-gpu=utilization.gpu", "--format=csv,noheader,nounits"],
+                           capture_output=True, text=True, timeout=60)
+        return int(r.stdout.strip().splitlines()[0])
+    except (OSError, ValueError, IndexError, subprocess.SubprocessError):
+        return None
+
+
 def idle_gate(util=None, checks=IDLE_CHECKS, pct=IDLE_PCT, poll=POLL_S, sleep=time.sleep, abort_on_busy=False):
     """Block until util() <= pct on `checks` consecutive polls `poll` s apart. A busy/unknown reading resets,
     or with abort_on_busy returns False at once (the caller holds the lock and must give it back)."""
-    util = util or L.gpu_util
+    util = util or (local_gpu_util if LOCAL else L.gpu_util)
     quiet, busy_logged = 0, False
     while quiet < checks:
         try:
@@ -306,7 +317,9 @@ def run_diarize(batch):
 # ---- describe + embed (step 4 code by label-Lara, called as CLIs with OLLAMA_HOST on this lane's tunnel) -------
 
 DESCRIBE_MODEL, EMBED_MODEL = "qwen3:14b", "bge-m3"
-OLLAMA_PORT = 11436
+# On DCS4 itself (KAS home since 2026-11-30): Ollama and nvidia-smi are local, no ssh tunnel.
+LOCAL = os.environ.get("KAS_GPU_LOCAL", "1" if os.environ.get("COMPUTERNAME", "").upper() == "DCS4" else "0") == "1"
+OLLAMA_PORT = 11434 if LOCAL else 11436
 LARA_HANDOFF = Path(__file__).resolve().parents[1] / ".planning" / "handoff" / "label-Lara.md"
 DESCRIBE_N, EMBED_N = 10, 200  # 10 lessons: describe all with 14b, then check all with 32b (one swap per batch);
 # --gate: 2 (verify 32b ~3.5 min/lesson, Vera) so a batch stays <= ~10 min GPU;
@@ -376,6 +389,9 @@ def ensure_tunnel():
             return s.connect_ex(("127.0.0.1", OLLAMA_PORT)) == 0
     if up():
         return True
+    if LOCAL:
+        log(f"FAIL local Ollama not answering on 127.0.0.1:{OLLAMA_PORT}")
+        return False
     _tunnel = subprocess.Popen(["ssh", "-o", "BatchMode=yes", "-N", "-L", f"{OLLAMA_PORT}:127.0.0.1:11434", L.DCS4],
                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=0x08000000)
     for _ in range(20):

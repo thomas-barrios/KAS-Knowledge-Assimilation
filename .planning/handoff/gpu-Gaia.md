@@ -1,29 +1,31 @@
 # Handoff: gpu-Gaia
 
-Updated: 2026-11-29 15:05 · state: running (describe/embed held for verify) · last commit: 3b4760f fix(step5): gpu_queue re-embeds changed facts
+Updated: 2026-11-30 18:15 · state: HOLD (plan C: Note5 queue finishes overnight via its tunnel; DCS4 runs `--end` after the kas.db copy) · last commit: 9491ec7 feat(step5): gpu_queue end chain
 Brief: `.planning/prompts/gpu-Gaia-brief.md`
 
 ## Progress
 
-- [x] 01 S5-G1 gpu_queue.py lock + idle gate + batch loop (c910426); diarize/describe/embed stages + `--stages` (a1e6513); `python tests/test_gpu_queue.py` = 12 passed
-- [x] 01 S5-G2 transcribe: `--status` transcribed=160 of 160 (manifest 160 rows at 15:05; media-Mila still adding, queue picks them up). Queue PID 3284 `--run --stages transcribe,diarize --idle-exit 240`; 120 s lock gap after each batch; `lessons.py search "plano de ação"` still prints `1.1 - O plano @00:00`
-- [x] 02 S5-G3 diarize: diarized=12 of 12 at 113-125x; [SPEAKER_nn] tags in lesson.md via cmd_md
-- [ ] 03 describe + embed: HELD (user chose B: verify-Vera writes kas/verify_facts.py). On supervisor go: add verify stage after each describe batch (same refs, <= 10 min GPU; re-embed changed facts with `reembed_facts`), restart with all stages + `--redo item:19`
+- [x] 01 S5-G1 gpu_queue.py lock + loop (c910426 … e1bb051); S5-G2 transcribe 282/282 (supervisor board)
+- [x] 02 S5-G3 diarize done ([SPEAKER_nn] tags in lesson.md)
+- [ ] 03 describe + verify (32b) + embed: was running on Note5 (PID 25152, ~70 of 282 described at 17:15). Its results live only in Note5's kas.db; DCS4 has no kas.db (migrate copied with /XF kas.db*)
+- [x] 04 S5-G7 end chain in gpu_queue.py (9491ec7): verify all described (32b) -> guard-only --all -> re-embed guard changes -> counts --strict -> cite --n 10 -> query "desocupação" --k 10 --check -> `C:\KAS-Corpus\learning\END.json` + `gpu-end-<step>.log`. Runs on its own when describe/embed drain (unless `--no-end`); `--end` runs it alone under the lock
+- [-] 04 S5-G6 Note5 bridge: CANCELLED by the supervisor at 18:00 (user: Note5 no longer active, everything runs from DCS4). The script was never committed
 
 ## Next
 
-1. New manifest rows: queue handles them. Wait for supervisor go on the verify stage
-2. After drain: check `describe_course.py --stats --all` and `embed.py --query "desocupação" --k 5`
+1. Wait for the supervisor's GO. It depends on whether the user gets Note5's kas.db over (copy kas.db plus -wal/-shm, or use sqlite .backup, after the Note5 queue stops)
+2. On GO, on DCS4: `Start-Process python 'kas/gpu_queue.py','--run','--idle-exit','240'` (working dir D:\Projects\KAS-Knowledge-Assimilation, use .venv python, log to `C:\KAS-Corpus\learning\gpu-queue.out.log`). Add `--redo item:19` only if the copied gpu-queue.log has no `REDO item:19 exit 0`
+3. If there's no kas.db: rebuild with register.main() (CPU) then the full queue, about 12–19 h of GPU for 282 lessons. Item ids won't match Note5's and 362/371 need a new S4B test (told the supervisor)
 
 ## Blockers
 
-- none
+- kas.db only on Note5 (supervisor/user)
 
 ## Notes for the next session
 
-- Queue: `Start-Process python 'kas/gpu_queue.py','--run','--idle-exit','240'` (add `--redo item:19` only if the log has no `REDO item:19 exit 0`), stdout `gpu-queue.out.log`. Stop between batches: `C:\KAS-Corpus\learning\gpu-queue.STOP` (delete before restart).
-- The lock is taken after the 5-min idle gate, so another lane can take it during the gate. If that keeps starving the queue: take the lock first, gate, release if the GPU is busy.
-- Done-when for describe is now `describe_course.py --stats --all` (brief edited by supervisor).
-- No pytest on Note5: `python tests/test_gpu_queue.py`.
-- DCS4 work dir `\\DCS4\D$\KAS-Work\learning` is shared with label-Lara's transcribe-dcs4; the lock serialises it.
-- Ollama tunnel for describe/embed: port 11436, opened/closed by gpu_queue itself.
+- Tests on DCS4: `.venv/Scripts/python.exe -m pytest -q tests/` = 57 passed. `_course_db` now builds the schema from code (db.py + repo.MIGRATE/TABLES + common.connect), so tests no longer need the live kas.db
+- DCS4's ssh default shell is pwsh 7
+- DCS4 local mode (auto when COMPUTERNAME=DCS4, or KAS_GPU_LOCAL=1): Ollama 127.0.0.1:11434 with no tunnel, nvidia-smi local. Dry run `KAS_DB=<empty temp db> python kas/gpu_queue.py --status` OK at 18:12 (281 manifest rows, diarized 37/37, lock free)
+- Before any DCS4 GPU start: no sshd-session from Note5 (192.168.1.68) is holding 11434 (Note5's gpu.lock lives on Note5's disk, so DCS4's lock can't see it)
+- Note5 progress from DCS4 (read-only): Ollama /api/ps expires_at minus keep_alive (32b 30m, 14b 5m) = last call; plus nvidia-smi and the count of ssh sessions from .68. The Ollama server (manual `ollama serve`, since 11-29) writes no request log
+- DCS4 GPU is KAS's alone: no gate (default), one job at a time via gpu.lock
