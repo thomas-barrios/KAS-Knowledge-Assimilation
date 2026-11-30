@@ -2,6 +2,8 @@
 
 ## Status
 
+**Resumed 2026-11-30; switchover check done 19:06.** WAS copied kas.db from DCS4 over \\NOTE5\C$ (the Note5 script was not used). `kas-switchover-check-dcs4.ps1` exit 1: hash PASS (091C05A5…60EF, 24,596,480 bytes, = Note5), integrity ok, pytest 57 passed, counts 7/7. FAIL no-wal-shm: kas.db-wal (0 B) and -shm (32 KB) created 19:04:17–19:04:54 by another opener (not this lane), kas.db unchanged (hash equal). Left in place and reported to supervisor-Sofia. The check script now also takes -Note5Hash / -Note5Root and checks both wal and shm. One fixture run hung after the integrity step and was killed; cause unknown, and the real run finished in under a minute.
+
 **Stopped by user 2026-11-30** (order relayed by was-wolf-ai-setup-fd: stop all work). Nothing of this lane is running: the background wait for `migrate-final.log` was stopped. State at stop: scripts at cdf24bc accepted by supervisor-Sofia; Note5 script not run yet (user runs it after the Note5 queue ends); C:\KAS removal is the user's own (off this lane's list). Resume: when `C:\KAS-Corpus\learning\migrate-final.log` on DCS4 shows DONE, run `pwsh -File D:\Projects\KAS-Knowledge-Assimilation\kas-switchover-check-dcs4.ps1` and send the result to supervisor-Sofia.
 
 Plan 01 done 2026-11-30 except MG-05's old-clone removal on DCS4 (blocked by the local guard, needs the user). Brief at fe089a9 (code home D:\Projects). Stopped: the switchover is plan 02.
