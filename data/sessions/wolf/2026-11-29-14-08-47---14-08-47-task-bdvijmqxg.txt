@@ -1,0 +1,5 @@
+
+ProcessId   : 23640
+CommandLine : "C:\Users\Wolf\AppData\Local\Programs\Python\Python313\python.exe" kas/gpu_queue.py --run --stages 
+              transcribe,diarize --idle-exit 240
+

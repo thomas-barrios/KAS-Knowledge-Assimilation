@@ -1,0 +1,6 @@
+2026-11-30 14:00:09   dcs4: 2026-11-30 14:00:09 DONE 12.14 h audio in 0.13 h = 91x
+2026-11-30 14:00:09 GPU END transcribe exit 0 in 488s
+2026-11-30 14:00:22 BATCH transcribe done 5/5
+2026-11-30 14:02:22 STOP file present: exit
+False
+10596

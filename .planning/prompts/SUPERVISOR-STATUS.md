@@ -1,17 +1,17 @@
-# Run status: KAS steps 2–5 · updated 2026-11-30 00:22 · supervisor KAS-supervisor-Sofia
-State: running unattended · DCS4 back 00:09 · Vera's 32b check on 362/371 running · turma38 media on DCS4 · bonus/outros media on Note5
-Last: video verify 282/282 match (SHA-256 + size) · manifest 210 · transcribed 182 (catches up after Vera) · described 11 · 0 deletes · 7d 38 %
-Budget: step 5: 3 of 24 pts spent (7d 34 → 37 %). run-watch shows each lane the account-wide delta, so the 3-pt lanes (Mila) show 'budget reached'; that's a measurement artifact, not a stop
+# Run status: KAS steps 2–5 · updated 2026-11-30 14:20 · supervisor KAS-supervisor-Sofia
+State: running unattended · fact check = a + 32b (Vera adds the negation guard) · videos stay on Note5 (DCS4 holds a verified copy) · full-course describe + check running · transcribe catching up
+Last: media 282 · transcribed 223 of 282 (turma38 14/19, bonus 42/75, outros 1/22) · described 11 · guard dropped 3 on 362/371 · videos verified 282/282 · 0 deletes · Note5 free 90 GB · 7d 40 %
+Budget: step 5: 6 of 24 pts spent (7d 34 → 40 %). run-watch shows each lane the account-wide delta, so the 3-pt lanes (Mila) show 'budget reached'; that's a measurement artifact, not a stop
 
 | Lane / job | State | Heartbeat | Done when |
 | --- | --- | --- | --- |
 | fetch PID 17244 | DONE 12:37: 285 lesson.json, 282 mp4 = 282 video lessons, 0 FAILED | 12:37 | done |
 | label-Lara (step 4) · kas-knowledge-assimilation-84 | CLOSED b720ecf: final round 2 = 6/7, quotes 112/112 grounded; S4-01 OPEN (see Needs the user); 11.4 has 0 facts → Gaia relabels at parallel 1 | 11:57 | done except the open item |
-| gpu-Gaia (step 5 GPU queue) · KAS-gpu-Gaia | verify stage built 20db95a (32b check after each describe batch) · queue PID 23640 waits for DCS4 (unreachable ≠ idle, e4e2337) and Vera's 32b result · 182 of 183 transcribed | 21:26 | all transcribed, diarized, verified, described, embedded |
-| media-Mila (step 5 media) · KAS-media-Mila | turma39 DONE 17:48 (manifest 166) · loop 11872 on bonus since 17:48, then outros · manifest owner | 17:49 | turma39 + bonus + outros done |
+| gpu-Gaia (step 5 GPU queue) · KAS-gpu-Gaia | queue PID 10596 (restarted 14:02 with the guard 9cc79ff, all stages + item:19 redo) · transcribing 4 long lessons (680 min of audio, from 14:06), then describe in batches of 2 (ef8e73e) + verify 32b + guard · lock held since 14:16, transcribe ETA ~2 h | 14:20 | all transcribed, diarized, verified, described, embedded |
+| media-Mila (step 5 media) | DONE 07:51 (LOOP DONE, 263 rows) · session not relaunched | 07:51 | done |
 | check-Cora (step 5 acceptance) · KAS-check-Cora | DONE 5796b46 · tester 5/5 PASS · idle until the final audit | 11:40 | counts --strict exits 0, cite --n 10 |
-| verify-Vera (S4-01 option b) · KAS-verify-Vera | 32b check on 362/371 RUNNING since 00:09: 5 of 11 lessons done, item:22 next | 00:15 | item:22 dropped, ≥ 3 facts per 362 lesson, query still passes |
-| store-Dana (videos → DCS4) · KAS-store-Dana [e7cb8a] | ST-01 DONE: verify 282/282 match · turma38 media running on DCS4 (20 lessons) · cutover waits for Mila to stop · 0 deletes | 00:15 | verify 282/282 ✔, mp4 282 via symlink, Note5 C: ≥ 250 GB |
+| verify-Vera (fact check a + 32b) · KAS-verify-Vera | plan 01 DONE 9cc79ff: guard dropped 3 on 362/371 (item:22 target + 2 near-paraphrases), 362 = 6/6, query --check exit 0, 13 tests pass · tester 3/4 PASS, S4B-03 blocked (query needs the GPU tunnel while Gaia holds the lock; Vera showed 10/10; rerun in the final audit) | 13:50 | done; full-course `--guard-only --all` at the end |
+| store-Dana (videos → DCS4) | DONE 2d337dc: verify 282/282, manifest 282/282, cutover not applicable (videos kept) · tester 3/3 PASS | 13:40 | done |
 | monitor-Nina · KAS-monitor-Nina | usage watch every 15 min (level ok) | 11:51 | until told to stop |
 | tester-Tania (subagent) | Lara: plans 6/6, final 6/7 (S4-06 FAIL → round 2) · Cora 5/5 · next: Lara round 2 re-test | 11:51 | per plan |
 
@@ -29,29 +29,23 @@ Budget: step 5: 3 of 24 pts spent (7d 34 → 37 %). run-watch shows each lane th
 | Step 4 plan 03 embed + query | Lara | 11:27 | 11:35 | done, final 6/7 |
 | Step 4 round 2 grounding fix + redo 362/371 | Lara | 11:36 | 11:57 | done 6/7, 1 item OPEN for the user |
 | Step 5 media for all slugs | Mila | 11:30 | turma39 by about 15:00, the rest on DCS4 (Dana) | running |
-| Step 5 GPU 01 transcribe queue | Gaia | 12:00 | follows media, est. 17:00 | running (159 done, waits for media) |
+| Step 5 GPU 01 transcribe queue | Gaia | 11-29 12:00 | est. 11-30 16:30 | running (223 of 282) |
 | Step 5 GPU 02 diarize immersions | Gaia | 14:06 | follows media | done for current media (12 of 12), tester 4/4 |
-| Step 5 GPU 03 describe + embed full course | Gaia | after Vera's check is wired in + 01 drains | est. 19:00–20:00 (describe + verify at parallel 1) | queued (option B) |
-| Step 4 option B fact check (verify_facts.py) | Vera | 14:11 | est. 15:00 | running |
+| Step 5 GPU 03 describe + verify (32b + guard) + embed, full course | Gaia | after 01 drains (~16:30) | est. 12-01 05:00–08:00 | queued (guard loaded, PID 10596) |
+| Step 4 fact check (B, then a: 32b + negation guard) | Vera | 11-29 14:11 | 11-30 13:41 | done 9cc79ff, tester 3/4 (+1 blocked → final audit) |
 | Videos → DCS4 copy + verify | Dana | 14:11 | 00:10 | done: 282/282 copied and verified |
-| Media on DCS4 CPU (turma38 only) | Dana | 00:10 | est. 01:30 | running |
-| Media bonus + outros on Note5 | Mila | 17:48 | est. after midnight (long masterclasses) | running |
-| Cutover: verified deletes on Note5 + symlink | Dana | after Mila stops + verify | est. 16:30 | queued |
+| Media on DCS4 CPU (turma38 only) | Dana | 00:10 | overnight | done (19 rows) |
+| Media bonus + outros on Note5 | Mila | 17:48 | 11-30 07:51 | done |
+| Cutover: verified deletes on Note5 + symlink | Dana | — | — | cancelled (you kept the videos) |
 | Step 5 check_corpus.py counts + cite | Cora | 11:29 | 11:40 | done, tester 5/5 |
-| Step 5 final audit (counts --strict, 10 citations) | Sofia + Tania | after all | — | queued |
+| Step 5 final audit (counts --strict, 10 citations, + S4B-03 query rerun) | Sofia + Tania | after all | — | queued |
 | Usage watch | Nina | 11:17 | until stopped | running |
 
 ## Needs the user
 
-- **Done: DCS4 back at 00:09** after about 2 h 50 min down. Nothing was lost.
-
-- **Done: Dana restarted** (21:15). Her block was a permission prompt for reading a file outside the repo. She now avoids those reads.
-- **Not done: a no-prompt mode for the lanes.** That changes permission settings, so I won't do it from a relayed message. Set it yourself if you want it. Meanwhile I restart any lane that gets stuck on a prompt, as I did Dana. The other lanes weren't blocked, so I didn't restart them.
-
-- **Storage: you chose to centralize on DCS4.** store-Dana copies the videos, verifies each by SHA-256, and only then deletes the Note5 copy (logged), replacing the folder with a symlink. kas.db and the small media stay on Note5 (SQLite over a network share isn't safe). DCS4 C: is its system drive: 350 GB free, about 160 GB left after the videos. Say stop if you'd rather not use DCS4 C:. Deletes start only after Mila stops and all 282 match.
-- **Done: fact check = b (qwen3:32b)** as you chose. Vera tests 32b on Modules 01 and 11 (must drop the known bad fact); Gaia labels the full course with 32b as the check stage.
-- **Disk: resolved.** The fetch is done, and C: has 98 GB free. The rest of the run adds about 5 GB.
-- **Done: TEST-LOOSENED acked** by you (a1e6513, dbf76f1, 6229858, 3b4760f), and the 10-min GPU batch cap approved.
+- Nothing open. FYI: the negation guard also dropped 2 roughly-right facts on 362/371 (item:16, item:31), a small recall cost of option a. The dropped facts are kept in verify-dropped.jsonl.
+- Your decisions are in: fact check = **a + keep 32b** (Vera adds the guard; item:22 must drop); **keep videos** on Note5 (no deletes, no symlink; DCS4 keeps a verified copy; PLAN.md updated).
+- **Overnight gap (FYI):** all lane sessions closed during the night, and my checks didn't run from 00:22 to 13:21. Detached jobs continued, nothing was lost, and the lanes were relaunched at 13:25.
 - **Why 4 workers, not 8:** one `kas.db`, one `manifest.jsonl` writer, one GPU shared with GTM, one laptop CPU. Lanes per slug would only queue.
 - **Using GTM's resources:** GTM's venvs, Ollama and HF_TOKEN on DCS4, read-only, idle-only, through one `gpu.lock`.
 - **Alerts:** run-watch SCOPE fires on every check because the hourly auto-sync commit takes every file. I check each lane's own commits by hand, and all are in scope so far.

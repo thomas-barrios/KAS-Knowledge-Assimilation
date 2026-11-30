@@ -1,2 +1,1 @@
-
-[killed]
+2026-11-30 13:27:52 STOP file present: exit

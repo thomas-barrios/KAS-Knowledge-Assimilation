@@ -1,0 +1,13 @@
+      1 frames f58508d1d29b7f5e rc=1
+      1 frames f07446cc66807a75 rc=1
+      1 frames e14261c9dc669deb rc=1
+      1 frames e0a37a0c11df9b29 rc=1
+      1 frames cc166b7654f80ed3 rc=1
+      1 frames c4097e5c44364bc4 rc=1
+      1 frames a4a8b4ee9edd39ce rc=1
+      1 frames a25da49a34359aa5 rc=1
+      1 frames 93e0dafcf6fb3707 rc=1
+      1 frames 85119dc7e79b9b81 rc=1
+PULL DONE
+
+[exited with code 0]

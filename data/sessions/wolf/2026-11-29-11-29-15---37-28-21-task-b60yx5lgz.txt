@@ -1,0 +1,7 @@
+2026-11-30 13:34:24 GPU START transcribe 5 lessons 769 min audio lock=gpu-Gaia pid=24520
+2026-11-30 13:42:41 GPU END transcribe exit 0 in 497s
+2026-11-30 13:42:55 BATCH transcribe done 5/5
+2026-11-30 13:44:55 WAIT lock held by verify-Vera pid 6724
+2026-11-30 13:52:01 GPU START transcribe 5 lessons 729 min audio lock=gpu-Gaia pid=24520
+
+[killed]

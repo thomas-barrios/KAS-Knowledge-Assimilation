@@ -40,7 +40,7 @@ Generalized core, GPU job service / queue, connector contract, multi-machine con
 
 *   Code and development: Note5 `C:\Projects\KAS-Knowledge-Assimilation`.
 *   Corpus: Note5 `C:\KAS-Corpus\<corpus>\` (`kas.db`, `raw\`, `media\` audio/frames/transcripts, `lessons\`, `repo\`). `kas.db` stays local: SQLite on a network share isn't safe.
-*   Videos: kept after processing, stored on DCS4 `C:\KAS-Corpus\<corpus>\media\videos` (KAS-only folder; the full course is about 190 GB). Note5 `media\videos` is a directory symlink to `\\DCS4\C$\KAS-Corpus\<corpus>\media\videos`, so paths in `lesson.json` and the code stay unchanged. A Note5 copy is deleted only after its DCS4 copy matches by size and SHA-256 (`store-verify.csv`, `store-deletes.log`). Decided 2026-11-29 by the user ("centralize storage into DCS4, delete from Note5").
+*   Videos: kept after processing on Note5 `media\videos` (282 files, 199.7 GB). A verified second copy is on DCS4 `C:\KAS-Corpus\<corpus>\media\videos` (KAS-only folder; size + SHA-256 match for 282 of 282 in `store-verify.csv`). No symlink and no deletes: the user decided on 2026-11-30 to keep the videos on Note5 ("keep videos"), replacing the 2026-11-29 plan to centralize on DCS4.
 *   Media (audio + keyframes): CPU work, on DCS4 for big batches (Note5's laptop CPU managed about 0.25 GB of video per minute), with outputs copied back to Note5 `media\`.
 *   GPU stages (transcribe, diarize, label): on DCS4 with GTM's env. Started from Note5 remotely (ssh / PowerShell remoting) or directly on DCS4. Flow: copy audio to a DCS4 work folder → run → copy outputs back to Note5 `C:\KAS-Corpus` (robocopy). No job service or queue.
 
@@ -52,5 +52,5 @@ None.
 
 | Version | Date (local) | By | What changed |
 | --- | --- | --- | --- |
-| v02 | 2026-11-29 14:09 | Claude (KAS-supervisor-Sofia) | Where things live: videos on DCS4 with a Note5 symlink (user's decision); media on DCS4's CPU; kas.db stays on Note5 |
+| v02 | 2026-11-29 14:09 | Claude (KAS-supervisor-Sofia) | Where things live: videos on DCS4 with a Note5 symlink (user's decision); media on DCS4's CPU; kas.db stays on Note5. 2026-11-30: videos stay on Note5 after all ("keep videos"), and DCS4 holds a verified copy; no symlink |
 | v01 | 2026-11-28 | Claude | Earlier history |

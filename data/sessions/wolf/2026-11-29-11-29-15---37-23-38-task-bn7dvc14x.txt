@@ -1,0 +1,8 @@
+2026-11-30 13:25:47   dcs4: 2026-11-30 13:25:47 OK 14/14 2960 Aula 01 - Introdução ao Home Staging.mp4 5.0 min in 4s (72x) segs=14 repeats=0
+2026-11-30 13:25:47   dcs4: 2026-11-30 13:25:47 DONE 12.85 h audio in 0.12 h = 104x
+2026-11-30 13:25:47 GPU END transcribe exit 0 in 449s
+2026-11-30 13:25:52 BATCH transcribe done 14/14
+2026-11-30 13:27:52 STOP file present: exit
+ls: cannot access '/c/KAS-Corpus/learning/gpu.lock': No such file or directory
+
+[exited with code 2]
