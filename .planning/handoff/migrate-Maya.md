@@ -2,6 +2,8 @@
 
 ## Status
 
+**Stopped by user 2026-11-30** (order relayed by was-wolf-ai-setup-fd: stop all work). Nothing of this lane is running: the background wait for `migrate-final.log` was stopped. State at stop: scripts at cdf24bc accepted by supervisor-Sofia; Note5 script not run yet (user runs it after the Note5 queue ends); C:\KAS removal is the user's own (off this lane's list). Resume: when `C:\KAS-Corpus\learning\migrate-final.log` on DCS4 shows DONE, run `pwsh -File D:\Projects\KAS-Knowledge-Assimilation\kas-switchover-check-dcs4.ps1` and send the result to supervisor-Sofia.
+
 Plan 01 done 2026-11-30 except MG-05's old-clone removal on DCS4 (blocked by the local guard, needs the user). Brief at fe089a9 (code home D:\Projects). Stopped: the switchover is plan 02.
 
 Plan 02 (MG-06) done 2026-11-30 at 52c9179: `SECRETS` = `KAS_SECRETS` if set, else `D:\Projects\data\secrets` on host DCS4, else `C:\Projects\data\secrets` (one line in kas/config.py, socket imported inline to keep the edit to that line). New `tests/test_config.py` (3 tests, paths only). Note5 pytest 52 passed (49 + 3), exit 0; DCS4 50 passed + the same 2 kas.db tests. `(SECRETS / "curseduca.json").exists()`: Note5 True, DCS4 True. DCS4 fast-forwarded by bundle (deleted after).
