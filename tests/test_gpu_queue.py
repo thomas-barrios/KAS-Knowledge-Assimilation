@@ -218,6 +218,44 @@ def test_reembed_facts_changed_fact_gets_new_row():
     assert rows["facts:item:19"] == "fato novo" and rows["item:19"] == "texto"
 
 
+def test_verify_stage_after_describe_reembeds_changed():
+    db = TMP / "verify.db"
+    con = _course_db(db)
+    for iid, mod in ((31, 500), (32, 500), (33, 501)):
+        extra = json.dumps({"lesson": {"id": iid, "title": f"L{iid}", "module": {"id": mod}}})
+        con.execute("INSERT INTO items (id, source_key, path, kind, extra) VALUES (?, 'curseduca:learning', ?, "
+                    "'transcript', ?)", (iid, f"transcripts/s{iid}.txt", extra))
+    con.executemany("INSERT INTO describe (ref, dossier, model) VALUES (?, '{}', 'qwen3:14b')",
+                    [("item:31",), ("item:33",)])  # item:32 not described yet
+    con.commit()
+    con.close()
+    calls, reemb = [], []
+
+    def fake_verify(c, refs):
+        calls.append(sorted(refs))
+        return {"verified": 3, "kept": 2, "dropped": 1, "unverified": 0, "changed": ["item:31"]}
+    st = G.run_verify([500], db=db, verify=fake_verify, reembed=reemb.append)
+    assert calls == [["item:31"]]           # only described lessons of the batch's modules
+    assert reemb == [["item:31"]] and st["dropped"] == 1
+    assert G.run_verify([502], db=db, verify=fake_verify, reembed=reemb.append)["verified"] == 0  # nothing described
+
+
+def test_do_job_describe_runs_verify_then_adapts_batch():
+    saved = {k: getattr(G, k) for k in ("run_describe", "run_verify", "course_state", "DESCRIBE_N")}
+    order, state = [], {"undesc": 4}
+    try:
+        G.run_describe = lambda mods: (order.append("describe"), state.update(undesc=0))[0] or 0
+        G.run_verify = lambda mods: (order.append(("verify", tuple(mods))), {"verified": 1, "changed": []})[1]
+        G.course_state = lambda: {"mods": {500: {"undesc": state["undesc"], "unemb": 4}}, "describe": [], "embed": []}
+        failed = {}
+        G.do_job("describe", [500], failed)
+        assert order == ["describe", ("verify", (500,))] and failed == {}
+        assert 1 <= G.DESCRIBE_N <= 24
+    finally:
+        for k, v in saved.items():
+            setattr(G, k, v)
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for t in tests:

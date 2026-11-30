@@ -290,7 +290,9 @@ def run_diarize(batch):
 DESCRIBE_MODEL, EMBED_MODEL = "qwen3:14b", "bge-m3"
 OLLAMA_PORT = 11436
 LARA_HANDOFF = Path(__file__).resolve().parents[1] / ".planning" / "handoff" / "label-Lara.md"
-DESCRIBE_N, EMBED_N = 24, 200  # describe ~25 s per lesson at parallel 1
+DESCRIBE_N, EMBED_N = 6, 200  # describe (14b, ~25 s/lesson) + verify (32b) + model swap per batch <= ~10 min GPU;
+# DESCRIBE_N adapts after each batch from its measured seconds per lesson
+CHECK_MODEL = "qwen3:32b"  # user's option b (2026-11-29): 32b checks the 14b facts
 _tunnel = None
 
 
@@ -421,7 +423,11 @@ def redo_locked(refs):
     """The redo work; the caller holds gpu.lock and has passed the idle gate."""
     rc = run_cli("describe-redo", ["describe_course.py", "--all", "--refs", ",".join(refs), "--redo", "--parallel",
                                    "1", "--no-gpu-wait"], "gpu-describe.log")
-    return rc or reembed_facts(refs)
+    if rc:
+        return rc
+    if run_verify(refs=refs, reembed=lambda changed: None) is None:
+        return 1
+    return reembed_facts(refs)  # its facts changed in the redo either way
 
 
 def ref_modules(refs, db=None):
@@ -464,6 +470,60 @@ def reembed_facts(refs, db=None, runner=None):
     args = ["embed.py", "--course", "--modules", ",".join(map(str, mods)), "--keep-alive", "5m"] + (
         ["--db", str(db)] if db else [])
     return (runner or run_cli)("embed-redo", args, "gpu-embed.log")
+
+
+def described_refs(mods, db=None):
+    """Lesson refs of these modules that have a describe row (DESCRIBE_MODEL)."""
+    con = sqlite3.connect(f"file:{db or DB_PATH}?mode=ro", uri=True, timeout=30)
+    try:
+        desc = {r for (r,) in con.execute("SELECT ref FROM describe WHERE model=?", (DESCRIBE_MODEL,))}
+        out = []
+        for i, extra in con.execute("SELECT id, extra FROM items WHERE kind='transcript' AND dup_of IS NULL"):
+            m = ((json.loads(extra or "{}").get("lesson") or {}).get("module") or {}).get("id")
+            if m in mods and f"item:{i}" in desc:
+                out.append(f"item:{i}")
+        return out
+    finally:
+        con.close()
+
+
+def run_verify(mods=(), db=None, verify=None, reembed=None, refs=None):
+    """verify_facts.verify_refs on every described lesson of these modules (it skips facts already
+    check=supported, so only this batch's new facts and any left by a crash get checked), check model 32b.
+    model= is the describe-row lookup (14b), check_model= the checker (32b); before verify_refs had check_model,
+    the check went to 32b through its `chat` hook. Lessons that lost facts are re-embedded."""
+    refs = described_refs(mods, db) if refs is None else refs
+    if not refs:
+        return {"verified": 0, "changed": []}
+    if verify is None:
+        if not ensure_tunnel():
+            return None
+        os.environ["OLLAMA_HOST"] = f"http://127.0.0.1:{OLLAMA_PORT}"
+        import common
+        import verify_facts as VF
+        common.OLLAMA = os.environ["OLLAMA_HOST"]
+
+        import inspect
+        if "check_model" in inspect.signature(VF.verify_refs).parameters:  # Vera's fix
+            def verify(con, refs):
+                return VF.verify_refs(con, refs, model=DESCRIBE_MODEL, parallel=1, check_model=CHECK_MODEL)
+        else:
+            def verify(con, refs):
+                return VF.verify_refs(con, refs, model=DESCRIBE_MODEL, parallel=1,
+                                      chat=lambda title, group, model: VF.ask(title, group, CHECK_MODEL))
+    log(f"GPU START verify {len(refs)} described lessons of modules {mods} check={CHECK_MODEL} lock={LANE} pid={os.getpid()}")
+    t0 = time.time()
+    con = sqlite3.connect(db or DB_PATH, timeout=60)
+    try:
+        st = db_retry(lambda: verify(con, refs))
+        con.commit()
+    finally:
+        con.close()
+    log(f"GPU END verify in {time.time() - t0:.0f}s: verified={st['verified']} kept={st.get('kept')} "
+        f"dropped={st.get('dropped')} unverified={st.get('unverified')} changed={len(st['changed'])}")
+    if st["changed"]:
+        (reembed or reembed_facts)(st["changed"])
+    return st
 
 
 def run_embed(mods):
@@ -525,10 +585,21 @@ def do_job(stage, payload, failed):
         for s in (run_transcribe if stage == "transcribe" else run_diarize)(payload):
             failed[(stage, s)] = failed.get((stage, s), 0) + 1
         return
+    global DESCRIBE_N
     key = "undesc" if stage == "describe" else "unemb"
     before = {m: d[key] for m, d in course_state()["mods"].items() if m in payload}
+    t0 = time.time()
     rc = (run_describe if stage == "describe" else run_embed)(payload)
     after = {m: d[key] for m, d in course_state()["mods"].items() if m in payload}
+    if stage == "describe":
+        st = run_verify(payload)  # 32b check right after each describe batch, before embed
+        if st is None:
+            rc = rc or 1
+        new = sum(before.values()) - sum(after.values())
+        if new > 0:
+            per = (time.time() - t0) / new
+            DESCRIBE_N = max(1, min(24, int((GPU_S - 60) / per)))
+            log(f"  describe+verify {per:.0f}s per lesson: next describe batch {DESCRIBE_N} lessons")
     for m in payload:
         if rc or after.get(m, 0) >= before.get(m, 0):  # no progress on this module
             failed[(stage, m)] = failed.get((stage, m), 0) + 1
