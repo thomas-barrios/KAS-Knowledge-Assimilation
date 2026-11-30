@@ -1,0 +1,6 @@
+2026-11-30 14:41:47 GPU END transcribe exit 0 in 515s
+2026-11-30 14:42:04 BATCH transcribe done 29/29
+2026-11-30 14:44:04 STOP file present: exit
+25152
+
+[exited with code 0]

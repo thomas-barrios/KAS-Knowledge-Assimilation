@@ -1,0 +1,13 @@
+2026-11-30 14:41:47 GPU END transcribe exit 0 in 515s
+2026-11-30 14:42:04 BATCH transcribe done 29/29
+2026-11-30 14:44:04 STOP file present: exit
+2026-11-30 14:44:09 RUN start pid=25152 stages=transcribe,diarize,describe,embed
+2026-11-30 14:44:12 GPU START transcribe 11 lessons 848 min audio lock=gpu-Gaia pid=25152
+2026-11-30 14:53:33 GPU END transcribe exit 0 in 561s
+2026-11-30 14:53:42 BATCH transcribe done 11/11
+2026-11-30 14:53:49 GPU START transcribe 9 lessons 791 min audio lock=gpu-Gaia pid=25152
+2026-11-30 15:02:48 GPU END transcribe exit 0 in 540s
+2026-11-30 15:02:54 BATCH transcribe done 9/9
+2026-11-30 15:03:00 GPU START transcribe 5 lessons 846 min audio lock=gpu-Gaia pid=25152
+
+[killed]

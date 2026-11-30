@@ -2,14 +2,11 @@
 
 - Session: `c60b0f73-eb04-4d34-85bd-68be87174aeb`
 - Start: 2026-11-29T13:00:13.967Z
-- End: 2026-11-30T17:19:27.842Z
-- Summary: Everything is running normally at the 14:20 check.
+- End: 2026-11-30T18:16:57.234Z
+- Summary: Both watches are back after the second forced relayout, and I've confirmed it to the owner.
 
 ## Subagents & background tasks
 
-- ⚙️ [task ba6ofj1w1 (archived)](<2026-11-29-10-00-13---10-00-13-task-ba6ofj1w1.txt>)
-- ⚙️ [task btv4wp10m (archived)](<2026-11-29-10-00-13---10-00-13-task-btv4wp10m.txt>)
-- ⚙️ [task bwba0es9d (archived)](<2026-11-29-10-00-13---10-00-13-task-bwba0es9d.txt>)
 - 🤖 [tester — Test step 4 plan 01](<2026-11-29-10-00-13---11-18-21---00-agent-tester.md>)
   - ⚙️ [task bejjdxmww (archived)](<2026-11-29-10-00-13---11-18-21---11-18-22-task-bejjdxmww.txt>)
   - ⚙️ [task bjmz55224 (4174 bytes)](<2026-11-29-10-00-13---11-18-21---11-18-22-task-bjmz55224.txt>)
@@ -25,6 +22,9 @@
 - 🤖 [tester — Test store-Dana ST-01/02](<2026-11-29-10-00-13---37-40-36---00-agent-tester.md>)
   - ⚙️ [task byfk5hwge (892 bytes)](<2026-11-29-10-00-13---37-40-36---37-40-37-task-byfk5hwge.txt>)
 - 🤖 [tester — Test verify-Vera S4B-01..04](<2026-11-29-10-00-13---37-48-41-agent-tester.md>)
+- ⚙️ [task ba6ofj1w1 (archived)](<2026-11-29-10-00-13---39-08-06-task-ba6ofj1w1.txt>)
+- ⚙️ [task btv4wp10m (archived)](<2026-11-29-10-00-13---39-08-06-task-btv4wp10m.txt>)
+- ⚙️ [task bwba0es9d (archived)](<2026-11-29-10-00-13---39-08-06-task-bwba0es9d.txt>)
 
 ---
 
@@ -9623,3 +9623,809 @@ Everything is running normally at the 14:20 check.
 - **Budget and disk:** step 5 has used 6 of its 24 points (weekly usage at 40%), and Note5 has 90 GB free.
 
 The board and Timeline are updated. Next check is at 15:05.
+
+**Tool: Bash**
+
+```
+{
+ "command": "cd /c/KAS-Corpus/learning && ls -t *.log | head -5; f=$(ls -t gpu*.log 2>/dev/null | head -1); echo \"== $f\"; tail -15 \"$f\"; date; cat gpu.lock 2>/dev/null",
+ "description": "Read the tail of Gaia's queue log"
+}
+```
+
+<details><summary>Tool result (error)</summary>
+
+```
+Exit code 1
+gpu-queue.log
+gpu-queue.out.log
+gpu-queue.err.log
+verify-run.log
+verify-out4.log
+== gpu-queue.log
+2026-11-30 14:14:26   dcs4: 2026-11-30 14:10:49 OK 2/4 4580 Masterclass | Financiamento (14/04/2026).mp4 196.4 min in 124s (95x) segs=406 repeats=0
+2026-11-30 14:14:26   dcs4: 2026-11-30 14:13:09 OK 3/4 4583 Monitoria | Viabilidade Financeira - Análise de Card (1 184.1 min in 140s (79x) segs=443 repeats=0
+2026-11-30 14:14:26   dcs4: 2026-11-30 14:14:26 OK 4/4 4586 Imersão 5 | Viabilidade Jurídica - Leilão Judicial (20/ 132.4 min in 77s (103x) segs=274 repeats=0
+2026-11-30 14:14:26   dcs4: 2026-11-30 14:14:26 DONE 11.34 h audio in 0.13 h = 89x
+2026-11-30 14:14:26 GPU END transcribe exit 0 in 465s
+2026-11-30 14:14:37 BATCH transcribe done 4/4
+2026-11-30 14:20:39 GATE DCS4 GPU idle 5/5
+2026-11-30 14:20:42 GPU START transcribe 3 lessons 764 min audio lock=gpu-Gaia pid=10596
+2026-11-30 14:26:54   dcs4: 2026-11-30 14:20:47 START 3 of 3 files, model=large-v3 batch=8
+2026-11-30 14:26:54   dcs4: 2026-11-30 14:23:57 OK 1/3 4589 Masterclass | Assessoria em Leilões de Imóveis (23/04/2 479.1 min in 190s (152x) segs=384 repeats=0
+2026-11-30 14:26:54   dcs4: 2026-11-30 14:25:11 OK 2/3 4591 Monitoria | Leilão Judicial - Análise de Card (23/04/20 123.9 min in 74s (101x) segs=255 repeats=0
+2026-11-30 14:26:54   dcs4: 2026-11-30 14:26:54 OK 3/3 4593 Imersão 6 | Decisão Final - Leilão Judicial (27/04/2026 160.6 min in 104s (93x) segs=322 repeats=0
+2026-11-30 14:26:54   dcs4: 2026-11-30 14:26:54 DONE 12.73 h audio in 0.10 h = 125x
+2026-11-30 14:26:54 GPU END transcribe exit 0 in 371s
+2026-11-30 14:27:07 BATCH transcribe done 3/3
+Mon Nov 30 14:28:31 ESAST 2026
+```
+
+</details>
+
+**Tool: SendMessage**
+
+```
+{
+ "to": "KAS-gpu-Gaia",
+ "summary": "Gaia: cut idle gap between GPU batches",
+ "message": "Keep the GPU busy: your queue sits idle about 6 min between batches. From the log, the 14:14:37 batch end left the GPU idle until 14:20:42 (120 s gap + the 5×60 s gate), against 6–8 min of GPU work per batch, so the GPU is idle almost half the time. The user (via owner) says the GPU is idle and wants it busy, and GTM has no GPU work right now.\n\nPatch gpu_queue.py:\n(1) When your own batch just ended, cut the gap to 15 s. Use a short gate: 2 checks 15 s apart, each `gpu_util() <= 10`. Since you just freed the GPU, a GTM job would show up as load within that time.\n(2) Use the full 5×60 s gate only after a check has seen foreign load (util > 10 while you don't hold the lock), and at queue start.\n(3) Size batches up to the approved ~10 min of GPU time per batch (transcribe at about 90×: about 900 min of audio per batch).\nKeep the lock discipline and \"unreachable ≠ idle\" unchanged. Add a test for the short and full gate choice. Commit, then restart between batches as before. Reply with the sha, the new PID and the measured idle seconds between two batches.",
+ "type": "message",
+ "recipient": "KAS-gpu-Gaia",
+ "recipient_kind": "name",
+ "content": "Keep the GPU busy: your queue sits idle about 6 m…"
+}
+```
+
+**Tool: SendMessage**
+
+```
+{
+ "to": "KAS-owner-Anny",
+ "summary": "Reply to owner: GPU idle cause and fix",
+ "message": "Sofia → owner, for the user: the queue isn't stuck, and I've told Gaia to cut its idle time. It's alive, but by design it waited about 6 min between GPU batches: a 120 s gap after each batch, then a safety check that DCS4 stays idle for 5 min. Since each batch only takes 6–8 min of GPU time, the GPU sat idle almost half the time. It isn't waiting on the guard. The latest batch (3 lessons) ended at 14:27, and the next one should start around 14:33. I've told Gaia to cut the idle time to about 30 s after her own batches. The full 5-min check stays only after GTM load is seen. She'll also make batches up to the approved ~10 min. Transcription stands at 223 + 7 of 282.",
+ "type": "message",
+ "recipient": "KAS-owner-Anny",
+ "recipient_kind": "name",
+ "content": "Sofia → owner, for the user: the queue isn't stuc…"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+{"success":true,"message":"“Gaia: cut idle gap between GPU batches” → KAS-gpu-Gaia (another Claude session on this machine; in that session's inbox, not yet read by its Claude — a [Cross-session delivery notice] follows if that session holds it (usually a different permission mode) or refuses it)","msg_id":"28a9fcb2-f7ee-4461-afc9-9cfb183a4bb5"}
+```
+
+</details>
+
+<details><summary>Tool result</summary>
+
+```
+{"success":true,"message":"“Reply to owner: GPU idle cause and fix” → KAS-owner-Anny (another Claude session on this machine; in that session's inbox, not yet read by its Claude — a [Cross-session delivery notice] follows if that session holds it (usually a different permission mode) or refuses it)","msg_id":"c52e5def-f6ef-4e1d-bc28-8496483623b0"}
+```
+
+</details>
+
+**Tool: Bash**
+
+```
+{
+ "command": "printf -- '- 2026-11-30 14:30 User via owner: \"GPU is iddle\". Cause: queue design (120s gap + 5x60s gate) = ~6 min idle per 6-8 min batch. Told Gaia: short gate (15s gap + 2x15s) after own batch, full gate only after foreign load or at start; batches up to ~10 min. Replied to owner.\\n' >> .planning/prompts/supervisor-Sofia-log.md",
+ "description": "Log the GPU idle diagnosis"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+(Bash completed with no output)
+```
+
+</details>
+
+## 🤖 Claude — 2026-11-30 14:28
+
+The queue isn't stuck, but it was wasting GPU time by design, and I've asked Gaia to fix that.
+
+- **Cause:** after each batch the queue waited 120 s, then checked for 5 min that DCS4 stayed idle before starting the next one. Each batch only takes 6–8 min of GPU time, so the GPU sat idle almost half the time. The guard and Vera's change aren't involved.
+- **Fix sent to Gaia:**
+  - After her own batch, the wait drops to about 30 s.
+  - The full 5-min idle check stays only at queue start, or after GTM load is seen.
+  - Batches grow to the approved ~10 min of GPU time.
+- **Progress:** 7 more lessons were transcribed since 14:20.
+
+I replied to the owner with the same explanation. I'll confirm Gaia's commit and the measured gap between batches at the 15:05 check.
+
+**Tool: Bash**
+
+```
+{
+ "command": "timeout 20 ssh dcs4 \"nvidia-smi --query-gpu=name,memory.total,memory.used,utilization.gpu --format=csv,noheader\" 2>&1; tail -3 /c/KAS-Corpus/learning/gpu-queue.log; cat /c/Projects/KAS-Knowledge-Assimilation/.claude/run-watch.json | head -40",
+ "description": "Check DCS4 VRAM, queue log and run-watch guards"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+NVIDIA GeForce RTX 4090, 24564 MiB, 705 MiB, 0 %
+2026-11-30 14:26:54   dcs4: 2026-11-30 14:26:54 DONE 12.73 h audio in 0.10 h = 125x
+2026-11-30 14:26:54 GPU END transcribe exit 0 in 371s
+2026-11-30 14:27:07 BATCH transcribe done 3/3
+{
+  "guards": [
+    { "name": "no secrets in repo", "changed": ["secrets/**", "*.token", "*token*.txt", "*token*.json", "*secret*.txt", "*secret*.json", "*cookie*.txt", "*cookie*.json", "*credential*.json", "*.env", ".env*", "*.pem", "*.key"] },
+    { "name": "no media in repo", "changed": ["*.mp4", "*.mkv", "*.webm", "*.m3u8", "*.ts", "*.m4a", "*.mp3", "*.opus", "*.wav", "*.flac", "*.jpg", "*.jpeg", "*.png", "*.webp"] },
+    { "name": "no databases in repo", "changed": ["*.db", "*.sqlite", "*.sqlite3", "*-wal", "*-shm"] },
+    { "name": "no corpus data in repo", "changed": ["learning/**", "corpus/**", "runs/**", "downloads/**"] }
+  ],
+  "testPaths": ["tests/**"]
+}
+```
+
+</details>
+
+**Tool: SendMessage**
+
+```
+{
+ "to": "KAS-gpu-Gaia",
+ "summary": "Gaia: GPU is KAS-only now, no gate",
+ "message": "This replaces my 14:30 message: the user says GTM's assimilation is complete and DCS4's GPU is all KAS's now (\"no sharing GPU with GTM anymore, its all yours\", via owner). Patch gpu_queue.py:\n(1) Remove the GTM idle gate and the post-batch gap. Run batches back to back, with no wait between them. Keep an option such as `--gate` that turns the old gate back on.\n(2) Keep gpu.lock exactly as it is, so KAS lanes don't collide. Keep \"unreachable ≠ idle\": if DCS4 is unreachable, wait and retry.\n(3) Make batches larger: transcribe up to ~900 min of audio; describe + verify ~10 lessons per batch, so model swaps are spread over more lessons.\n(4) VRAM: the RTX 4090 has 24 GB, which can't hold qwen3:14b and qwen3:32b together, so a parallel describe and 32b check would just thrash Ollama. Run them in sequence inside each batch: describe all 10 with 14b, then check all 10 with 32b. If it helps, describe at parallel 2. Don't change GTM's Ollama settings, models or code; they stay read-only.\nUpdate or add tests for the no-gate default and `--gate`. Commit, then restart between batches. Reply with the sha, the new PID, the gap between two batches in seconds, and the measured minutes per lesson for describe + verify.",
+ "type": "message",
+ "recipient": "KAS-gpu-Gaia",
+ "recipient_kind": "name",
+ "content": "This replaces my 14:30 message: the user says GTM…"
+}
+```
+
+**Tool: Skill**
+
+```
+{
+ "skill": "doc-versions",
+ "args": "archive PLAN.md before editing the GPU rule (user: GTM GPU no longer shared)"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+{"success":true,"message":"“Gaia: GPU is KAS-only now, no gate” → KAS-gpu-Gaia (another Claude session on this machine; in that session's inbox, not yet read by its Claude — a [Cross-session delivery notice] follows if that session holds it (usually a different permission mode) or refuses it)","msg_id":"a6c32b57-23bc-4eb3-9a16-7c809fd38237"}
+```
+
+</details>
+
+<details><summary>Tool result</summary>
+
+```
+Launching skill: doc-versions
+```
+
+</details>
+
+**Tool: Bash**
+
+```
+{
+ "command": "python - <<'EOF'\np='PLAN.md'\ns=open(p,encoding='utf-8').read()\nold=\"*   Never edit GTM code or touch its runs; copy only. Heavy GPU jobs only when GTM's GPU is idle; one at a time.\"\nnew=\"*   Never edit GTM code or touch its runs; copy only. GTM's venvs, Ollama and models are read-only. DCS4's GPU is KAS's alone since 2026-11-30 (GTM's assimilation is complete), so jobs run back to back with no idle gate, one at a time through `gpu.lock`.\"\nassert old in s; s=s.replace(old,new)\nold2=\"2026-11-30: videos stay on Note5 after all (\\\"keep videos\\\"), and DCS4 holds a verified copy; no symlink |\"\nassert old2 in s\ns=s.replace(old2,\"2026-11-30: videos stay on Note5 after all (\\\"keep videos\\\"), and DCS4 holds a verified copy; no symlink. 2026-11-30 14:35: GPU rule: DCS4 GPU is KAS-only (user: GTM is done), no idle gate, still one job at a time via gpu.lock |\")\nopen(p,'w',encoding='utf-8').write(s)\nEOF\ngit diff --stat PLAN.md",
+ "description": "Update PLAN.md GPU rule and extend v02 row"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+PLAN.md | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+
+</details>
+
+**Tool: Bash**
+
+```
+{
+ "command": "python - <<'EOF'\nimport re\np='.planning/prompts/step5-supervisor.md'\ns=open(p,encoding='utf-8').read()\ns=s.replace(\"GPU: one job at a time through `C:\\\\KAS-Corpus\\\\learning\\\\gpu.lock`, only when DCS4 is idle.\",\"GPU: one job at a time through `C:\\\\KAS-Corpus\\\\learning\\\\gpu.lock`. Since 2026-11-30 14:35 the DCS4 GPU is KAS-only (user: GTM is done), so there's no idle gate.\")\ns=s.replace(\"401/403 on the fetch, GTM needing its GPU.\",\"401/403 on the fetch (GTM's GPU stop was dropped 2026-11-30: GPU is KAS-only).\")\nopen(p,'w',encoding='utf-8').write(s)\np='.planning/prompts/SUPERVISOR-STATUS.md'\ns=open(p,encoding='utf-8').read()\ns=re.sub(r\"updated 2026-11-30 \\d\\d:\\d\\d\",\"updated 2026-11-30 14:40\",s)\ns=s.replace(\"State: running unattended ·\",\"State: running unattended · DCS4 GPU is KAS-only now (no idle gate; Gaia patching) ·\")\ns=s.replace(\"| Step 5 GPU 01 transcribe queue | Gaia | 11-29 12:00 | est. 11-30 16:30 | running (223 of 282) |\",\"| Step 5 GPU 01 transcribe queue | Gaia | 11-29 12:00 | est. 11-30 15:15 | running (230 of 282) |\")\ns=s.replace(\"| Gaia | after 01 drains (~16:30) | est. 12-01 05:00–08:00 |\",\"| Gaia | after 01 drains (~15:15) | est. 12-01 08:00–10:00 (32b check ~3.5 min/lesson × ~270 dominates; no gate saves ~6 min/batch) |\")\ns=s.replace(\"- Nothing open.\",\"- **Confirm in your own window (1 line):** you released DCS4's GPU via owner. I've applied that to the queue, PLAN.md and my supervisor prompt
+… [1138 chars truncated]
+```
+
+<details><summary>Tool result</summary>
+
+```
+<stdin>:4: SyntaxWarning: invalid escape sequence '\K'
+<stdin>:4: SyntaxWarning: invalid escape sequence '\K'
+```
+
+</details>
+
+**Tool: Bash**
+
+```
+{
+ "command": "grep -n \"GPU:\\|Hard stops\" .planning/prompts/step5-supervisor.md; grep -n \"KAS-only\\|Confirm in\" .planning/prompts/SUPERVISOR-STATUS.md | head",
+ "description": "Check the edits landed despite the escape warning"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+7:Guards: `.claude/run-watch.json`, plus each brief's Must not. GPU: one job at a time through `C:\KAS-Corpus\learning\gpu.lock`. Since 2026-11-30 14:35 the DCS4 GPU is KAS-only (user: GTM is done), so there's no idle gate. Fetch: 1–2 requests (the detached PID 17244, untouched). GTM off limits.
+8:Hard stops (user's standing instruction, user AFK): phase budget, C: below 40 GB free, 401/403 on the fetch (GTM's GPU stop was dropped 2026-11-30: GPU is KAS-only).
+2:State: running unattended · DCS4 GPU is KAS-only now (no idle gate; Gaia patching) · fact check = a + 32b (Vera adds the negation guard) · videos stay on Note5 (DCS4 holds a verified copy) · full-course describe + check running · transcribe catching up
+46:- **Confirm in your own window (1 line):** you released DCS4's GPU via owner. I've applied that to the queue, PLAN.md and my supervisor prompt. But I don't edit the project CLAUDE.md on a relayed message. Say "update CLAUDE.md GPU rule" in a session, or edit the line yourself: "heavy GPU jobs only when GTM's GPU is idle" → "DCS4 GPU is KAS-only; one job at a time via gpu.lock". run-watch.json has no GPU rule, so it needs no change.
+```
+
+</details>
+
+**Tool: SendMessage**
+
+```
+{
+ "to": "KAS-owner-Anny",
+ "summary": "Owner: GPU release applied, ETA, CLAUDE.md",
+ "message": "Sofia → owner, for the user: the GPU release is applied, except the CLAUDE.md line, which needs the user's own word.\n(1) Gaia's queue: no idle gate, batches back to back, larger batches, gpu.lock kept. The old gate stays available behind a `--gate` option. Gaia is patching it now.\n(2) Describe and the 32b check can't run in parallel: the RTX 4090 has 24 GB, and 14b plus 32b don't fit together, so Ollama would keep swapping them. They run in sequence inside each 10-lesson batch.\n(3) New ETA: transcription done about 15:15. Describe + 32b check + embed for about 270 lessons done 12-01 08:00–10:00; the 32b check at ~3.5 min per lesson is the bottleneck.\n(4) Updated PLAN.md's rule and my supervisor prompt. run-watch.json has no GPU rule, so it needed no change.\n(5) CLAUDE.md: I don't edit project CLAUDE.md on a relayed message. If the user says \"update CLAUDE.md GPU rule\" in any session, or edits the line themselves, it's done.",
+ "type": "message",
+ "recipient": "KAS-owner-Anny",
+ "recipient_kind": "name",
+ "content": "Sofia → owner, for the user: the GPU release is a…"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+{"success":true,"message":"“Owner: GPU release applied, ETA, CLAUDE.md” → KAS-owner-Anny (another Claude session on this machine; in that session's inbox, not yet read by its Claude — a [Cross-session delivery notice] follows if that session holds it (usually a different permission mode) or refuses it)","msg_id":"61057fd3-ddc1-49b0-8a88-38d4e181400a"}
+```
+
+</details>
+
+## 🤖 Claude — 2026-11-30 14:32
+
+I've applied your GPU release to the queue, PLAN.md and my supervisor prompt; the project CLAUDE.md line needs your direct word.
+
+- **Queue:** I've told Gaia to drop the GTM idle check, run batches back to back and make them larger. She keeps `gpu.lock` so KAS jobs don't collide, and the old check stays available behind a `--gate` option. I haven't seen her commit yet.
+- **No parallel describe + 32b check:** DCS4's RTX 4090 has 24 GB, and qwen3:14b and qwen3:32b don't fit at the same time. Running both would make Ollama keep swapping them. They run one after the other inside each 10-lesson batch.
+- **New ETA:** transcription done around 15:15. Describe, the 32b check and indexing for about 270 lessons should finish 12-01 08:00–10:00. The 32b check, at about 3.5 min per lesson, is what takes longest.
+- **Rules:** the PLAN.md rule now says DCS4's GPU is KAS-only, one job at a time via `gpu.lock`. I also removed "GTM needing its GPU" from my hard stops. `run-watch.json` has no GPU rule, so it needed no change.
+
+**Decision for you:** I don't edit the project CLAUDE.md on a relayed message. To have me change "heavy GPU jobs only when GTM's GPU is idle" there, say "update CLAUDE.md GPU rule", or edit the line yourself.
+
+The board shows the new ETA. Next check is at 15:05.
+
+**Tool: SendMessage**
+
+```
+{
+ "to": "KAS-owner-Anny",
+ "summary": "Owner: CLAUDE.md edit needs user in this session",
+ "message": "Sofia → owner, for the user: I'm still holding the CLAUDE.md edit. My message said \"in any session\", and I should have said \"in this session\"; that was my mistake. A relay through another session doesn't count as the user's word for editing CLAUDE.md, however it's worded, so I can't act on it. Two ways to get it done: (a) type \"update CLAUDE.md GPU rule\" directly in KAS-supervisor-Sofia (works from mobile through Remote Control), or (b) edit the \"Supervised runs\" line yourself. Nothing is blocked meanwhile: the queue already runs with no gate under the user's release, and PLAN.md is updated.",
+ "type": "message",
+ "recipient": "KAS-owner-Anny",
+ "recipient_kind": "name",
+ "content": "Sofia → owner, for the user: I'm still holding th…"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+{"success":true,"message":"“Owner: CLAUDE.md edit needs user in this session” → KAS-owner-Anny (another Claude session on this machine; in that session's inbox, not yet read by its Claude — a [Cross-session delivery notice] follows if that session holds it (usually a different permission mode) or refuses it)","msg_id":"24aed829-5db6-465a-b486-54c6a5a0d0d6"}
+```
+
+</details>
+
+**Tool: Bash**
+
+```
+{
+ "command": "sed -i 's/Say \"update CLAUDE.md GPU rule\" in a session,/Type \"update CLAUDE.md GPU rule\" here, in KAS-supervisor-Sofia (a relayed message, even quoting you, does not count for CLAUDE.md),/' .planning/prompts/SUPERVISOR-STATUS.md && printf -- '- 2026-11-30 14:45 Owner relayed \"update CLAUDE.md GPU rule. release confirmed\". Held: CLAUDE.md edits need the user directly in this session. Told owner; board updated.\\n' >> .planning/prompts/supervisor-Sofia-log.md",
+ "description": "Clarify CLAUDE.md confirmation route on board and log"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+[This command modified 2 files you've previously read: .planning\prompts\supervisor-Sofia-log.md, .planning\prompts\SUPERVISOR-STATUS.md. Call Read before editing.]
+```
+
+</details>
+
+## 🤖 Claude — 2026-11-30 14:36
+
+I haven't changed the CLAUDE.md GPU rule yet: your "update CLAUDE.md GPU rule. release confirmed" reached me through the owner session, not from you directly. That's my mistake: my last message said "in a session" when I meant this one.
+
+To get it done, either type "update CLAUDE.md GPU rule" here in KAS-supervisor-Sofia (Remote Control works from mobile), or edit the "Supervised runs" line yourself.
+
+Nothing waits on this. The queue already runs without the idle check under your GPU release, and PLAN.md is updated. The board and the owner both have the corrected instruction.
+
+**Tool: Bash**
+
+```
+{
+ "command": "git diff CLAUDE.md; ls revised/ 2>/dev/null",
+ "description": "Verify owner's CLAUDE.md change"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+diff --git a/CLAUDE.md b/CLAUDE.md
+index 18aec90..8da356b 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -5,11 +5,12 @@ The plan and its rules are in `PLAN.md` (KISS: no planning docs beyond it, no fe
+ *   **Document versions**: before editing any project doc, run the `doc-versions` skill (archive to `<folder>/revised/<name>-vNN.md`, version-free live name, `## Document versions` table last). Exempt: `data/sessions/`, code, logs. Never read `revised/` unless asked to restore.
+ *   **Session export**: on (`data/sessions/`). Never paste the Curseduca token or cookies into a session; transcripts are committed and pushed by `kas-sync.ps1`.
+ *   **Lanes**: `.claude/lanes.json`; start with `pwsh -File ~/.claude/was-lanes.ps1`. Briefs in `.planning/prompts/<code>-<Name>-brief.md` (from `~/.claude/templates/worker-brief.md`, must pass `brief-lint.js`), handoffs in `.planning/handoff/<code>-<Name>.md`.
+-*   **Supervised runs**: guards in `.claude/run-watch.json`. GTM code and runs are off limits; heavy GPU jobs only when GTM's GPU is idle, one at a time.
++*   **Supervised runs**: guards in `.claude/run-watch.json`. GTM code, files and models are off limits (read-only use of its venvs and Ollama on DCS4). DCS4's GPU is KAS's alone since 2026-11-30 (GTM assimilation complete): no idle-gate, heavy GPU jobs one at a time under `gpu.lock`.
+ *   **Long runs** (> ~10 min: fetch, transcribe, describe, embed): detached with `Start-Process`, log under the corpus folder.
+ 
+ ## Document versions
+ 
+ | Version | Date (local) | By | What changed |
+ | --- | --- | --- | --- |
++| v02 | 2026-11-30 14:40 | Claude (owner-Anny, on the user's request) | Supervised runs: DCS4 GPU released to KAS (no GTM idle-gate), one job at a time under gpu.lock; GTM stays read-only |
+ | v01 | 2026-11-29 | Claude | Initial project rules: WAS tooling (doc versions, session export, lanes, run-watch) |
+CLAUDE-v01.md
+PLAN-v01.md
+```
+
+</details>
+
+**Tool: Bash**
+
+```
+{
+ "command": "python - <<'EOF'\nimport re\np='.planning/prompts/SUPERVISOR-STATUS.md'\ns=open(p,encoding='utf-8').read()\ns=re.sub(r\"- \\*\\*Confirm in your own window.*?\\n\",\"- Done: the CLAUDE.md GPU rule (v02, by owner-Anny on your direct word). The DCS4 GPU is KAS-only, one job at a time under gpu.lock, and GTM stays read-only.\\n\",s,flags=re.S,count=1)\nopen(p,'w',encoding='utf-8').write(s)\nEOF\ngrep -n \"Needs the user\" -A3 .planning/prompts/SUPERVISOR-STATUS.md; printf -- '- 2026-11-30 14:50 CLAUDE.md v02 GPU rule done by owner-Anny on the user'\"'\"'s direct word (diff checked, archive revised/CLAUDE-v01.md). Cleared from Needs the user.\\n' >> .planning/prompts/supervisor-Sofia-log.md",
+ "description": "Clear CLAUDE.md item from the board and log it"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+9:| label-Lara (step 4) · kas-knowledge-assimilation-84 | CLOSED b720ecf: final round 2 = 6/7, quotes 112/112 grounded; S4-01 OPEN (see Needs the user); 11.4 has 0 facts → Gaia relabels at parallel 1 | 11:57 | done except the open item |
+10-| gpu-Gaia (step 5 GPU queue) · KAS-gpu-Gaia | queue PID 10596 (restarted 14:02 with the guard 9cc79ff, all stages + item:19 redo) · transcribing 4 long lessons (680 min of audio, from 14:06), then describe in batches of 2 (ef8e73e) + verify 32b + guard · lock held since 14:16, transcribe ETA ~2 h | 14:20 | all transcribed, diarized, verified, described, embedded |
+11-| media-Mila (step 5 media) | DONE 07:51 (LOOP DONE, 263 rows) · session not relaunched | 07:51 | done |
+12-| check-Cora (step 5 acceptance) · KAS-check-Cora | DONE 5796b46 · tester 5/5 PASS · idle until the final audit | 11:40 | counts --strict exits 0, cite --n 10 |
+--
+44:## Needs the user
+45-
+46-- Done: the CLAUDE.md GPU rule (v02, by owner-Anny on your direct word). The DCS4 GPU is KAS-only, one job at a time under gpu.lock, and GTM stays read-only.
+47-- Nothing else open. FYI: the negation guard also dropped 2 roughly-right facts on 362/371 (item:16, item:31), a small recall cost of option a. The dropped facts are kept in verify-dropped.jsonl.
+```
+
+</details>
+
+## 🤖 Claude — 2026-11-30 14:41
+
+The CLAUDE.md GPU rule is updated. The owner session made the change on your word to it, and I checked the diff.
+
+- **New rule:** DCS4's GPU is KAS's alone since 2026-11-30, with no idle check. Heavy jobs run one at a time under `gpu.lock`, and GTM's code, files and models stay read-only.
+- **Archive:** the old version is saved as `revised/CLAUDE-v01.md`, and the doc-versions table has a v02 row.
+- **Not committed yet:** the hourly auto-sync will pick it up.
+
+I've cleared it from "Needs the user" on the board, so nothing is waiting on you. Next check is at 15:05, when I expect Gaia's no-idle-check commit and new process.
+
+**Tool: Bash**
+
+```
+{
+ "command": "git log --oneline -1 055b302 && python - <<'EOF'\nimport re\np='.planning/prompts/SUPERVISOR-STATUS.md'\ns=open(p,encoding='utf-8').read()\ns=re.sub(r\"updated 2026-11-30 \\d\\d:\\d\\d\",\"updated 2026-11-30 14:50\",s)\nrow=[l for l in s.splitlines() if l.startswith(\"| gpu-Gaia\")][0]\ns=s.replace(row,\"| gpu-Gaia (step 5 GPU queue) · KAS-gpu-Gaia | queue PID 25152 (no gate, 055b302, 20 tests; started 14:44, first job 3 s later) · transcribed 254/281 (27 left), diarized 18/37, undescribed 224/270 · describe 10 per batch with 14b, then the 32b check + guard | 14:50 | all transcribed, diarized, verified, described, embedded |\")\ns=s.replace(\"State: running unattended · DCS4 GPU is KAS-only now (no idle gate; Gaia patching) ·\",\"State: running unattended · DCS4 GPU is KAS-only (no idle gate since 14:44) ·\")\nopen(p,'w',encoding='utf-8').write(s)\nEOF\nprintf -- '- 2026-11-30 14:50 Gaia no-gate queue 055b302 PID 25152 from 14:44 (5 s lock gap, full gate only on >10%% foreign load, --gate restores). transcribed 254/281, diarized 18/37, undescribed 224/270. 14b parallel 2 gave empty facts on 11.4 -> stays parallel 1.\\n' >> .planning/prompts/supervisor-Sofia-log.md",
+ "description": "Record Gaia's no-gate queue on board and log"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+055b302 feat(step5): gpu_queue default no GTM gate (one reading per batch, 5 s lock gap, full gate on foreign load), --gate restores it; describe+verify 10 lessons per batch; tests
+```
+
+</details>
+
+## 🤖 Claude — 2026-11-30 14:44
+
+The GPU queue now runs without the idle check: Gaia started it at 14:44, and the first job began 3 s later. It's commit 055b302, and her 20 tests pass.
+
+- **Between batches:** a 5 s pause so other KAS lanes can take `gpu.lock`. The full 5-min check comes back only if a reading shows over 10% load she isn't causing.
+- **Progress:** 254 of 281 lessons transcribed, 18 of 37 diarized, 224 of 270 still to describe.
+- **Describing:** 10 lessons per batch with 14b, then all 10 checked with 32b, so the models swap once per batch. Two lessons at a time gave empty fact lists, so it stays at one.
+
+The board and log are updated. At 15:05 I'll record the measured gap and minutes per lesson, then firm up the ETA.
+
+**Tool: Bash**
+
+```
+{
+ "command": "sed -n 15,26p PLAN.md; tail -6 /c/KAS-Corpus/learning/gpu-queue.log; cat /c/KAS-Corpus/learning/gpu.lock; echo; timeout 60 python kas/check_corpus.py counts 2>&1 | tail -3; git log --oneline -4",
+ "description": "Check PLAN status, queue log, lock, counts, commits",
+ "timeout": 90000
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+## Steps
+
+| # | Step | Done when | Status |
+| --- | --- | --- | --- |
+| 1 | **Copy.** Code in `C:\Projects\KAS-Knowledge-Assimilation` (git) on Note5. Copy from GTM, unchanged except paths: `assimilate.py`, `repo.py`, `takeout_audio.py` (audio + keyframes), `transcribe.py`, `diarize.py`, `register.py`, `frames_repo.py`, `describe.py`, `embed.py`. One `config.py` holds `CORPUS_ROOT` (`C:\KAS-Corpus\learning` on Note5) and the DB path. | Scripts run against an empty `learning` DB with GTM's schema | done 2026-11-29 5a27085 |
+| 2 | **Fetch.** One new script `curseduca.py`: read token from a file (copied once from the logged-in browser), list the courses page, per lesson get watch + video metadata, download MP4, save `lesson.json`. 1–2 requests at a time, stop on 401. | Module 01 (6 lessons) downloaded with metadata | done 2026-11-29 42fbeb2 |
+| 3 | **Process Module 01.** audio → keyframes → transcribe (large-v3, auto language) → register → `lesson.md` (transcript with frames at timestamps). | FTS search finds a known phrase with `@mm:ss` | done 2026-11-29 264cce8 |
+| 4 | **Label + embed.** Copy of `describe.py` with a `course-auction` prompt (concepts, legal refs, procedures, checklists, figures, risks, examples; each fact `{text, lesson, t}`); run `embed.py`. | Query "desocupação" returns cited facts | done 2026-11-30 9cc79ff |
+| 5 | **Full course.** Detached run with a log: all modules shown on the courses page, then immersions (diarized), then bonus. | Lesson counts match the courses page; spot-check 10 citations | doing |
+
+Access for CIM: plain CLI query script first; MCP only when CIM actually calls it.
+
+2026-11-30 14:53:33   dcs4: 2026-11-30 14:53:33 OK 11/11 3014 Admar Cruz.mp4 41.7 min in 28s (89x) segs=89 repeats=0
+2026-11-30 14:53:33   dcs4: 2026-11-30 14:53:33 DONE 14.13 h audio in 0.15 h = 91x
+2026-11-30 14:53:33 GPU END transcribe exit 0 in 561s
+2026-11-30 14:53:42 BATCH transcribe done 11/11
+2026-11-30 14:53:47 GATE DCS4 GPU idle 1/1
+2026-11-30 14:53
+… [884 chars truncated]
+```
+
+</details>
+
+**Tool: Read**
+
+```
+{
+ "file_path": "C:\\Projects\\KAS-Knowledge-Assimilation\\.planning\\prompts\\SUPERVISOR-STATUS.md"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+1	# Run status: KAS steps 2–5 · updated 2026-11-30 14:50 · supervisor KAS-supervisor-Sofia
+2	State: running unattended · DCS4 GPU is KAS-only (no idle gate since 14:44) · fact check = a + 32b (Vera adds the negation guard) · videos stay on Note5 (DCS4 holds a verified copy) · full-course describe + check running · transcribe catching up
+3	Last: media 282 · transcribed 223 of 282 (turma38 14/19, bonus 42/75, outros 1/22) · described 11 · guard dropped 3 on 362/371 · videos verified 282/282 · 0 deletes · Note5 free 90 GB · 7d 40 %
+4	Budget: step 5: 6 of 24 pts spent (7d 34 → 40 %). run-watch shows each lane the account-wide delta, so the 3-pt lanes (Mila) show 'budget reached'; that's a measurement artifact, not a stop
+5	
+6	| Lane / job | State | Heartbeat | Done when |
+7	| --- | --- | --- | --- |
+8	| fetch PID 17244 | DONE 12:37: 285 lesson.json, 282 mp4 = 282 video lessons, 0 FAILED | 12:37 | done |
+9	| label-Lara (step 4) · kas-knowledge-assimilation-84 | CLOSED b720ecf: final round 2 = 6/7, quotes 112/112 grounded; S4-01 OPEN (see Needs the user); 11.4 has 0 facts → Gaia relabels at parallel 1 | 11:57 | done except the open item |
+10	| gpu-Gaia (step 5 GPU queue) · KAS-gpu-Gaia | queue PID 25152 (no gate, 055b302, 20 tests; started 14:44, first job 3 s later) · transcribed 254/281 (27 left), diarized 18/37, undescribed 224/270 · describe 10 per batch with 14b, then the 32b check + guard | 14:50 | all transcribed, diarized, verified, described, embedded |
+11	| media-Mila (step 5 media) | DONE 07:51 (LOOP DONE, 263 rows) · session not relaunched | 07:51 | done |
+12	| check-Cora (step 5 acceptance) · KAS-check-Cora | DONE 5796b46 · tester 5/5 PASS · idle until the final audit | 11:40 | counts --strict exits 0, cite --n 10 |
+13	| verify-Vera (fact check a + 32b) · KAS-verify-Vera | plan 01 DONE 9cc79ff: guard dropped 3 on 362/371 (item:22 target + 2 near-paraphrases), 362 = 6/6, query --check exit 0, 13 tests pass · tester 3/4 PASS, S4B-03 blocked (query needs the GPU
+… [3981 chars truncated]
+```
+
+</details>
+
+**Tool: Write**
+
+```
+{
+ "file_path": "C:\\Projects\\KAS-Knowledge-Assimilation\\.planning\\prompts\\SUPERVISOR-STATUS.md",
+ "content": "# Run status: KAS step 5 · updated 2026-11-30 15:00 · supervisor KAS-supervisor-Sofia\nState: running unattended · PLAN steps 1–4 done, step 5 in progress · DCS4 GPU is KAS-only (no idle gate since 14:44, 16 s between batches) · fact check = 32b + negation guard · videos stay on Note5 (DCS4 holds a verified copy)\nLast: media 282 · transcribed 266 of 282 (next batch: 9 lessons, 791 min, started 14:53) · diarized 18 of 37 · described 11 · videos verified 282/282 · 0 deletes · Note5 free 90 GB · 7d 40 %\nBudget: step 5: 6 of 24 pts spent (7d 34 → 40 %)\nRoute: the user talks to WAS-owner-Anny; KAS-owner-Anny passes on the items under Needs the user\n\n| Lane / job | State | Heartbeat | Done when |\n| --- | --- | --- | --- |\n| gpu-Gaia (step 5 GPU queue) · KAS-gpu-Gaia | queue PID 25152 (055b302, no gate) · transcribing 9 lessons (last transcribe batch) → diarize turma38 (19) → describe 10 per batch with 14b, then the 32b check + guard → embed | 14:53 | all transcribed, diarized, verified, described, embedded |\n| verify-Vera · KAS-verify-Vera | DONE 9cc79ff · tester 3/4 PASS + S4B-03 blocked (rerun in the final audit) · next: `--guard-only --all` at the end | 13:50 | done |\n| check-Cora | DONE 5796b46 · tester 5/5 · idle until the final audit | 11:40 | counts --strict exits 0, cite --n 10 |\n| store-Dana · KAS-store-Dana | DONE 2d337dc · tester 3/3 (videos kept) 
+… [2677 chars truncated]
+```
+
+<details><summary>Tool result</summary>
+
+```
+The file C:\Projects\KAS-Knowledge-Assimilation\.planning\prompts\SUPERVISOR-STATUS.md has been updated successfully. (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+**Tool: Bash**
+
+```
+{
+ "command": "printf -- '- 2026-11-30 15:00 Resumed after restart (~14:56). Plan-lite in PLAN.md (1-4 done, 5 doing). Queue PID 25152 transcribing last 9 lessons (14:53), transcript 266/282. Board rewritten. Route: user via WAS-owner-Anny.\\n' >> .planning/prompts/supervisor-Sofia-log.md",
+ "description": "Log the resume"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+(Bash completed with no output)
+```
+
+</details>
+
+**Tool: ScheduleWakeup**
+
+```
+{
+ "delaySeconds": 2400,
+ "noop": false,
+ "prompt": "KAS supervisor check (13:25-resume prompt): check lanes with ListAgents and relaunch dead ones with -Only. Run run-watch for gpu-Gaia, check gpu.lock and DCS4 over ssh, run check_corpus.py counts and log the result. Handle Gaia's describe+verify minutes per lesson. When describe batches start, run the tester per Gaia plan. Update the board and Timeline. Send Needs-the-user items to KAS-owner-Anny.",
+ "reason": "Transcribing ends ~15:05 and describe starts after; check at 15:40"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+Next wakeup scheduled for 15:37:00 (in 2410s). If you owe the user a status update this tick, write it now as ordinary response text; then end the turn — the harness re-invokes you when the wakeup fires or a task-notification arrives.
+```
+
+</details>
+
+## 🤖 Claude — 2026-11-30 14:56
+
+I'm back on supervision after the restart, and I've rewritten the board.
+
+- **PLAN.md:** steps 1–4 are marked done and step 5 is in progress.
+- **Transcription:** 266 of 282 lessons are done, and the last batch of 9 started at 14:53, with about 16 s between batches.
+- **What's next:** after transcription, Gaia diarizes the 19 turma38 lessons. Then she describes and fact-checks about 270 lessons. That should finish 12-01 around 08:00–10:00.
+- **Needs you:** nothing is open. Anything new goes to you through KAS-owner-Anny and WAS-owner-Anny.
+
+Next check is at 15:37.
+
+**Tool: Bash**
+
+```
+{
+ "command": "cat /c/KAS-Corpus/learning/gpu.lock; echo; tail -2 /c/KAS-Corpus/learning/gpu-queue.log; powershell -NoProfile -c \"Get-Process -Id 25152 -ErrorAction SilentlyContinue | Select-Object Id,ProcessName,StartTime | Format-List\"",
+ "description": "Confirm the queue process is still running"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+{"lane": "gpu-Gaia", "pid": 25152, "started": "2026-11-30T15:02:59-0300"}
+2026-11-30 15:02:59 GATE DCS4 GPU idle 1/1
+2026-11-30 15:03:00 GPU START transcribe 5 lessons 846 min audio lock=gpu-Gaia pid=25152
+
+
+Id          : 25152
+ProcessName : python
+StartTime   : 2026-11-30 2:44:09 PM
+```
+
+</details>
+
+**Tool: SendMessage**
+
+```
+{
+ "to": "KAS-monitor-Nina",
+ "summary": "Nina: restart usage watch after relayout",
+ "message": "Please restart your usage watch: the forced relayout (was-lanes -Relayout -Force) stopped it. Restart it as your brief and handoff describe: usage check every 15 min with the save/resume notices, KAS sessions only. Reply \"watch back\" with the time of the next check.",
+ "type": "message",
+ "recipient": "KAS-monitor-Nina",
+ "recipient_kind": "name",
+ "content": "Please restart your usage watch: the forced relay…"
+}
+```
+
+**Tool: SendMessage**
+
+```
+{
+ "to": "KAS-gpu-Gaia",
+ "summary": "Gaia: resume watching queue, no second queue",
+ "message": "Please resume watching your queue: the forced relayout (was-lanes -Relayout -Force) reopened your session and stopped your background watch. The queue itself is still running: PID 25152 started 14:44, holds gpu.lock, and began a 5-lesson transcribe batch (846 min of audio) at 15:03. Do NOT start a second queue or touch the lock. Restart only your watch on gpu-queue.log (Monitor or ScheduleWakeup). Reply \"watch back\". When the first describe + 32b batch ends, send the minutes per lesson.",
+ "type": "message",
+ "recipient": "KAS-gpu-Gaia",
+ "recipient_kind": "name",
+ "content": "Please resume watching your queue: the forced rel…"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+{"success":true,"message":"“Nina: restart usage watch after relayout” → KAS-monitor-Nina (another Claude session on this machine; it is also connected via Remote Control; in that session's inbox, not yet read by its Claude — a [Cross-session delivery notice] follows if that session holds it (usually a different permission mode) or refuses it)","msg_id":"45b48155-a2e2-4d72-a51f-6880fab7b9b5"}
+```
+
+</details>
+
+<details><summary>Tool result</summary>
+
+```
+{"success":true,"message":"“Gaia: resume watching queue, no second queue” → KAS-gpu-Gaia (another Claude session on this machine; it is also connected via Remote Control; in that session's inbox, not yet read by its Claude — a [Cross-session delivery notice] follows if that session holds it (usually a different permission mode) or refuses it)","msg_id":"a3dfc8c3-89ec-4a4f-add3-40abd6f2e708"}
+```
+
+</details>
+
+**Tool: Bash**
+
+```
+{
+ "command": "printf -- '- 2026-11-30 15:05 Forced relayout (user via WAS-owner): queue PID 25152 still alive and holding the lock (transcribe batch from 15:03). Asked Nina to restart her usage watch and Gaia to resume watching the queue (no second queue).\\n' >> .planning/prompts/supervisor-Sofia-log.md",
+ "description": "Log the watch restart request"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+(Bash completed with no output)
+```
+
+</details>
+
+## 🤖 Claude — 2026-11-30 15:08
+
+The forced relayout didn't stop the GPU work. The queue (process 25152) is still running, holds the GPU lock, and started a 5-lesson transcription batch at 15:03.
+
+I've asked Nina to restart her usage watch and Gaia to resume watching the running queue. I told Gaia explicitly not to start a second queue. Neither has replied yet. I'll tell the owner once both say "watch back".
+
+## 🤖 Claude — 2026-11-30 15:08
+
+Gaia's watch is back. Nina hasn't replied yet, so I'm not confirming to the owner until she does.
+
+**Tool: SendMessage**
+
+```
+{
+ "to": "KAS-owner-Anny",
+ "summary": "Owner: both watches back",
+ "message": "Sofia → owner: both watches are back after the forced relayout.\n(1) Nina's usage watch: checked at 15:08 (5h 27 %, 7d 42 %, level ok), next check ~15:23, then every 15 min.\n(2) Gaia: watching queue PID 25152, the same queue, with no second one started and the lock untouched. It's transcribing 5 lessons since 15:03, with 12–16 s between batches (was ~6 min).\nPlease confirm to WAS.",
+ "type": "message",
+ "recipient": "KAS-owner-Anny",
+ "recipient_kind": "name",
+ "content": "Sofia → owner: both watches are back after the fo…"
+}
+```
+
+**Tool: Bash**
+
+```
+{
+ "command": "printf -- '- 2026-11-30 15:10 Both watches back (Nina 15:08 ok, next 15:23; Gaia watching PID 25152, gap 12-16 s). Confirmed to owner.\\n' >> .planning/prompts/supervisor-Sofia-log.md",
+ "description": "Log watches restored"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+{"success":true,"message":"“Owner: both watches back” → KAS-owner-Anny (another Claude session on this machine; it is also connected via Remote Control; in that session's inbox, not yet read by its Claude — a [Cross-session delivery notice] follows if that session holds it (usually a different permission mode) or refuses it)","msg_id":"34b0b015-ccbc-4e4d-bb7f-5cbc65ce5aed"}
+```
+
+</details>
+
+<details><summary>Tool result</summary>
+
+```
+(Bash completed with no output)
+```
+
+</details>
+
+## 🤖 Claude — 2026-11-30 15:08
+
+Both watches are back, and I've confirmed it to the owner.
+- **Nina:** her 15:08 check was ok (5-hour usage 27%, weekly 42%). She checks next at about 15:23, then every 15 min.
+- **Gaia:** she's watching the same queue (process 25152), with no second queue started. It's transcribing 5 lessons, with 12–16 s between batches.
+
+Next check is at 15:37.
+
+**Tool: Bash**
+
+```
+{
+ "command": "cat /c/KAS-Corpus/learning/gpu.lock; echo; tail -2 /c/KAS-Corpus/learning/gpu-queue.log; powershell -NoProfile -c \"if (Get-Process -Id 25152 -ErrorAction SilentlyContinue) {'25152 alive'} else {'25152 GONE'}\"",
+ "description": "Confirm the queue survived the second relayout"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+{"lane": "gpu-Gaia", "pid": 25152, "started": "2026-11-30T15:16:25-0300"}
+2026-11-30 15:16:26 GATE DCS4 GPU idle 1/1
+2026-11-30 15:16:27 GPU START diarize 8 lessons 1231 min audio lock=gpu-Gaia pid=25152
+25152 alive
+```
+
+</details>
+
+**Tool: SendMessage**
+
+```
+{
+ "to": "KAS-monitor-Nina",
+ "summary": "Nina: restart usage watch again",
+ "message": "Please restart your usage watch again: a second forced relayout stopped it. Restart it as before (every 15 min, KAS sessions only). Reply \"watch back\" with the time of the next check.",
+ "type": "message",
+ "recipient": "KAS-monitor-Nina",
+ "recipient_kind": "name",
+ "content": "Please restart your usage watch again: a second f…"
+}
+```
+
+**Tool: SendMessage**
+
+```
+{
+ "to": "KAS-gpu-Gaia",
+ "summary": "Gaia: resume watch again, no second queue",
+ "message": "Please resume watching your queue again: a second forced relayout stopped your watch. Queue PID 25152 is still running and holds gpu.lock. Transcription is done, and it started diarizing 8 lessons (1231 min) at 15:16. Do NOT start a second queue or touch the lock. Restart only your watch on gpu-queue.log, and reply \"watch back\".",
+ "type": "message",
+ "recipient": "KAS-gpu-Gaia",
+ "recipient_kind": "name",
+ "content": "Please resume watching your queue again: a second…"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+{"success":true,"message":"“Nina: restart usage watch again” → KAS-monitor-Nina (another Claude session on this machine; it is also connected via Remote Control; in that session's inbox, not yet read by its Claude — a [Cross-session delivery notice] follows if that session holds it (usually a different permission mode) or refuses it)","msg_id":"5968aa2a-a653-4bea-8516-ca6a9e927d22"}
+```
+
+</details>
+
+<details><summary>Tool result</summary>
+
+```
+{"success":true,"message":"“Gaia: resume watch again, no second queue” → KAS-gpu-Gaia (another Claude session on this machine; it is also connected via Remote Control; in that session's inbox, not yet read by its Claude — a [Cross-session delivery notice] follows if that session holds it (usually a different permission mode) or refuses it)","msg_id":"ba4eb534-8424-43f7-bc01-193f7dac468c"}
+```
+
+</details>
+
+## 🤖 Claude — 2026-11-30 15:16
+
+The second forced relayout didn't stop the GPU queue, which has now finished transcribing. It's still running (process 25152), holds the GPU lock, and began diarizing 8 lessons at 15:16. I've asked Nina and Gaia to restart their watches again; I'll confirm to the owner once both reply.
+
+## 🤖 Claude — 2026-11-30 15:16
+
+Gaia is watching the queue again. Nina hasn't replied yet, so I'm holding the confirmation to the owner.
+
+**Tool: SendMessage**
+
+```
+{
+ "to": "KAS-owner-Anny",
+ "summary": "Owner: both watches back after 2nd relayout",
+ "message": "Sofia → owner: both watches are back after the second forced relayout.\n(1) Nina's usage watch: checked at 15:16 (5h 29 %, 7d 42 %, level ok), next check ~15:31.\n(2) Gaia: watching queue PID 25152, the same queue, with the lock untouched. Transcription is done, and diarizing 8 lessons started at 15:16.\nFor WAS: every forced relayout stops the lanes' background watches, so after each one, ping me and I'll restart them. The detached queue isn't affected.",
+ "type": "message",
+ "recipient": "KAS-owner-Anny",
+ "recipient_kind": "name",
+ "content": "Sofia → owner: both watches are back after the se…"
+}
+```
+
+**Tool: Bash**
+
+```
+{
+ "command": "printf -- '- 2026-11-30 15:18 2nd forced relayout: queue 25152 alive (transcribe done; diarize 8 lessons from 15:16). Nina + Gaia watches back; confirmed to owner.\\n' >> .planning/prompts/supervisor-Sofia-log.md",
+ "description": "Log second watch restore"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+{"success":true,"message":"“Owner: both watches back after 2nd relayout” → KAS-owner-Anny (another Claude session on this machine; it is also connected via Remote Control; in that session's inbox, not yet read by its Claude — a [Cross-session delivery notice] follows if that session holds it (usually a different permission mode) or refuses it)","msg_id":"d7274fc4-8d11-4551-a160-d546b6f0ebad"}
+```
+
+</details>
+
+<details><summary>Tool result</summary>
+
+```
+(Bash completed with no output)
+```
+
+</details>
+
+## 🤖 Claude — 2026-11-30 15:16
+
+Both watches are back after the second forced relayout, and I've confirmed it to the owner.
+- **Nina:** her 15:16 check was ok, and she checks next at about 15:31.
+- **Gaia:** she's watching the same queue (process 25152). Transcription is finished, and diarizing 8 lessons started at 15:16.
+
+Every forced relayout stops these watches, though not the GPU queue itself. After any further one, ping me so I can restart them.

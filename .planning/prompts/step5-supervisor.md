@@ -4,8 +4,8 @@ Workers: gpu-Gaia, media-Mila, check-Cora, verify-Vera (added 13:40, user chose 
 Phase budget: 24 pts (gpu 10 + media 3 + check 2 (was 4; done at 1) + verify 5 + store 4), plus label-Lara's own 12 pts
 Round limit: 2
 Log: `.planning/prompts/supervisor-Sofia-log.md`. Board: `.planning/prompts/SUPERVISOR-STATUS.md` (keep the Timeline table current).
-Guards: `.claude/run-watch.json`, plus each brief's Must not. GPU: one job at a time through `C:\KAS-Corpus\learning\gpu.lock`, only when DCS4 is idle. Fetch: 1–2 requests (the detached PID 17244, untouched). GTM off limits.
-Hard stops (user's standing instruction, user AFK): phase budget, C: below 40 GB free, 401/403 on the fetch, GTM needing its GPU.
+Guards: `.claude/run-watch.json`, plus each brief's Must not. GPU: one job at a time through `C:\KAS-Corpus\learning\gpu.lock`. Since 2026-11-30 14:35 the DCS4 GPU is KAS-only (user: GTM is done), so there's no idle gate. Fetch: 1–2 requests (the detached PID 17244, untouched). GTM off limits.
+Hard stops (user's standing instruction, user AFK): phase budget, C: below 40 GB free, 401/403 on the fetch (GTM's GPU stop was dropped 2026-11-30: GPU is KAS-only).
 Why 4 workers, not 8: one `kas.db`, one `manifest.jsonl` writer, one GPU and one laptop CPU. Per-slug lanes would only queue behind the same GPU and fight over the same files.
 Testing: tester per finished plan (sonnet), items from each brief's Plans.
 Final audit: `python kas/check_corpus.py counts --strict` exits 0, and `check_corpus.py cite --n 10` gets reviewed: the PLAN step 5 done-when.

@@ -186,27 +186,6 @@
   "file": "2026-11-29-10-00-13---00-KAS-supervisor-Sofia.md",
   "comps": [
    {
-    "kind": "task",
-    "key": "ba6ofj1w1",
-    "depth": 1,
-    "short": "ba6ofj1w1",
-    "file": "2026-11-29-10-00-13---10-00-13-task-ba6ofj1w1.txt"
-   },
-   {
-    "kind": "task",
-    "key": "btv4wp10m",
-    "depth": 1,
-    "short": "btv4wp10m",
-    "file": "2026-11-29-10-00-13---10-00-13-task-btv4wp10m.txt"
-   },
-   {
-    "kind": "task",
-    "key": "bwba0es9d",
-    "depth": 1,
-    "short": "bwba0es9d",
-    "file": "2026-11-29-10-00-13---10-00-13-task-bwba0es9d.txt"
-   },
-   {
     "kind": "agent",
     "key": "ae116b2877b9dc52b",
     "depth": 1,
@@ -310,20 +289,41 @@
     "depth": 1,
     "short": "tester",
     "file": "2026-11-29-10-00-13---37-48-41-agent-tester.md"
+   },
+   {
+    "kind": "task",
+    "key": "ba6ofj1w1",
+    "depth": 1,
+    "short": "ba6ofj1w1",
+    "file": "2026-11-29-10-00-13---39-08-06-task-ba6ofj1w1.txt"
+   },
+   {
+    "kind": "task",
+    "key": "btv4wp10m",
+    "depth": 1,
+    "short": "btv4wp10m",
+    "file": "2026-11-29-10-00-13---39-08-06-task-btv4wp10m.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bwba0es9d",
+    "depth": 1,
+    "short": "bwba0es9d",
+    "file": "2026-11-29-10-00-13---39-08-06-task-bwba0es9d.txt"
    }
   ],
   "title": "KAS-supervisor-Sofia",
   "start": "2026-11-29T13:00:13.967Z",
-  "summary": "Everything is running normally at the 14:20 check.",
-  "mtime": 1796059169613.1895
+  "summary": "Both watches are back after the second forced relayout, and I've confirmed it to the owner.",
+  "mtime": 1796062618237.4712
  },
  "b6918713-2dde-470e-82c2-146274169764": {
   "file": "2026-11-29-10-00-36---00-KAS-owner-Anny.md",
   "comps": [],
   "title": "KAS-owner-Anny",
   "start": "2026-11-29T13:00:36.094Z",
-  "summary": "Dashboard refreshed to the 13:50 board: counts haven't changed and nothing needs you.",
-  "mtime": 1796058828965.3003
+  "summary": "Both watches are back, and I told the WAS owner.",
+  "mtime": 1796062620017.719
  },
  "8d054c75-6a0b-4d66-98ea-246e43f9ab2d": {
   "file": "2026-11-29-10-57-55---00-You-are-session-KAS-label-Lara-(lane-label-Lara-of-project-KAS,-C--Projects-KAS-.md",
@@ -491,8 +491,8 @@
   ],
   "title": "KAS-monitor-Nina",
   "start": "2026-11-29T14:16:25.883Z",
-  "summary": "I restarted the usage watch at KAS-supervisor-Sofia's request, since the session restart had stopped it.",
-  "mtime": 1796056328030.0679
+  "summary": "I restarted the usage watch after the second forced relayout and told KAS-supervisor-Sofia \"watch back\", with the next check around 15:31.",
+  "mtime": 1796062612855.9797
  },
  "61e09aa1-d203-4ea2-99fe-b8aea6be1401": {
   "file": "2026-11-29-11-29-20---00-KAS-check-Cora.md",
@@ -749,12 +749,33 @@
     "depth": 1,
     "short": "bstnywt2e",
     "file": "2026-11-29-11-29-15---38-02-38-task-bstnywt2e.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bgcj20e15",
+    "depth": 1,
+    "short": "bgcj20e15",
+    "file": "2026-11-29-11-29-15---38-29-54-task-bgcj20e15.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bpazxi23g",
+    "depth": 1,
+    "short": "bpazxi23g",
+    "file": "2026-11-29-11-29-15---38-33-28-task-bpazxi23g.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bk4uaxwfk",
+    "depth": 1,
+    "short": "bk4uaxwfk",
+    "file": "2026-11-29-11-29-15---39-08-17-task-bk4uaxwfk.txt"
    }
   ],
   "title": "KAS-gpu-Gaia",
   "start": "2026-11-29T14:29:15.624Z",
-  "summary": "All 4 lessons from that batch are registered.",
-  "mtime": 1796059062884.624
+  "summary": "The log watcher is back after the second session reopen, and I've told Sofia.",
+  "mtime": 1796062609810.478
  },
  "fa433e3b-88cd-4132-855b-e80eabda66fd": {
   "file": "2026-11-29-11-29-15---00-KAS-media-Mila.md",
@@ -919,7 +940,7 @@
   "title": "KAS-verify-Vera",
   "start": "2026-11-29T17:05:56.658Z",
   "summary": "Plan 01 is done (commit 9cc79ff): the negation guard dropped the bad 11.1 fact, and every check passes.",
-  "mtime": 1796057486832.49
+  "mtime": 1796062560288.4004
  },
  "a2315f27-5e92-4d82-abc0-d8f0fff19e6f": {
   "file": "2026-11-29-14-08-47---00-KAS-store-Dana.md",
@@ -1033,7 +1054,7 @@
   "title": "KAS-store-Dana",
   "start": "2026-11-29T17:08:47.899Z",
   "summary": "The supervisor relayed that you chose to keep the videos, so nothing was deleted and there's no link to DCS4.",
-  "mtime": 1796057028302.9517
+  "mtime": 1796062559645.3845
  },
  "bbd5afa5-8e41-4c4a-8ceb-ead6c6a4b6a8": {
   "file": "2026-11-30-12-56-59---00-KAS-store-Dana.md",
