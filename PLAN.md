@@ -38,11 +38,14 @@ Generalized core, GPU job service / queue, connector contract, multi-machine con
 
 ## Where things live
 
-*   Code and development: Note5 `C:\Projects\KAS-Knowledge-Assimilation`.
-*   Corpus: Note5 `C:\KAS-Corpus\<corpus>\` (`kas.db`, `raw\`, `media\` audio/frames/transcripts, `lessons\`, `repo\`). `kas.db` stays local: SQLite on a network share isn't safe.
-*   Videos: kept after processing on Note5 `media\videos` (282 files, 199.7 GB). A verified second copy is on DCS4 `C:\KAS-Corpus\<corpus>\media\videos` (KAS-only folder; size + SHA-256 match for 282 of 282 in `store-verify.csv`). No symlink and no deletes: the user decided on 2026-11-30 to keep the videos on Note5 ("keep videos"), replacing the 2026-11-29 plan to centralize on DCS4.
-*   Media (audio + keyframes): CPU work, on DCS4 for big batches (Note5's laptop CPU managed about 0.25 GB of video per minute), with outputs copied back to Note5 `media\`.
-*   GPU stages (transcribe, diarize, label): on DCS4 with GTM's env. Started from Note5 remotely (ssh / PowerShell remoting) or directly on DCS4. Flow: copy audio to a DCS4 work folder → run → copy outputs back to Note5 `C:\KAS-Corpus` (robocopy). No job service or queue.
+Since 2026-11-30 (user: "set DCS4 as our production and have Note5 as interface"), DCS4 is the KAS home and Note5 is the interface. The switchover runs after step 5's audit (~12-01 04:00). Until then, step 5 keeps writing on Note5.
+
+*   Code: DCS4 `D:\Projects\KAS-Knowledge-Assimilation` (git clone, KAS-only venv in `.venv`, deps in `kas-requirements.txt`), next to the other projects. Development stays on Note5 `C:\Projects\KAS-Knowledge-Assimilation`; DCS4 gets updates by `git pull`.
+*   Corpus: DCS4 `C:\KAS-Corpus\<corpus>\` (`kas.db`, `raw\`, `media\` audio/frames/transcripts/videos, `lessons\`, `repo\`). It stays on C: because D: has 63 GB free and the corpus is about 210 GB (user's choice "a", 2026-11-30). `config.py`'s default path is the same on both machines, so the corpus needs no config change. `kas.db` lives on DCS4's local disk only: SQLite on a network share isn't safe, so Note5 never opens it directly.
+*   Videos: 282 files, 199.7 GB, on DCS4 `C:\KAS-Corpus\<corpus>\media\videos` (size + SHA-256 verified 282 of 282 in `store-verify.csv`).
+*   Note5 copy: Note5 `C:\KAS-Corpus` (including the videos) stays as it is until the user decides; nothing there is deleted. At the switchover, a final sync plus a count/hash check brings DCS4 up to date.
+*   GPU and CPU stages (media, transcribe, diarize, describe, check, embed): run on DCS4 with `gpu.lock`. Transcribe and diarize use GTM's venv-whisper and venv-diar read-only; Ollama is local. Until the switchover, the queue runs from Note5 over ssh tunnels.
+*   Interface (Note5): the query CLI runs on DCS4 over ssh. The fetch stays on Note5, because the Curseduca token is there, and new downloads are copied to DCS4.
 
 ## Open decisions
 
@@ -52,6 +55,7 @@ None.
 
 | Version | Date (local) | By | What changed |
 | --- | --- | --- | --- |
+| v04 | 2026-11-30 18:20 | Claude (KAS-supervisor-Sofia, on the user's word) | Where things live: DCS4 is the KAS home (code D:\Projects\KAS-Knowledge-Assimilation, corpus C:\KAS-Corpus, choice "a"), Note5 is the interface and keeps its copy; switchover after step 5 |
 | v03 | 2026-11-30 14:53 | Claude (KAS-owner-Anny, on the user's word) | plan-lite: Status column on Steps (1-4 done with date + commit, 5 doing) |
 | v02 | 2026-11-29 14:09 | Claude (KAS-supervisor-Sofia) | Where things live: videos on DCS4 with a Note5 symlink (user's decision); media on DCS4's CPU; kas.db stays on Note5. 2026-11-30: videos stay on Note5 after all ("keep videos"), and DCS4 holds a verified copy; no symlink. 2026-11-30 14:35: GPU rule: DCS4 GPU is KAS-only (user: GTM is done), no idle gate, still one job at a time via gpu.lock |
 | v01 | 2026-11-28 | Claude | Earlier history |
