@@ -277,12 +277,13 @@ def test_do_job_describe_runs_verify_then_adapts_batch():
             setattr(G, k, v)
 
 
-def test_run_gate_short_after_own_batch_full_at_start_and_after_foreign_load():
-    """Start: full 5x60 gate. After our own batch: short 2x15 gate. After a busy reading: full again."""
+def _run_gates(gate_mode):
+    """Run the loop for 4 gated jobs (start ok, busy, ok, ok); return the (checks, poll) of each lock-held gate."""
     names = ["idle_gate", "next_job", "do_job", "acquire", "release", "wait_lock_free", "disk_free_gb",
-             "stop_tunnel", "STOP"]
+             "stop_tunnel", "STOP", "GATE"]
     saved = {k: getattr(G, k) for k in names}
     saved_sleep = G.time.sleep
+    sleeps = []
     gates, verdicts = [], iter([True, False, True, True])  # start ok, short busy, full ok, short ok
     jobs = iter([("transcribe", ["a"])] * 7)  # next_job runs before and after each passed gate
 
@@ -302,14 +303,31 @@ def test_run_gate_short_after_own_batch_full_at_start_and_after_foreign_load():
         G.disk_free_gb = lambda: 999
         G.stop_tunnel = lambda: None
         G.STOP = TMP / "no-such.STOP"
-        G.time.sleep = lambda s: None
+        G.GATE = gate_mode
+        G.time.sleep = lambda s: sleeps.append(s)
         G.run(idle_exit_min=0)
     finally:
         for k, v in saved.items():
             setattr(G, k, v)
         G.time.sleep = saved_sleep
+    return gates, sleeps
+
+
+def test_run_gate_option_short_after_own_batch_full_at_start_and_after_foreign_load():
+    """--gate: start full 5x60, after our own batch short 2x15, after a busy reading full again; 15 s yield."""
+    gates, sleeps = _run_gates(True)
     full, short = (G.IDLE_CHECKS, G.POLL_S), (G.SHORT_CHECKS, G.SHORT_POLL)
     assert gates == [full, short, full, short], gates
+    assert G.GATE_YIELD_S in sleeps and G.YIELD_S not in sleeps
+
+
+def test_run_default_no_gate_one_reading_full_gate_after_foreign_load():
+    """Default (GTM gone): one reading per batch, no wait; foreign load / no reading still sends it to the full gate."""
+    gates, sleeps = _run_gates(False)
+    full, quick = (G.IDLE_CHECKS, G.POLL_S), (1, 0)
+    assert gates == [quick, quick, full, quick], gates
+    assert G.YIELD_S <= 5 and G.GATE_YIELD_S not in sleeps
+    assert not G.GATE  # default restored
 
 
 if __name__ == "__main__":

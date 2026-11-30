@@ -39,14 +39,19 @@ DIAR_X = 20.0  # diarize speed (x real time) until measured; set from the OK lin
 MIN_FREE_GB = 40
 IDLE_PCT, IDLE_CHECKS, POLL_S = L.IDLE_PCT, L.IDLE_CHECKS, L.POLL_S
 DB_RETRY, DB_WAIT = 12, 5
-YIELD_S = 15  # after each batch the lock stays free this long, so a waiting lane (Lara, Vera) gets its gap
-# short gate right after our own batch (we just freed the GPU, a GTM job would show as load within it);
-# full 5x60 s gate at queue start and after any foreign load / unreachable reading (supervisor 2026-11-30)
+# GTM no longer uses DCS4's GPU (user via supervisor, 2026-11-30): default = no idle gate, batches back to back.
+# Each batch still takes one gpu_util() reading (no wait): None/unreachable = not idle (wait), foreign load > 10%
+# falls back to the full 5x60 s gate. --gate restores the GTM gate: short 2x15 s after our own batch, full 5x60 s
+# at start and after foreign load / no reading.
+GATE = False
+YIELD_S, GATE_YIELD_S = 5, 15  # lock stays free this long after each batch so another KAS lane (Vera) can take it
 SHORT_CHECKS, SHORT_POLL = 2, 15
 
 
 def gate_args(short):
-    return {"checks": SHORT_CHECKS, "poll": SHORT_POLL} if short else {"checks": IDLE_CHECKS, "poll": POLL_S}
+    if not short:
+        return {"checks": IDLE_CHECKS, "poll": POLL_S}
+    return {"checks": SHORT_CHECKS, "poll": SHORT_POLL} if GATE else {"checks": 1, "poll": 0}
 
 
 def log(msg):
@@ -302,7 +307,8 @@ def run_diarize(batch):
 DESCRIBE_MODEL, EMBED_MODEL = "qwen3:14b", "bge-m3"
 OLLAMA_PORT = 11436
 LARA_HANDOFF = Path(__file__).resolve().parents[1] / ".planning" / "handoff" / "label-Lara.md"
-DESCRIBE_N, EMBED_N = 2, 200  # describe (14b, ~25 s/lesson) + verify (32b, ~3.5 min/lesson, Vera) + swap <= ~10 min GPU;
+DESCRIBE_N, EMBED_N = 10, 200  # 10 lessons: describe all with 14b, then check all with 32b (one swap per batch);
+# --gate: 2 (verify 32b ~3.5 min/lesson, Vera) so a batch stays <= ~10 min GPU;
 # DESCRIBE_N adapts after each batch from its measured seconds per lesson
 CHECK_MODEL = "qwen3:32b"  # user's option b (2026-11-29): 32b checks the 14b facts
 _tunnel = None
@@ -610,8 +616,9 @@ def do_job(stage, payload, failed):
         new = sum(before.values()) - sum(after.values())
         if new > 0:
             per = (time.time() - t0) / new
-            DESCRIBE_N = max(1, min(24, int((GPU_S - 60) / per)))
-            log(f"  describe+verify {per:.0f}s per lesson: next describe batch {DESCRIBE_N} lessons")
+            if GATE:  # GTM gate: keep each batch within ~10 min of GPU
+                DESCRIBE_N = max(1, min(24, int((GPU_S - 60) / per)))
+            log(f"  describe+verify {per:.0f}s ({per / 60:.1f} min) per lesson: next describe batch {DESCRIBE_N}")
     for m in payload:
         if rc or after.get(m, 0) >= before.get(m, 0):  # no progress on this module
             failed[(stage, m)] = failed.get((stage, m), 0) + 1
@@ -620,7 +627,7 @@ def do_job(stage, payload, failed):
 
 
 def run(once=False, idle_exit_min=120, stages=STAGES, redo_refs=()):
-    failed, empty_since, short = {}, None, False  # full gate at queue start
+    failed, empty_since, short = {}, None, not GATE  # --gate: full gate at queue start
     log(f"RUN start pid={os.getpid()} stages={','.join(stages)}")
     try:
         while True:
@@ -637,7 +644,7 @@ def run(once=False, idle_exit_min=120, stages=STAGES, redo_refs=()):
                     log("RUN no work left: exit")
                     return
                 time.sleep(300)
-                short = False
+                short = not GATE
                 continue
             empty_since = None
             # lock first, then the idle gate under it (taking it after the gate let other lanes take it during
@@ -662,7 +669,7 @@ def run(once=False, idle_exit_min=120, stages=STAGES, redo_refs=()):
             if once:
                 return
             short = True  # our own batch just ended
-            time.sleep(YIELD_S)
+            time.sleep(GATE_YIELD_S if GATE else YIELD_S)
     finally:
         stop_tunnel()
 
@@ -676,7 +683,12 @@ def main():
     ap.add_argument("--redo", help="comma list of refs to re-describe + re-embed once (e.g. item:19); with --run:"
                     " done at the first describe/embed job, i.e. after transcribe/diarize drained")
     ap.add_argument("--idle-exit", type=int, default=120, help="minutes with no work before --run exits")
+    ap.add_argument("--gate", action="store_true", help="GTM idle gate back on (5x60 s; 2x15 s after own batch),"
+                    " describe batches sized to ~10 min GPU")
     a = ap.parse_args()
+    global GATE, DESCRIBE_N
+    if a.gate:
+        GATE, DESCRIBE_N = True, 2
     redo_refs = tuple(x for x in (a.redo or "").split(",") if x)
     if a.run:
         return run(a.once, a.idle_exit, tuple(x for x in a.stages.split(",") if x), redo_refs)
