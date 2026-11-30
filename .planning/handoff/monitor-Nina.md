@@ -1,6 +1,8 @@
 # Handoff: monitor-Nina
 
-Updated: 2026-11-30 17:19 · state: running (until this Note5 session closes) · last commit: see git log for this file
+Updated: 2026-11-30 18:04 · state: **stopped by user** (stop-all order relayed by was-wolf-ai-setup-fd) · last commit: see git log for this file
+
+> 2026-11-30 18:04 on DCS4: watch had restarted at 17:50 (no other live monitor; old Note5 KAS-monitor-Nina offline). Last tick 17:50: level **ok** (5h 25 %, 7d 47 %). Wakeup loop cancelled, no pending wakeups. Paused list empty. To resume: start the lane again and follow Next step 2 with last level = ok.
 Brief: `.planning/prompts/monitor-Nina-brief.md` · role: `~/.claude/agents/monitor.md` · parent: KAS-supervisor-Sofia
 
 ## Status
