@@ -19,7 +19,7 @@ Brief: role file `~/.claude/agents/owner.md` (no project brief; the owner only r
 ## Blockers
 
 - CORRECTION 17:58: Note5 is NOT retired yet; its GPU queue still runs (ssh tunnel to DCS4's Ollama) and writes Note5's kas.db. Plan C: Note5 stays on and awake overnight, queue ends ~12-01 07:00-09:00. Asked the user to confirm "Note5 stays on"; forward the answer to Sofia.
-- Morning, ONLY after Sofia says DCS4 saw the Note5 tunnel close (earlier = the queue stops after its batch), the user runs on Note5:
+- 18:59 Sofia: Note5 queue is off the GPU (stopped, done or asleep); user told to run the copy NOW (leave gpu-queue.STOP if present). Lines, on Note5:
   git -C C:\Projects\KAS-Knowledge-Assimilation pull
   powershell -ExecutionPolicy Bypass -File C:\Projects\KAS-Knowledge-Assimilation\kas-switchover-note5.ps1
   (cable/share down: add -Usb E: with the stick's letter, then on DCS4 copy E:\KAS-final\* into C:\KAS-Corpus\learning\)
