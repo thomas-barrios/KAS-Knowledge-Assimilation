@@ -18,13 +18,9 @@ Brief: role file `~/.claude/agents/owner.md` (no project brief; the owner only r
 
 ## Blockers
 
-- CORRECTION 17:58: Note5 is NOT retired yet; its GPU queue still runs (ssh tunnel to DCS4's Ollama) and writes Note5's kas.db. Plan C: Note5 stays on and awake overnight, queue ends ~12-01 07:00-09:00. Asked the user to confirm "Note5 stays on"; forward the answer to Sofia.
-- SUPERSEDED: was-wolf-ai-setup-2e copies kas.db from DCS4 (Note5 reachable); the user must NOT run kas-switchover-note5.ps1 (collision). Old text: 18:59 Sofia: Note5 queue is off the GPU (stopped, done or asleep); user told to run the copy NOW (leave gpu-queue.STOP if present). Lines, on Note5:
-  git -C C:\Projects\KAS-Knowledge-Assimilation pull
-  powershell -ExecutionPolicy Bypass -File C:\Projects\KAS-Knowledge-Assimilation\kas-switchover-note5.ps1
-  (cable/share down: add -Usb E: with the stick's letter, then on DCS4 copy E:\KAS-final\* into C:\KAS-Corpus\learning\)
-  Script deletes nothing, kills nothing (cdf24bc). Then DCS4 runs check, end chain, audit; user does nothing more.
-- Decided: keep 32b + guard; the user deletes C:\KAS on DCS4. Old KAS-owner-Anny on Note5 (ref d1e147): the user closes it.
+- None. 19:07 switchover DONE (kas.db copied from Note5 by WAS, Maya 96c704c); step 5 GPU queue on DCS4 PID 20060, 242 lessons left, GPU ETA 12-01 ~11:00-12:30, then audit (board a247594). Note5 copy script withdrawn; never ask the user to run it.
+- Optional for the user: Note5 cleanup (stale gpu.lock, gpu-queue.STOP, C:\KAS-Corpus\KAS-final staging); delete C:\KAS on DCS4; close old KAS-owner-Anny on Note5 (ref d1e147).
+- Dashboard: t14 note/end, t15 moved to 12-01 12:30-14:00, t18 switchover done.
 
 ## Notes for the next session
 
