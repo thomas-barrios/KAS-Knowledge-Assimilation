@@ -1,6 +1,6 @@
 # Handoff: media-Mila
 
-Updated: 2026-11-29 15:24 · state: running · last commit: 115f1ab wip: auto-sync NOTE5 2026-11-29T11:20:03
+Updated: 2026-11-29 21:12 · state: running · last commit: 115f1ab wip: auto-sync NOTE5 2026-11-29T11:20:03
 Brief: `.planning/prompts/media-Mila-brief.md`
 
 ## Progress
@@ -12,6 +12,8 @@ Brief: `.planning/prompts/media-Mila-brief.md`
 
 1. Scope (supervisor, 15:20): this lane does turma39 (child PID 23972 finishing), then bonus and outros. turma38 is store-Dana's on DCS4; do not touch it. This lane stays the only writer to manifest.jsonl.
 2. Loop PID 11872 (`media-loop.ps1 -SlugList modulos-bonus-mentoria-dza,outros-conteudos-mentoria-dza-1746633599692 -WaitPid 23972`) waits for 23972, then runs. Floor 40 GB; it ends after a pass that adds 0 rows. Then run the count check and message KAS-supervisor-Sofia (turma38 rows will be missing: that slug is Dana's).
+
+- 21:12: turma39 done (17:48). Loop 11872 is on bonus: manifest 182 rows (166 at 17:48), about 25 min per 2-3 h masterclass, no errors, C: 96 GB free. Left: about 59 bonus + 22 outros lessons. ETA about 03:00-06:00.
 
 ## Blockers
 
