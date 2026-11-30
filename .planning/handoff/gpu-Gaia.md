@@ -9,7 +9,7 @@ Brief: `.planning/prompts/gpu-Gaia-brief.md`
 - [x] 02 S5-G3 diarize done ([SPEAKER_nn] tags in lesson.md)
 - [ ] 03 describe + verify (32b) + embed: was running on Note5 (PID 25152, ~70 of 282 described at 17:15). Its results live only in Note5's kas.db; DCS4 has no kas.db (migrate copied with /XF kas.db*)
 - [x] 04 S5-G7 end chain in gpu_queue.py (9491ec7): verify all described (32b) -> guard-only --all -> re-embed guard changes -> counts --strict -> cite --n 10 -> query "desocupação" --k 10 --check -> `C:\KAS-Corpus\learning\END.json` + `gpu-end-<step>.log`. Runs on its own when describe/embed drain (unless `--no-end`); `--end` runs it alone under the lock
-- [-] 04 S5-G6 Note5 bridge: CANCELLED by the supervisor at 18:00 (user: Note5 no longer active, everything runs from DCS4). The script was never committed
+- [-] 04 S5-G6 Note5 bridge: CANCELLED by the supervisor at ~17:50 (user: Note5 no longer active, everything runs from DCS4). The script was never committed
 
 ## Next
 
