@@ -7,7 +7,6 @@
 
 ## Subagents & background tasks
 
-- ⚙️ [task b7o9p4jjz (archived)](<2026-11-29-11-07-22---11-07-22-task-b7o9p4jjz.txt>)
 - ⚙️ [task bzakb68dc (102 bytes)](<2026-11-29-11-07-22---11-11-52-task-bzakb68dc.txt>)
 - ⚙️ [task bja2zvswk (371 bytes)](<2026-11-29-11-07-22---11-12-39-task-bja2zvswk.txt>)
 - ⚙️ [task bwsw0467h (541 bytes)](<2026-11-29-11-07-22---11-16-36-task-bwsw0467h.txt>)

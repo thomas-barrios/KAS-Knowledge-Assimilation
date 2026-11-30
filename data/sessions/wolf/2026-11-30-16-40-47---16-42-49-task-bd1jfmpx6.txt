@@ -1,0 +1,9 @@
+=== 2026-11-30T16:42:12 END raw exit=1
+=== 2026-11-30T16:42:38 END lessons exit=1
+=== 2026-11-30T16:52:04 END repo exit=1
+=== 2026-11-30T16:52:26 END media\transcripts exit=1
+=== 2026-11-30T16:54:57 END media\audio exit=1
+=== 2026-11-30T17:02:14 END media\frames exit=1
+=== 2026-11-30T17:02:14 END manifest exit=1
+
+[exited with code 0]

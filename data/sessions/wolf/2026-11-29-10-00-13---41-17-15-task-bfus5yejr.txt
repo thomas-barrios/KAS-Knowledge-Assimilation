@@ -1,0 +1,9 @@
+
+
+Status    : Running
+StartType : Automatic
+
+
+
+Note5
+ADMIN$,C,C$,IPC$,Users
