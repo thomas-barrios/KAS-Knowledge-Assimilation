@@ -295,7 +295,7 @@ def run_diarize(batch):
 DESCRIBE_MODEL, EMBED_MODEL = "qwen3:14b", "bge-m3"
 OLLAMA_PORT = 11436
 LARA_HANDOFF = Path(__file__).resolve().parents[1] / ".planning" / "handoff" / "label-Lara.md"
-DESCRIBE_N, EMBED_N = 6, 200  # describe (14b, ~25 s/lesson) + verify (32b) + model swap per batch <= ~10 min GPU;
+DESCRIBE_N, EMBED_N = 2, 200  # describe (14b, ~25 s/lesson) + verify (32b, ~3.5 min/lesson, Vera) + swap <= ~10 min GPU;
 # DESCRIBE_N adapts after each batch from its measured seconds per lesson
 CHECK_MODEL = "qwen3:32b"  # user's option b (2026-11-29): 32b checks the 14b facts
 _tunnel = None
