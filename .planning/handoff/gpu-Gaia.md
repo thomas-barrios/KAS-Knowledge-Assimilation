@@ -1,6 +1,6 @@
 # Handoff: gpu-Gaia
 
-Updated: 2026-11-30 18:15 · state: HOLD (plan C: Note5 queue finishes overnight via its tunnel; DCS4 runs `--end` after the kas.db copy) · last commit: 9491ec7 feat(step5): gpu_queue end chain
+Updated: 2026-11-30 17:58 · state: HOLD (plan C: Note5 queue finishes overnight via its tunnel; DCS4 runs `--end` after the kas.db copy) · last commit: 9491ec7 feat(step5): gpu_queue end chain
 Brief: `.planning/prompts/gpu-Gaia-brief.md`
 
 ## Progress
@@ -25,7 +25,7 @@ Brief: `.planning/prompts/gpu-Gaia-brief.md`
 
 - Tests on DCS4: `.venv/Scripts/python.exe -m pytest -q tests/` = 57 passed. `_course_db` now builds the schema from code (db.py + repo.MIGRATE/TABLES + common.connect), so tests no longer need the live kas.db
 - DCS4's ssh default shell is pwsh 7
-- DCS4 local mode (auto when COMPUTERNAME=DCS4, or KAS_GPU_LOCAL=1): Ollama 127.0.0.1:11434 with no tunnel, nvidia-smi local. Dry run `KAS_DB=<empty temp db> python kas/gpu_queue.py --status` OK at 18:12 (281 manifest rows, diarized 37/37, lock free)
+- DCS4 local mode (auto when COMPUTERNAME=DCS4, or KAS_GPU_LOCAL=1): Ollama 127.0.0.1:11434 with no tunnel, nvidia-smi local. Dry run `KAS_DB=<empty temp db> python kas/gpu_queue.py --status` OK at 17:57 (281 manifest rows, diarized 37/37, lock free)
 - Before any DCS4 GPU start: no sshd-session from Note5 (192.168.1.68) is holding 11434 (Note5's gpu.lock lives on Note5's disk, so DCS4's lock can't see it)
 - Note5 progress from DCS4 (read-only): Ollama /api/ps expires_at minus keep_alive (32b 30m, 14b 5m) = last call; plus nvidia-smi and the count of ssh sessions from .68. The Ollama server (manual `ollama serve`, since 11-29) writes no request log
 - DCS4 GPU is KAS's alone: no gate (default), one job at a time via gpu.lock
