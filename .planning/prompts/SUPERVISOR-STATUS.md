@@ -1,5 +1,5 @@
-# Run status: KAS step 5 · updated 2026-11-30 19:13 (DCS4 Get-Date) · supervisor KAS-supervisor-Sofia
-State: RESUMED 18:59 (user, via was-wolf-ai-setup-2e). Note5 queue off the GPU (no tunnel, no model, GPU 2 %). Waiting on the user: run kas-switchover-note5.ps1 on Note5 (copies kas.db to DCS4). Then Maya check -> Gaia DCS4 queue for remaining lessons + end chain -> audit. ETA: set after the copy (lessons left x ~4 min)
+# Run status: KAS step 5 · updated 2026-11-30 19:08 (DCS4 Get-Date) · supervisor KAS-supervisor-Sofia
+State: running on DCS4 · switchover done (kas.db sha 091C05A5…60EF = Note5, integrity ok, pytest 57, counts 7/7; Maya 96c704c) · GPU queue PID 20060 started 19:07:11 (Gaia, local mode) · baseline undescribed=242 unembedded=11 of 270, unverified_facts=43 · ETA GPU ~16–17 h → 12-01 ~11:00–12:30, then end chain + audit (rate re-measured after first verify)
 Last: transcribed 282/282 · diarize done · item:19 redo done · describe + 32b check since 15:50: 2 batches, 18 lessons described, verify of batch 2 running since 16:33 · videos verified 282/282 · 0 deletes · 7d 43 %
 Budget: step 5: 6 of 24 pts spent (7d 34 → 40 %)
 Route: the user talks to WAS-owner-Anny; KAS-owner-Anny passes on the items under Needs the user

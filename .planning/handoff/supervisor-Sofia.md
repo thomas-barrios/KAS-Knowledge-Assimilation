@@ -1,6 +1,6 @@
 # Handoff: supervisor-Sofia
 
-Updated: 2026-11-30 19:13 · state: running (resumed 18:59). Note5 queue is off the GPU (note5_ssh=0 at 18:58). Waiting on the user to run kas-switchover-note5.ps1 on Note5 (line sent to owner-Anny); Maya watches for migrate-final.log and runs the DCS4 check; then GO Gaia for the DCS4 queue (remaining lessons + end chain) · last commit: see git log
+Updated: 2026-11-30 19:08 · state: running on DCS4. Switchover DONE (WAS copied kas.db, Maya check pass w/ exception: 0-byte wal + shm from a 19:04 read, hash unchanged; 96c704c). GPU queue PID 20060 since 19:07:11 (Gaia), 242 lessons left, ETA 12-01 ~11:00–12:30. Next: watch gpu-queue.log batch ends; when END.json lands, run the final audit · last commit: see git log
 Brief: `.planning/prompts/step5-supervisor.md` (board `.planning/prompts/SUPERVISOR-STATUS.md`, log `.planning/prompts/supervisor-Sofia-log.md`)
 
 ## Progress
