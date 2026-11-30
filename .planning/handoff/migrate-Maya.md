@@ -6,6 +6,8 @@ Plan 01 done 2026-11-30 except MG-05's old-clone removal on DCS4 (blocked by the
 
 Plan 02 (MG-06) done 2026-11-30 at 52c9179: `SECRETS` = `KAS_SECRETS` if set, else `D:\Projects\data\secrets` on host DCS4, else `C:\Projects\data\secrets` (one line in kas/config.py, socket imported inline to keep the edit to that line). New `tests/test_config.py` (3 tests, paths only). Note5 pytest 52 passed (49 + 3), exit 0; DCS4 50 passed + the same 2 kas.db tests. `(SECRETS / "curseduca.json").exists()`: Note5 True, DCS4 True. DCS4 fast-forwarded by bundle (deleted after).
 
+2026-11-30 18:00 (supervisor-Sofia GO: Note5 retired, switchover before the step 5 audit): `kas-switchover-note5.ps1` + `kas-switchover-check-dcs4.ps1` at cdf24bc. Dry run on a scratch fixture on DCS4 (share and -Usb modes): ALL PASS. Nothing run on Note5, queue not started. DCS4 pytest is now 57 (fixture schema, no kas.db needed). User runs on Note5: `powershell -ExecutionPolicy Bypass -File C:\Projects\KAS-Knowledge-Assimilation\kas-switchover-note5.ps1` (after `git pull`, or from a USB copy; `-Usb E:` if the share is down), then on DCS4 `pwsh -File D:\Projects\KAS-Knowledge-Assimilation\kas-switchover-check-dcs4.ps1`.
+
 ## Done
 
 - MG-01 PASS with exception: 2 tests need kas.db, rerun at switchover. Note5 49 passed (exit 0); DCS4 47 passed + 2 failed (`test_gpu_queue.py::test_reembed_facts_changed_fact_gets_new_row`, `::test_verify_stage_after_describe_reembeds_changed`; both read the schema from the live kas.db at tests/test_gpu_queue.py:194, and DCS4 has no kas.db by design). Accepted by KAS-supervisor-Sofia; Gaia switches the test to a fixture schema after step 5.
