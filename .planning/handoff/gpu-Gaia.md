@@ -14,7 +14,7 @@ Brief: `.planning/prompts/gpu-Gaia-brief.md`
 ## Next
 
 1. Wait for the supervisor's GO. It depends on whether the user gets Note5's kas.db over (copy kas.db plus -wal/-shm, or use sqlite .backup, after the Note5 queue stops)
-2. On GO, on DCS4: `Start-Process python 'kas/gpu_queue.py','--run','--idle-exit','240'` (working dir D:\Projects\KAS-Knowledge-Assimilation, use .venv python, log to `C:\KAS-Corpus\learning\gpu-queue.out.log`). Add `--redo item:19` only if the copied gpu-queue.log has no `REDO item:19 exit 0`
+2. On GO, on DCS4 (pwsh): pre-flight must print True: `$L='C:\KAS-Corpus\learning'; $n5=@(Get-NetTCPConnection -LocalPort 22 -RemoteAddress 192.168.1.68 -State Established -EA SilentlyContinue).Count; ($n5 -eq 0) -and -not (Test-Path "$L\gpu.lock") -and -not (Test-Path "$L\gpu-queue.STOP") -and (Test-Path "$L\kas.db")`. Then `Start-Process 'D:\Projects\KAS-Knowledge-Assimilation\.venv\Scripts\python.exe' -ArgumentList 'kas/gpu_queue.py','--run','--idle-exit','240' -WorkingDirectory 'D:\Projects\KAS-Knowledge-Assimilation' -RedirectStandardOutput "$L\gpu-queue.out.log" -RedirectStandardError "$L\gpu-queue.err.log" -WindowStyle Hidden -PassThru`. No `--redo` (log: 15:50:12 REDO item:19 exit 0). ETA = undescribed × ~4 min + end chain ~15 min. Report the first batch rate to the supervisor
 3. If there's no kas.db: rebuild with register.main() (CPU) then the full queue, about 12–19 h of GPU for 282 lessons. Item ids won't match Note5's and 362/371 need a new S4B test (told the supervisor)
 
 ## Blockers
