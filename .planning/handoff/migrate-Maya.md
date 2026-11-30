@@ -26,6 +26,22 @@ Plan 02 (MG-06) done 2026-11-30 at 52c9179: `SECRETS` = `KAS_SECRETS` if set, el
 - MG-05 old-clone removal: the local guard refuses it ("Remove-Item on system path ... is blocked"); the user runs it or allows it.
 - Note5 has no pytest installed (tests say "No pytest on Note5"); the Note5 count came from a throwaway venv in the session scratchpad with kas-requirements.txt. Those tests open Note5's kas.db read-only (schema only), as they always do.
 
+## Switchover checklist (plan 03)
+
+Start only when step 5's END.json is green. DCS4 can't reach Note5 (no share or ssh that way), so **Note5 pushes** kas.db and the final sync. All the Note5 steps (1–4) go in one script, `kas-switchover-note5.ps1` (to write in plan 03; it never deletes on Note5, uses `/E` and never `/MIR`). The user or the Note5 bridge runs it once on Note5 and it logs to `C:\KAS-Corpus\learning\migrate-final.log`. Steps 5–9 run on DCS4.
+
+| # | Where | Step | Check |
+| --- | --- | --- | --- |
+| 1 | Note5 | Queue has exited (create `gpu-queue.STOP`, or it ends by itself after step 5) | No python process runs `gpu_queue.py`; `gpu.lock` is free; no ssh tunnel on 11435–11438; `kas.db-wal` is gone or 0 bytes after a `PRAGMA wal_checkpoint(TRUNCATE)` |
+| 2 | Note5 → DCS4 | Copy `kas.db` (after the checkpoint, nothing has it open) to `\\DCS4\C$\KAS-Corpus\learning\kas.db` with robocopy `/Z`, no `-wal`/`-shm` | On DCS4, `PRAGMA integrity_check` returns `ok` (`.venv` python, sqlite3) |
+| 3 | Note5 → DCS4 | Final robocopy of `raw, lessons, repo, media\audio, media\frames, media\transcripts` + `media\manifest.jsonl` (`/E /Z /XF kas.db*`, one folder at a time), then rewrite `migrate-counts.csv` | 7 of 7 `match=True` |
+| 4 | both | Hash check on kas.db: `Get-FileHash -Algorithm SHA256` on Note5 and over ssh on DCS4 | The two hashes are equal (record both in the log and the handoff) |
+| 5 | DCS4 | `git pull --ff-only origin main`, then `.venv\Scripts\python.exe -m pytest tests -q` | All tests pass, including `test_gpu_queue.py::test_reembed_facts_changed_fact_gets_new_row` and `::test_verify_stage_after_describe_reembeds_changed`; count = Note5's (52 at 726bf36) |
+| 6 | DCS4 | The queue runs on DCS4 with Ollama on localhost. **This needs a code change first:** `gpu_queue.py` opens an ssh tunnel to dcs4 (`OLLAMA_PORT` 11436, line ~379), `verify_facts.py` uses port 11438, and transcribe/diarize go through `ssh dcs4` and the `\\DCS4\D$\KAS-Work` share (`lessons.py:119-121`, `gpu_queue.py:218-272`). Add a local mode when the hostname is DCS4 (`OLLAMA_HOST=http://127.0.0.1:11434`, no tunnel, local subprocess, local work folder), plus tests | `gpu_queue.py --status` on DCS4 reads the copied kas.db; one small batch runs end to end with no ssh child process and Ollama `/api/ps` on 127.0.0.1:11434 |
+| 7 | Note5 | Query wrapper: a small `kas-query.ps1` (or `.py`) on Note5 that runs the query CLI on DCS4 over `ssh dcs4` with DCS4's `.venv` and the repo there | One sample query from Note5 returns the same rows as running it on DCS4 directly |
+| 8 | repo | Docs: PLAN.md (DCS4 = production, Note5 = interface; step status), project `CLAUDE.md` (paths, `gpu.lock` now on DCS4, long runs on DCS4), `.claude/run-watch.json` guards if paths moved; doc-versions archive first | Committed and pushed; DCS4 pulls the same sha |
+| 9 | user | Cleanup decisions (the user decides; nothing is deleted by a lane without a yes): `D:\KAS-Work` (~3 GB, redundant once the queue is local), `C:\KAS-Corpus\code` (Dana's code copy), DCS4 `C:\KAS` (old first clone, the guard blocked its removal), and later Note5's corpus copy and kas.db (keep as a backup until DCS4 has run cleanly for a while) | Each item marked keep / delete in the handoff with the user's words |
+
 ## DCS4 data folders
 
 Snapshot 2026-11-30 ~17:50, read-only (no moves). GB = GiB.
