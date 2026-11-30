@@ -1,6 +1,6 @@
 # Handoff: supervisor-Sofia
 
-Updated: 2026-11-30 18:03 · state: STOPPED BY USER 18:03 (all work, all projects). Watches cancelled. Note5 queue may still run (no STOP path from DCS4; user creates C:\KAS-Corpus\learning\gpu-queue.STOP on Note5). On resume: re-check it with the probe below, then continue plan C · last commit: see git log
+Updated: 2026-11-30 19:13 · state: running (resumed 18:59). Note5 queue is off the GPU (note5_ssh=0 at 18:58). Waiting on the user to run kas-switchover-note5.ps1 on Note5 (line sent to owner-Anny); Maya watches for migrate-final.log and runs the DCS4 check; then GO Gaia for the DCS4 queue (remaining lessons + end chain) · last commit: see git log
 Brief: `.planning/prompts/step5-supervisor.md` (board `.planning/prompts/SUPERVISOR-STATUS.md`, log `.planning/prompts/supervisor-Sofia-log.md`)
 
 ## Progress

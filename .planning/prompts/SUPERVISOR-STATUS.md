@@ -1,5 +1,5 @@
-# Run status: KAS step 5 · updated 2026-11-30 18:03 (DCS4 Get-Date) · supervisor KAS-supervisor-Sofia
-State: **STOPPED BY USER 2026-11-30 18:03** (order via was-wolf-ai-setup-fd). Supervisor watches cancelled, nothing started on DCS4. Note5 queue PID 25152 may still run: DCS4 has no STOP path to Note5 (create C:\KAS-Corpus\learning\gpu-queue.STOP on Note5). kas.db only on Note5; resume = plan C (handoff supervisor-Sofia)
+# Run status: KAS step 5 · updated 2026-11-30 19:13 (DCS4 Get-Date) · supervisor KAS-supervisor-Sofia
+State: RESUMED 18:59 (user, via was-wolf-ai-setup-2e). Note5 queue off the GPU (no tunnel, no model, GPU 2 %). Waiting on the user: run kas-switchover-note5.ps1 on Note5 (copies kas.db to DCS4). Then Maya check -> Gaia DCS4 queue for remaining lessons + end chain -> audit. ETA: set after the copy (lessons left x ~4 min)
 Last: transcribed 282/282 · diarize done · item:19 redo done · describe + 32b check since 15:50: 2 batches, 18 lessons described, verify of batch 2 running since 16:33 · videos verified 282/282 · 0 deletes · 7d 43 %
 Budget: step 5: 6 of 24 pts spent (7d 34 → 40 %)
 Route: the user talks to WAS-owner-Anny; KAS-owner-Anny passes on the items under Needs the user
