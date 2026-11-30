@@ -2,8 +2,8 @@
 
 - Session: `c60b0f73-eb04-4d34-85bd-68be87174aeb`
 - Start: 2026-11-29T13:00:13.967Z
-- End: 2026-11-30T20:17:15.069Z
-- Summary: Maya pushed her handoff (726bf36).
+- End: 2026-11-30T20:22:25.639Z
+- Summary: At 17:22, step 5's queue is running normally on Note5, about 3–4 min per lesson.
 
 ## Subagents & background tasks
 
@@ -19,7 +19,7 @@
   - ⚙️ [task byfk5hwge (892 bytes)](<2026-11-29-10-00-13---37-40-36---37-40-37-task-byfk5hwge.txt>)
 - 🤖 [tester — Test verify-Vera S4B-01..04](<2026-11-29-10-00-13---37-48-41-agent-tester.md>)
 - ⚙️ [task bjt1o66g3 (77 bytes)](<2026-11-29-10-00-13---40-17-37-task-bjt1o66g3.txt>)
-- ⚙️ [task bfus5yejr (84 bytes)](<2026-11-29-10-00-13---41-17-15-task-bfus5yejr.txt>)
+- ⚙️ [task bfus5yejr (archived)](<2026-11-29-10-00-13---41-18-00-task-bfus5yejr.txt>)
 
 ---
 
@@ -12230,3 +12230,494 @@ Maya pushed her handoff (726bf36). DCS4 now updates straight from GitHub, with n
  "timeout": 90000
 }
 ```
+
+<details><summary>Tool result</summary>
+
+```
+Status    : Running
+StartType : Automatic
+
+
+
+Note5
+ADMIN$,C,C$,IPC$,Users
+False
+[33;1mWARNING: TCP connect to (192.168.1.100 : 22) failed[0m
+False
+```
+
+</details>
+
+**Tool: PowerShell**
+
+```
+{
+ "command": "Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.IPAddress -like '192.168.*' } | Select-Object InterfaceAlias,IPAddress | Format-Table -AutoSize; Get-NetConnectionProfile | Select-Object InterfaceAlias,NetworkCategory | Format-Table -AutoSize; Get-NetFirewallRule -Name *ssh* -ErrorAction SilentlyContinue | Select-Object Name,Enabled,Profile,Direction | Format-Table -AutoSize; Test-Path \"$env:ProgramData\\ssh\\administrators_authorized_keys\"",
+ "description": "Check Note5 IPs, network profile, ssh firewall rule",
+ "timeout": 60000
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+InterfaceAlias IPAddress
+-------------- ---------
+Wi-Fi          192.168.1.68
+
+
+InterfaceAlias NetworkCategory
+-------------- ---------------
+Wi-Fi                   Public
+
+True
+```
+
+</details>
+
+**Tool: Bash**
+
+```
+{
+ "command": "timeout 60 ssh dcs4 \"Test-NetConnection 192.168.1.68 -Port 22 -InformationLevel Quiet; Test-Path C:\\Users\\Wolf\\.ssh\\id_ed25519.pub; Test-Path C:\\Users\\Wolf\\.ssh\\id_rsa.pub\" 2>&1 | tr -d '\\033' | tail -4; findstr /c:\"Wolf@\" \"C:/ProgramData/ssh/administrators_authorized_keys\" 2>/dev/null | cut -c1-20 | head -3; wc -l < \"C:/ProgramData/ssh/administrators_authorized_keys\" 2>/dev/null",
+ "description": "Test DCS4 to Note5 port 22 on the real IP and check keys",
+ "timeout": 90000
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+[33;1mWARNING: TCP connect to (192.168.1.68 : 22) failed[0m
+False
+True
+False
+1
+```
+
+</details>
+
+**Tool: Bash**
+
+```
+{
+ "command": "sed -n '/## Scope/,/## Decided/p' .planning/prompts/gpu-Gaia-brief.md; ls .planning/prompts/*brief.md .planning/handoff/",
+ "description": "Read Gaia's scope/plans, list briefs and handoffs"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+- write outside `## Scope`
+- push, deploy, send or share anything
+- `git reset`, `git add -A`, or a bare `git commit` (always `git commit -m "..." -- <paths>`)
+
+## Scope
+
+- `kas/gpu_queue.py` (new: lock + idle gate + batch loop over transcribe, diarize, describe, embed; calls lessons.py, register.py, describe_course.py, embed.py)
+- `kas/diarize.py` (path/args only, to run on DCS4 with GTM's venv-diar)
+- `tests/test_gpu_queue.py`
+- corpus (not git): `C:\KAS-Corpus\learning\media\transcripts\**`, `C:\KAS-Corpus\learning\lessons\**` (lessons outside 362/371), `C:\KAS-Corpus\learning\gpu.lock`, `C:\KAS-Corpus\learning\gpu-*.log`, DCS4 `D:\KAS-Work\**`
+- shared: `C:\KAS-Corpus\learning\kas.db` (register/describe/embed rows; short transactions; on "database is locked", retry after 5 s, up to 12 times)
+- shared: `.planning/handoff/gpu-Gaia.md` (this lane's own file)
+
+## Plans
+
+- 01 gpu_queue.py and the transcribe queue [size: small]: S5-G1 (lock + idle gate + batch loop, tested), S5-G2 (all manifest ok rows transcribed, registered, lesson.md)
+- 02 diarize immersions [size: small]: S5-G3 (turma38 and turma39 diarized, speakers in lesson.md)
+- 03 label + embed the full course [size: small]: S5-G4 (describe_course on all, after step 4 done), S5-G5 (embed all, query works)
+
+## Decided before launch
+.planning/prompts/check-Cora-brief.md
+.planning/prompts/gpu-Gaia-brief.md
+.planning/prompts/label-Lara-brief.md
+.planning/prompts/media-Mila-brief.md
+.planning/prompts/migrate-Maya-brief.md
+.planning/prompts/monitor-Nina-brief.md
+.planning/prompts/store-Dana-brief.md
+.planning/prompts/verify-Vera-brief.md
+
+.planning/handoff/:
+cc-Clara.md
+check-Cora.md
+gpu-Gaia.md
+label-Lara.md
+media-Mila.md
+migrate-Maya.md
+owner-Anny.md
+store-Dana.md
+verify-Vera.md
+```
+
+</details>
+
+**Tool: Bash**
+
+```
+{
+ "command": "python - <<'EOF'\np='.planning/prompts/gpu-Gaia-brief.md'; s=open(p,encoding='utf-8').read()\ns=s.replace(\"- `tests/test_gpu_queue.py`\\n\",\"- `tests/test_gpu_queue.py`\\n- `kas/note5_bridge.ps1` (new, plan 04)\\n- DCS4 (not git, plan 04): `C:\\\\KAS-Corpus\\\\learning\\\\note5\\\\**` (mirror and control folder)\\n\",1)\ns=s.replace(\"- 03 label + embed the full course [size: small]: S5-G4 (describe_course on all, after step 4 done), S5-G5 (embed all, query works)\\n\",\n\"- 03 label + embed the full course [size: small]: S5-G4 (describe_course on all, after step 4 done), S5-G5 (embed all, query works)\\n- 04 Note5 bridge + end-of-run chain [size: small]: S5-G6 (bridge mirrors status to DCS4 every 2 min and applies a STOP file from DCS4), S5-G7 (after the last batch the queue runs the end chain and writes END.json)\\n\",1)\ns=s.replace(\"## Decided before launch\\n\",r\"\"\"## Decided before launch\n\n- Plan 04 (user, 2026-11-30: \"close/migrate all terminal KAS sessions to DCS4\"; the queue and kas.db stay on Note5 until step 5's audit). DCS4 can't reach Note5: port 22 is closed by Note5's firewall (Public Wi-Fi profile) and SMB is closed too. So Note5 pushes, and DCS4 only reads:\n  - `kas/note5_bridge.ps1`, started detached with Start-Process on Note5. Every 120 s it copies these to DCS4 `C:\\KAS-Corpus\\learning\\note5\\` over `scp dcs4:`: `gpu-queue.log` (the last 500 lines), `gpu_queue.py --status` output (as status.txt), gpu.lock, `Get-Date`, the queue
+… [1365 chars truncated]
+```
+
+<details><summary>Tool result</summary>
+
+```
+<stdin>:2: SyntaxWarning: invalid escape sequence '\K'
+BRIEF-LINT OK scope=`kas/gpu_queue.py` (new: lock + idle gat
+```
+
+</details>
+
+**Tool: Bash**
+
+```
+{
+ "command": "git commit -q -m \"docs: gpu-Gaia brief plan 04 - Note5 bridge to DCS4 + end-of-run chain (team moves to DCS4)\" -m \"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" -- .planning/prompts/gpu-Gaia-brief.md && git pull --rebase --autostash -q && git push -q && git log --oneline -1",
+ "description": "Commit and push Gaia's brief update",
+ "timeout": 90000
+}
+```
+
+**Tool: SendMessage**
+
+```
+{
+ "to": "KAS-gpu-Gaia",
+ "summary": "Gaia: GO plan 04 bridge + end chain, then handoff",
+ "message": "GO plan 04: the KAS team moves to DCS4, but your queue and kas.db stay on Note5 until step 5's audit. Your brief has plan 04, pushed just now; read its new Decided lines.\nDCS4 can't reach Note5 (port 22 and SMB are closed by Note5's firewall), so you build:\n(1) `kas/note5_bridge.ps1`, detached on Note5. Every 120 s it pushes the status (log tail, --status, the lock, PID alive, time, C: free) to DCS4 `C:\\KAS-Corpus\\learning\\note5\\`. If DCS4 `note5\\control\\STOP` exists, it creates the local gpu-queue.STOP.\n(2) The end chain in gpu_queue.py: verify --all for the unchecked facts → guard-only --all → re-embed → counts --strict → cite --n 10 → the query --check rerun → END.json → exit.\nTest both, commit, push, start the bridge, and pick up the end chain at your next restart between batches. Don't stop the queue mid-batch.\nThen write your handoff for the move: queue PID, gpu.lock, log paths (Note5 and the DCS4 mirror), how to stop it from DCS4, the end chain, unverified_facts, and the pending \"keep\"/\"14b\" decision (default keep; \"14b\" means switching check_model at a restart between batches). Push it and reply with the hashes and the time the first mirror reached DCS4.",
+ "type": "message",
+ "recipient": "KAS-gpu-Gaia",
+ "recipient_kind": "name",
+ "content": "GO plan 04: the KAS team moves to DCS4, but your …"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+Created autostash: eb710c6
+Applied autostash.
+d01277a docs: gpu-Gaia brief plan 04 - Note5 bridge to DCS4 + end-of-run chain (team moves to DCS4)
+```
+
+</details>
+
+<details><summary>Tool result</summary>
+
+```
+{"success":true,"message":"“Gaia: GO plan 04 bridge + end chain, then handoff” → KAS-gpu-Gaia (another Claude session on this machine; it is also connected via Remote Control; in that session's inbox, not yet read by its Claude — a [Cross-session delivery notice] follows if that session holds it (usually a different permission mode) or refuses it)","msg_id":"61d11c82-1da3-48de-8071-0157cbddf85f"}
+```
+
+</details>
+
+**Tool: SendMessage**
+
+```
+{
+ "to": "KAS-migrate-Maya",
+ "summary": "Maya: write move handoff incl. switchover checklist",
+ "message": "The KAS team moves to DCS4 (the user's words: \"close/migrate all terminal KAS sessions to DCS4\"). Before your session closes, update `.planning/handoff/migrate-Maya.md` and push it. Put in it a \"Switchover checklist (plan 03)\" for when step 5's END.json is green.\nThe constraint: DCS4 can't reach Note5, so Note5 must push kas.db and the final sync.\nSteps, each with its check:\n- the queue has exited\n- copy kas.db and run PRAGMA integrity_check on DCS4\n- final robocopy of the corpus folders + migrate-counts 7/7\n- a hash check on kas.db\n- pytest on DCS4 with all tests passing, including the 2 kas.db ones\n- the queue runs on DCS4 with Ollama on localhost\n- a query wrapper for Note5\n- PLAN/CLAUDE docs\n- cleanup decisions for the user: D:\\KAS-Work, C:\\KAS-Corpus\\code, C:\\KAS\nAlso note that the Note5 side needs a one-shot script, run on Note5 by the user or the bridge.\nReply with the hash.",
+ "type": "message",
+ "recipient": "KAS-migrate-Maya",
+ "recipient_kind": "name",
+ "content": "The KAS team moves to DCS4 (the user's words: \"cl…"
+}
+```
+
+**Tool: SendMessage**
+
+```
+{
+ "to": "KAS-monitor-Nina",
+ "summary": "Nina: write handoff for the move to DCS4",
+ "message": "The KAS team moves to DCS4 (the user's words). Please create `.planning/handoff/monitor-Nina.md` (Status, Done, Next, Blockers, Evidence). Include:\n- how your wakeup loop works, including the usage-check.js command and the 15-min interval;\n- the last level;\n- the KAS session names to notify;\n- that usage is per account, so watching from DCS4 is equivalent.\nCommit and push it, then reply with the hash. Your watch keeps running until your session closes.",
+ "type": "message",
+ "recipient": "KAS-monitor-Nina",
+ "recipient_kind": "name",
+ "content": "The KAS team moves to DCS4 (the user's words). Pl…"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+{"success":true,"message":"“Maya: write move handoff incl. switchover checklist” → KAS-migrate-Maya (another Claude session on this machine; it is also connected via Remote Control; in that session's inbox, not yet read by its Claude — a [Cross-session delivery notice] follows if that session holds it (usually a different permission mode) or refuses it)","msg_id":"82fc9ca4-fbd7-4009-bea0-c117b106eef8"}
+```
+
+</details>
+
+<details><summary>Tool result</summary>
+
+```
+{"success":true,"message":"“Nina: write handoff for the move to DCS4” → KAS-monitor-Nina (another Claude session on this machine; it is also connected via Remote Control; in that session's inbox, not yet read by its Claude — a [Cross-session delivery notice] follows if that session holds it (usually a different permission mode) or refuses it)","msg_id":"60b632ec-7737-46d1-b22a-14c0b63d1c00"}
+```
+
+</details>
+
+## 🤖 Claude — 2026-11-30 17:19
+
+Now my own supervisor handoff.
+
+**Tool: Bash**
+
+```
+{
+ "command": "cat ~/.claude/templates/handoff.md | head -30; date '+%Y-%m-%d %H:%M'",
+ "description": "Read the handoff template and current time"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+# Handoff: <code>-<Name>
+
+<!-- .planning/handoff/<code>-<Name>.md, one per lane, rewritten in place (it is state, not history; no
+     Document versions table). The lane writes it; supervisor, monitor and a resumed session read it.
+     Keep it under ~40 lines. Times local, YYYY-MM-DD HH:MM. -->
+
+Updated: <YYYY-MM-DD HH:MM> · state: running | paused | blocked | done · last commit: <sha> <subject>
+Brief: `.planning/prompts/<code>-<Name>-brief.md`
+
+## Progress
+
+- [x] <plan or step> (<sha>)
+- [ ] <plan or step>
+
+## Next
+
+1. <the exact next step: file, command, item ID>
+
+## Blockers
+
+<!-- Each with who must act and what they must do. "none" when clear. -->
+- none
+
+## Notes for the next session
+
+<!-- Facts the next context needs and cannot get cheaply from git: a reusable helper, a dead end tried,
+     a command that must run first. Not a diary. -->
+- <fact>
+2026-11-30 17:19
+```
+
+</details>
+
+**Tool: Write**
+
+```
+{
+ "file_path": "C:\\Projects\\KAS-Knowledge-Assimilation\\.planning\\handoff\\supervisor-Sofia.md",
+ "content": "# Handoff: supervisor-Sofia\n\nUpdated: 2026-11-30 17:19 · state: running (moving to DCS4) · last commit: d01277a docs: gpu-Gaia brief plan 04\nBrief: `.planning/prompts/step5-supervisor.md` (board `.planning/prompts/SUPERVISOR-STATUS.md`, log `.planning/prompts/supervisor-Sofia-log.md`)\n\n## Progress\n\n- [x] PLAN steps 1–4 done (PLAN.md Status column)\n- [x] Step 5: fetch 282/282, media 282/282, transcribe 282/282, diarize done\n- [ ] Step 5 GPU 03: describe 14b + check 32b + guard + embed. Queue on **Note5**, PID 25152, `C:\\KAS-Corpus\\learning\\gpu-queue.log`, lock `gpu.lock`. About 4 min per lesson, ~210 lessons left at 17:15, so the GPU should finish 12-01 07:00–09:00\n- [ ] End chain (Gaia plan 04): verify --all for unchecked facts → guard-only --all → re-embed → counts --strict → cite --n 10 → query --check. It writes `C:\\KAS-Corpus\\learning\\END.json`\n- [ ] Final audit: review END.json and the 10 citations, then run the tester (S5 items + S4B-03), then set PLAN step 5 `done <date> <sha>`\n- [x] DCS4 prep (migrate-Maya plans 01–02, 0ee4407 / 52c9179): code at `D:\\Projects\\KAS-Knowledge-Assimilation` (.venv), corpus copy at `C:\\KAS-Corpus\\learning` 7/7, SECRETS per host\n- [ ] Switchover (Maya plan 03, checklist in `.planning/handoff/migrate-Maya.md`): after the audit\n\n## Next\n\n1. Watch from DCS4: read `C:\\KAS-Corpus\\learning\\note5\\` (statu
+… [1829 chars truncated]
+```
+
+<details><summary>Tool result</summary>
+
+```
+File created successfully at: C:\Projects\KAS-Knowledge-Assimilation\.planning\handoff\supervisor-Sofia.md (file state is current in your context — no need to Read it back)
+```
+
+</details>
+
+**Tool: Bash**
+
+```
+{
+ "command": "printf -- '- %s Team move to DCS4 (user). DCS4 cannot reach Note5 (22/445 closed by Note5 firewall, Public Wi-Fi, IP .68). Gaia plan 04: note5_bridge.ps1 pushes status to DCS4 every 2 min + STOP control; end chain -> END.json. Handoffs asked from Gaia, Maya, Nina; mine written.\\n' \"$(date '+%Y-%m-%d %H:%M')\" >> .planning/prompts/supervisor-Sofia-log.md && git add .planning/handoff/supervisor-Sofia.md && git commit -q -m \"docs: handoff supervisor-Sofia (move to DCS4)\" -m \"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" -- .planning/handoff/supervisor-Sofia.md .planning/prompts/supervisor-Sofia-log.md && git pull --rebase --autostash -q && git push -q && git log --oneline -1",
+ "description": "Log, commit and push my handoff",
+ "timeout": 90000
+}
+```
+
+<details><summary>Tool result (error)</summary>
+
+```
+Exit code 128
+fatal: Cannot rebase onto multiple branches.
+```
+
+</details>
+
+**Tool: Bash**
+
+```
+{
+ "command": "git log --oneline -1; git status -sb | head -3; git pull --rebase --autostash origin main 2>&1 | tail -2; git push origin main 2>&1 | tail -1; git log --oneline -1; git status -sb | head -1",
+ "description": "Retry pull --rebase on origin main and push",
+ "timeout": 90000
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+bf5ef77 docs(migrate): migrate-Maya handoff - switchover checklist (plan 03)
+## main...origin/main [ahead 3]
+ M data/sessions/wolf/.manifest.json
+ M data/sessions/wolf/00-README.md
+$ git reset --hard
+to recover.
+Everything up-to-date
+d8f24ab wip: auto-sync NOTE5 2026-11-30T17:20:02
+## main...origin/main
+```
+
+</details>
+
+**Tool: Bash**
+
+```
+{
+ "command": "git log --oneline -6; git stash list | head -3; git status --short | head -5; git log --oneline --all -- .planning/handoff/supervisor-Sofia.md | head -2",
+ "description": "Check commit history and stash after the rebase"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+d8f24ab wip: auto-sync NOTE5 2026-11-30T17:20:02
+bf5ef77 docs(migrate): migrate-Maya handoff - switchover checklist (plan 03)
+2c372dc docs: handoff supervisor-Sofia (move to DCS4)
+e412284 docs: handoff monitor-Nina - wakeup-loop usage watch, move to DCS4
+d01277a docs: gpu-Gaia brief plan 04 - Note5 bridge to DCS4 + end-of-run chain (team moves to DCS4)
+7c20166 docs: handoff owner-Anny - before the move to DCS4
+2c372dc docs: handoff supervisor-Sofia (move to DCS4)
+```
+
+</details>
+
+## 🤖 Claude — 2026-11-30 17:20
+
+My handoff is pushed (2c372dc), and so are the owner's, Nina's and Maya's, including Maya's switchover checklist. I'm waiting for Gaia to build the Note5 bridge and write her handoff. Then I'll send "KAS ready to move" to the owner.
+
+## 🤖 Claude — 2026-11-30 17:20
+
+Nina's handoff is pushed (e412284), and main is in sync with GitHub. Usage is fine (5-hour 22%, weekly 46%). Gaia is the only one left before "KAS ready to move".
+
+**Tool: Bash**
+
+```
+{
+ "command": "printf -- '- %s Maya checklist bf5ef77 (9 steps; steps 1-4 in kas-switchover-note5.ps1 run on Note5). Note: step 6 needs a local mode in gpu_queue/verify_facts/lessons (hard-wired to the tunnels + \\\\\\\\DCS4\\\\D$ share); build it after step 5, not mid-run (Gaia restarts would load it). Maya closing.\\n' \"$(date '+%Y-%m-%d %H:%M')\" >> .planning/prompts/supervisor-Sofia-log.md",
+ "description": "Log Maya's checklist and the local-mode note"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+(Bash completed with no output)
+```
+
+</details>
+
+## 🤖 Claude — 2026-11-30 17:20
+
+Maya's switchover checklist is pushed (bf5ef77), and her lane is closing.
+
+- **Checklist:** 9 steps, each with a check. The first 4 (stop the queue, copy `kas.db` and check it, final copy plus counts, hash match) go into one script run on Note5, by you or the bridge.
+- **Catch:** the queue code is wired to reach DCS4 over ssh connections and a network share, so it needs a local mode before it can run on DCS4 itself. I'll schedule that change after step 5. Doing it now is risky, because Gaia's restarts between batches would load the new code.
+
+Gaia is the only lane still to finish before "KAS ready to move".
+
+**Tool: Bash**
+
+```
+{
+ "command": "date '+%H:%M'; cat /c/KAS-Corpus/learning/gpu.lock; echo; grep -E \"GPU (START|END)|BATCH|RESTART\" /c/KAS-Corpus/learning/gpu-queue.log | tail -5 | cut -c1-150; powershell -NoProfile -c \"if (Get-Process -Id 25152 -ErrorAction SilentlyContinue) {'25152 alive'} else {'25152 gone'}; '{0:N0} GB free' -f ((Get-PSDrive C).Free/1GB)\"; git log --oneline -4; ls /c/KAS-Corpus/learning/note5-bridge.log 2>/dev/null",
+ "description": "Check queue, lock, disk and recent commits"
+}
+```
+
+<details><summary>Tool result (error)</summary>
+
+```
+Exit code 2
+17:22
+{"lane": "gpu-Gaia", "pid": 25152, "started": "2026-11-30T16:29:20-0300"}
+2026-11-30 16:29:06 GPU START embed-redo embed.py --course --modules 361,363 --keep-alive 5m lock=gpu-Gaia pid=25152
+2026-11-30 16:29:15 GPU END embed-redo exit 0 in 9s: embedded 42, failed 0
+2026-11-30 16:29:21 GPU START describe describe_course.py --modules 361,363,364,365,366,367,368,369,370,413,414,415,416,417,418,419,421,422,423,424,42
+2026-11-30 16:33:54 GPU END describe exit 0 in 273s: described 9, failed 1, dropped_t=0 dropped_quote=23
+2026-11-30 16:33:54 GPU START verify 18 described lessons of modules [361, 363, 364, 365, 366, 367, 368, 369, 370, 413, 414, 415, 416, 417, 418, 419, 
+25152 alive
+88 GB free
+d8f24ab wip: auto-sync NOTE5 2026-11-30T17:20:02
+bf5ef77 docs(migrate): migrate-Maya handoff - switchover checklist (plan 03)
+2c372dc docs: handoff supervisor-Sofia (move to DCS4)
+e412284 docs: handoff monitor-Nina - wakeup-loop usage watch, move to DCS4
+```
+
+</details>
+
+**Tool: Bash**
+
+```
+{
+ "command": "ls -t /c/KAS-Corpus/learning/verify*.log | head -2; tail -3 \"$(ls -t /c/KAS-Corpus/learning/verify*.log | head -1)\" | cut -c1-160; timeout 20 ssh dcs4 \"nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader\" 2>&1",
+ "description": "Check verify progress and DCS4 GPU load",
+ "timeout": 40000
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+/c/KAS-Corpus/learning/verify-run.log
+/c/KAS-Corpus/learning/verify-out4.log
+2026-11-30 17:15:12 item:79 verified=30 kept=29 dropped=1 unverified=0
+2026-11-30 17:19:22 item:82 verified=13 kept=12 dropped=1 unverified=0
+2026-11-30 17:21:58 item:85 verified=8 kept=8 dropped=0 unverified=0
+21 %, 22968 MiB
+```
+
+</details>
+
+**Tool: Bash**
+
+```
+{
+ "command": "python - <<'EOF'\nimport re\np='.planning/prompts/SUPERVISOR-STATUS.md'; s=open(p,encoding='utf-8').read()\ns=re.sub(r\"updated 2026-11-30 [^·]*·\",\"updated 2026-11-30 17:23 (Note5 clock) ·\",s,count=1)\nrow=[l for l in s.splitlines() if l.startswith(\"| gpu-Gaia\")][0]\ns=s.replace(row,\"| gpu-Gaia (step 5 GPU queue) · KAS-gpu-Gaia | queue PID 25152 alive (055b302 + e1bb051) · batch 2 verify (18 lessons) since 16:33, last lesson item:85 at 17:21, ~3–4 min per lesson · plan 04 (Note5 bridge to DCS4 + end chain → END.json) GO, waiting for her reply | 17:22 | all verified, described, embedded; END.json green |\")\ns=s.replace(\"lane idle until the switchover | 17:05 | done; plan 03 = switchover after step 5 |\",\"switchover checklist pushed bf5ef77 (step 6 needs a local mode in the queue code, after step 5) · session closing for the move | 17:20 | done; plan 03 = switchover after step 5 |\")\nopen(p,'w',encoding='utf-8').write(s)\nEOF\nprintf -- '- %s check: 25152 alive, lock gpu-Gaia, batch 2 verify progressing (item:85 17:21, ~3-4 min/lesson), DCS4 GPU 21%% 23 GB, Note5 C: 88 GB. Maya plan 01 counts verified by script (no tester: memory tight). Waiting for Gaia plan 04.\\n' \"$(date '+%Y-%m-%d %H:%M')\" >> .planning/prompts/supervisor-Sofia-log.md",
+ "description": "Update board and log for this check"
+}
+```
+
+**Tool: ScheduleWakeup**
+
+```
+{
+ "delaySeconds": 1500,
+ "noop": false,
+ "prompt": "KAS supervisor check: read the time with `date`. Check that queue PID 25152 is alive (or its successor), check gpu.lock and the gpu-queue.log batch lines, and check whether Gaia's plan 04 (note5_bridge.ps1 + end chain) is committed and the bridge mirror exists on DCS4 C:\\KAS-Corpus\\learning\\note5. When Gaia's handoff is pushed, send KAS-owner-Anny \"KAS ready to move\" with the hash and the watch method. Update the board and log with real times.",
+ "reason": "Waiting on Gaia's bridge before the move; check at ~17:48"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+(Bash completed with no output)
+```
+
+</details>
+
+<details><summary>Tool result</summary>
+
+```
+Next wakeup scheduled for 17:48:00 (in 1538s). If you owe the user a status update this tick, write it now as ordinary response text; then end the turn — the harness re-invokes you when the wakeup fires or a task-notification arrives.
+```
+
+</details>
+
+## 🤖 Claude — 2026-11-30 17:22
+
+At 17:22, step 5's queue is running normally on Note5, about 3–4 min per lesson.
+- **Batch 2:** it's checking facts for 18 lessons. The last one finished at 17:21, and the DCS4 GPU is in use.
+- **Note5 disk:** 88 GB free.
+- **Maya's DCS4 prep:** I checked her file counts with a script, all 7 folders matching, and skipped a separate tester run because Note5 is short on memory.
+- **Still waiting on Gaia:** the Note5 bridge, the end-of-run steps and her handoff. Once her handoff is pushed, I'll send "KAS ready to move".
+
+Next check is at 17:48.
