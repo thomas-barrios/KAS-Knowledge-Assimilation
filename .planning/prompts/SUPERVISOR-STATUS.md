@@ -1,6 +1,6 @@
-# Run status: KAS steps 2–5 · updated 2026-11-29 21:36 · supervisor KAS-supervisor-Sofia
+# Run status: KAS steps 2–5 · updated 2026-11-29 22:23 · supervisor KAS-supervisor-Sofia
 State: ⚠ DCS4 unreachable since about 21:18 (ping OK, ssh/SMB time out): all GPU + DCS4 work waits · Note5 media continues
-Last: video copy done 19:55 (282/282) · manifest 182 · transcribed 181 · described 11 · media slow (bonus masterclasses are 2–3 h each) · 0 deletes · Note5 free 95 GB · 7d 37 %
+Last: DCS4 down since about 21:18 · manifest 192 · transcribed 182 (waits for DCS4) · described 11 · videos on DCS4 282/282, Note5 hashes 282/282 · 0 deletes · Note5 free 95 GB · 7d 37 %
 Budget: step 5: 3 of 24 pts spent (7d 34 → 37 %). run-watch shows each lane the account-wide delta, so the 3-pt lanes (Mila) show 'budget reached'; that's a measurement artifact, not a stop
 
 | Lane / job | State | Heartbeat | Done when |

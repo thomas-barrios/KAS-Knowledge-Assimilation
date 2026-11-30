@@ -293,8 +293,8 @@
   ],
   "title": "KAS-supervisor-Sofia",
   "start": "2026-11-29T13:00:13.967Z",
-  "summary": "Dana has hashed all 282 videos on the Note5 side, with no errors.",
-  "mtime": 1796001537975.618
+  "summary": "DCS4 has now been unreachable for about an hour, so transcription is stuck at 182 lessons and the other DCS4 jobs are waiting too.",
+  "mtime": 1796001809424.0557
  },
  "b6918713-2dde-470e-82c2-146274169764": {
   "file": "2026-11-29-10-00-36---00-KAS-owner-Anny.md",
@@ -471,7 +471,7 @@
   "title": "KAS-check-Cora",
   "start": "2026-11-29T14:29:20.040Z",
   "summary": "The tester passed this lane 5 of 5 at a9e0abe, and the supervisor's own count matches mine.",
-  "mtime": 1795998555101
+  "mtime": 1796002155112
  },
  "77b1b310-0b13-4aba-860b-69bb111aaaf1": {
   "file": "2026-11-29-11-29-15---00-KAS-gpu-Gaia.md",
@@ -662,7 +662,7 @@
   "title": "KAS-gpu-Gaia",
   "start": "2026-11-29T14:29:15.624Z",
   "summary": "The silent watcher isn't stuck; it only fires on a failure or the queue exiting.",
-  "mtime": 1795998862365.414
+  "mtime": 1796002156171.755
  },
  "fa433e3b-88cd-4132-855b-e80eabda66fd": {
   "file": "2026-11-29-11-29-15---00-KAS-media-Mila.md",
@@ -720,7 +720,7 @@
   "title": "KAS-media-Mila",
   "start": "2026-11-29T14:29:15.988Z",
   "summary": "The media loop is still running and the watcher is fine.",
-  "mtime": 1795998554741
+  "mtime": 1796002154735
  },
  "8e352f09-e1dd-4d81-b5c9-2d51886e25b3": {
   "file": "2026-11-29-14-05-56---00-KAS-verify-Vera.md",
@@ -773,12 +773,19 @@
     "depth": 1,
     "short": "b3j9fyp4k",
     "file": "2026-11-29-14-05-56---21-25-01-task-b3j9fyp4k.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bumwf072t",
+    "depth": 1,
+    "short": "bumwf072t",
+    "file": "2026-11-29-14-05-56---21-55-42-task-bumwf072t.txt"
    }
   ],
   "title": "KAS-verify-Vera",
   "start": "2026-11-29T17:05:56.658Z",
-  "summary": "DCS4 has been unreachable over ssh for about 35 minutes, and Gaia's queue is stuck on it too.",
-  "mtime": 1796000735988
+  "summary": "The 32b run is still alive and retrying every minute, and DCS4 is still unreachable.",
+  "mtime": 1796003825067.02
  },
  "a2315f27-5e92-4d82-abc0-d8f0fff19e6f": {
   "file": "2026-11-29-14-08-47---00-KAS-store-Dana.md",
@@ -824,11 +831,18 @@
     "depth": 1,
     "short": "bsc74bbti",
     "file": "2026-11-29-14-08-47---21-57-29-task-bsc74bbti.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bk72wyzhz",
+    "depth": 1,
+    "short": "bk72wyzhz",
+    "file": "2026-11-29-14-08-47---22-27-42-task-bk72wyzhz.txt"
    }
   ],
   "title": "KAS-store-Dana",
   "start": "2026-11-29T17:08:47.899Z",
-  "summary": "The Note5 hashes are done: 282 of 282, no errors.",
-  "mtime": 1796001514096.1177
+  "summary": "DCS4 is still down: ping half answers, SSH (22) and file sharing (445) both time out.",
+  "mtime": 1796003946430.0635
  }
 }

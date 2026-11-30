@@ -6,7 +6,8 @@ Brief: `.planning/prompts/store-Dana-brief.md` · scope narrowed by KAS-supervis
 ## Progress
 
 - [x] 01 copy: robocopy done 19:55, 282 of 282 files, 0 failed, 199.681 GB (`C:\KAS-Corpus\learning\store-copy.log`)
-- [ ] 01 ST-01 SHA-256 verify 282 of 282 -> `C:\KAS-Corpus\learning\store-verify.csv`
+- [x] 01 Note5 hashes: `C:\KAS-Corpus\learning\store-hash-note5.csv` 282 of 282 (183 manifest, 99 hashed), 0 errors
+- [ ] 01 ST-01 DCS4 hashes (`store_dcs4.py hash` run on DCS4 from `C:\KAS-Corpus\code`) then `store_dcs4.py verify` -> `C:\KAS-Corpus\learning\store-verify.csv`
 - [ ] 01 ST-02 turma38 media on DCS4 (own work root + own manifest file; merge into Note5 manifest only after Mila stops)
 - [ ] 02 cutover: only on KAS-supervisor-Sofia's go. No deletes before that
 
