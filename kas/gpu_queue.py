@@ -18,6 +18,7 @@ import os
 import shutil
 import sqlite3
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -386,6 +387,46 @@ def ensure_tunnel():
     return False
 
 
+KEEP_ALIVE = "30m"  # models stay loaded across pauses (embed CLI flag; verify via VF.KEEP_ALIVE in-process).
+# describe_course.py has no flag (KEEP_ALIVE="5m" inside, label-Lara's file): a 14b unload there costs ~10 s.
+PROBE_S = 30  # an Ollama call through the tunnel must answer /api/ps within this (supervisor 2026-11-30)
+
+
+def tunnel_ok(timeout=PROBE_S):
+    """HTTP probe through the tunnel: a TCP connect succeeds even when the ssh channel is dead (16:00 stall)."""
+    import requests
+    try:
+        return requests.get(f"http://127.0.0.1:{OLLAMA_PORT}/api/ps", timeout=timeout).status_code == 200
+    except Exception:
+        return False
+
+
+def heal_tunnel(probe=None, stop=None, ensure=None):
+    """Probe the tunnel; on failure close ours and open a new one. True if Ollama answers afterwards."""
+    probe, stop, ensure = probe or tunnel_ok, stop or stop_tunnel, ensure or ensure_tunnel
+    if probe():
+        return True
+    log(f"TUNNEL probe failed (no /api/ps answer in {PROBE_S}s): reopening")
+    stop()
+    ok = ensure() and probe()
+    log(f"TUNNEL {'reopened' if ok else 'still dead'}")
+    return ok
+
+
+def tunnel_watchdog(stop_evt, every=60, fails=2, heal=None):
+    """While a verify batch runs: probe every `every` s; after `fails` failed probes in a row reopen the tunnel,
+    so a hung check breaks at once (its group stays unverified) instead of waiting out the 900 s read timeout."""
+    heal, bad = heal or heal_tunnel, 0
+    while not stop_evt.wait(every):
+        if tunnel_ok():
+            bad = 0
+            continue
+        bad += 1
+        if bad >= fails:
+            heal()
+            bad = 0
+
+
 def stop_tunnel():
     global _tunnel
     if _tunnel and _tunnel.poll() is None:
@@ -485,7 +526,7 @@ def reembed_facts(refs, db=None, runner=None):
     log(f"REEMBED dropped {n} facts: embed rows for {' '.join(refs)}; embed --course --modules {mods}")
     if not mods:
         return 1
-    args = ["embed.py", "--course", "--modules", ",".join(map(str, mods)), "--keep-alive", "5m"] + (
+    args = ["embed.py", "--course", "--modules", ",".join(map(str, mods)), "--keep-alive", KEEP_ALIVE] + (
         ["--db", str(db)] if db else [])
     return (runner or run_cli)("embed-redo", args, "gpu-embed.log")
 
@@ -513,13 +554,15 @@ def run_verify(mods=(), db=None, verify=None, reembed=None, refs=None):
     refs = described_refs(mods, db) if refs is None else refs
     if not refs:
         return {"verified": 0, "changed": []}
+    watch = verify is None
     if verify is None:
-        if not ensure_tunnel():
+        if not (ensure_tunnel() and heal_tunnel()):
             return None
         os.environ["OLLAMA_HOST"] = f"http://127.0.0.1:{OLLAMA_PORT}"
         import common
         import verify_facts as VF
         common.OLLAMA = os.environ["OLLAMA_HOST"]
+        VF.KEEP_ALIVE = KEEP_ALIVE  # module constant read at call time by VF.ask (no edit of verify_facts.py)
 
         import inspect
         if "check_model" in inspect.signature(VF.verify_refs).parameters:  # Vera's fix
@@ -532,13 +575,18 @@ def run_verify(mods=(), db=None, verify=None, reembed=None, refs=None):
     log(f"GPU START verify {len(refs)} described lessons of modules {mods} check={CHECK_MODEL} lock={LANE} pid={os.getpid()}")
     t0 = time.time()
     con = sqlite3.connect(db or DB_PATH, timeout=60)
+    stop_evt = threading.Event()
+    if watch:
+        threading.Thread(target=tunnel_watchdog, args=(stop_evt,), daemon=True).start()
     try:
         st = db_retry(lambda: verify(con, refs))
         con.commit()
     finally:
+        stop_evt.set()
         con.close()
     log(f"GPU END verify in {time.time() - t0:.0f}s: verified={st['verified']} kept={st.get('kept')} "
-        f"dropped={st.get('dropped')} unverified={st.get('unverified')} changed={len(st['changed'])}")
+        f"dropped={st.get('dropped')} unverified={st.get('unverified')} changed={len(st['changed'])} "
+        f"unverified_total={unverified_facts(db)}")
     if st["changed"]:
         (reembed or reembed_facts)(st["changed"])
     return st
@@ -546,7 +594,7 @@ def run_verify(mods=(), db=None, verify=None, reembed=None, refs=None):
 
 def run_embed(mods):
     return run_cli("embed", ["embed.py", "--course", "--modules", ",".join(map(str, mods)), "--limit", str(EMBED_N),
-                             "--keep-alive", "5m"], "gpu-embed.log")
+                             "--keep-alive", KEEP_ALIVE], "gpu-embed.log")
 
 
 def registered_stems(db=None):
@@ -557,6 +605,21 @@ def registered_stems(db=None):
     try:
         return {Path(p).stem for (p,) in con.execute(
             "SELECT path FROM items WHERE kind='transcript' AND path LIKE 'transcripts/%.txt'")}
+    finally:
+        con.close()
+
+
+def unverified_facts(db=None, model=DESCRIBE_MODEL):
+    """Facts the 32b check left check=unverified (timeouts, malformed answers), all modules."""
+    db = db or DB_PATH
+    if not Path(db).exists():
+        return 0
+    con = sqlite3.connect(f"file:{db}?mode=ro", uri=True, timeout=30)
+    try:
+        return con.execute("SELECT count(*) FROM describe d, json_tree(d.dossier) j WHERE d.model=? "
+                           "AND j.key='check' AND j.value='unverified'", (model,)).fetchone()[0]
+    except sqlite3.OperationalError:
+        return 0
     finally:
         con.close()
 
@@ -704,6 +767,7 @@ def main():
     print(f"undescribed={sum(d['undesc'] for d in cs['mods'].values())} unembedded="
           f"{sum(d['unemb'] for d in cs['mods'].values())} of {n} lessons outside {sorted(SKIP_MODULES)}"
           f" (step 4 {'done' if step4_done() else 'not done'})")
+    print(f"unverified_facts={unverified_facts()} (check=unverified; for the final verify_facts.py --all pass)")
     print(f"lock={'free' if not h else h.get('lane') + ' pid ' + str(h.get('pid'))}")
 
 

@@ -330,6 +330,50 @@ def test_run_default_no_gate_one_reading_full_gate_after_foreign_load():
     assert not G.GATE  # default restored
 
 
+def test_heal_tunnel_reopens_only_on_failed_probe():
+    calls = []
+    assert G.heal_tunnel(probe=lambda: True, stop=lambda: calls.append("stop"), ensure=lambda: calls.append("up"))
+    assert calls == []
+    seq = iter([False, True])  # dead, then answers after reopen
+    assert G.heal_tunnel(probe=lambda: next(seq), stop=lambda: calls.append("stop"),
+                         ensure=lambda: calls.append("up") or True)
+    assert calls == ["stop", "up"]
+    assert "TUNNEL probe failed" in G.LOG.read_text(encoding="utf-8")
+
+
+def test_tunnel_watchdog_heals_after_two_failed_probes():
+    import threading
+    saved = G.tunnel_ok
+    probes = iter([True, False, True, False, False, True])
+    evt, heals = threading.Event(), []
+
+    def probe(timeout=None):
+        v = next(probes, None)
+        if v is None:
+            evt.set()
+            return True
+        return v
+    try:
+        G.tunnel_ok = probe
+        G.tunnel_watchdog(evt, every=0, fails=2, heal=lambda: heals.append(1))
+    finally:
+        G.tunnel_ok = saved
+    assert heals == [1]  # one failure alone never heals; two in a row do
+
+
+def test_unverified_facts_counts_check_unverified():
+    db = TMP / "uv.db"
+    con = sqlite3.connect(db)
+    con.execute("CREATE TABLE describe (ref TEXT, model TEXT, dossier TEXT)")
+    d1 = {"procedimento": [{"text": "a", "check": "unverified"}, {"text": "b", "check": "supported"}],
+          "prazo": [{"text": "c", "check": "unverified"}]}
+    con.execute("INSERT INTO describe VALUES (?,?,?)", ("item:1", G.DESCRIBE_MODEL, json.dumps(d1)))
+    con.execute("INSERT INTO describe VALUES (?,?,?)", ("item:2", "other", json.dumps(d1)))
+    con.commit()
+    con.close()
+    assert G.unverified_facts(db) == 2
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for t in tests:
