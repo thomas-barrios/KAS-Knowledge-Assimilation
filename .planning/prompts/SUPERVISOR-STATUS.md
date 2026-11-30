@@ -1,6 +1,6 @@
-# Run status: KAS steps 2–5 · updated 2026-11-30 00:15 · supervisor KAS-supervisor-Sofia
+# Run status: KAS steps 2–5 · updated 2026-11-30 00:22 · supervisor KAS-supervisor-Sofia
 State: running unattended · DCS4 back 00:09 · Vera's 32b check on 362/371 running · turma38 media on DCS4 · bonus/outros media on Note5
-Last: video verify 282/282 match (SHA-256 + size) · manifest 206 · transcribed 182 (catches up after Vera) · described 11 · 0 deletes · 7d 38 %
+Last: video verify 282/282 match (SHA-256 + size) · manifest 210 · transcribed 182 (catches up after Vera) · described 11 · 0 deletes · 7d 38 %
 Budget: step 5: 3 of 24 pts spent (7d 34 → 37 %). run-watch shows each lane the account-wide delta, so the 3-pt lanes (Mila) show 'budget reached'; that's a measurement artifact, not a stop
 
 | Lane / job | State | Heartbeat | Done when |
@@ -10,7 +10,7 @@ Budget: step 5: 3 of 24 pts spent (7d 34 → 37 %). run-watch shows each lane th
 | gpu-Gaia (step 5 GPU queue) · KAS-gpu-Gaia | verify stage built 20db95a (32b check after each describe batch) · queue PID 23640 waits for DCS4 (unreachable ≠ idle, e4e2337) and Vera's 32b result · 182 of 183 transcribed | 21:26 | all transcribed, diarized, verified, described, embedded |
 | media-Mila (step 5 media) · KAS-media-Mila | turma39 DONE 17:48 (manifest 166) · loop 11872 on bonus since 17:48, then outros · manifest owner | 17:49 | turma39 + bonus + outros done |
 | check-Cora (step 5 acceptance) · KAS-check-Cora | DONE 5796b46 · tester 5/5 PASS · idle until the final audit | 11:40 | counts --strict exits 0, cite --n 10 |
-| verify-Vera (S4-01 option b) · KAS-verify-Vera | 32b check on 362/371 RUNNING since 00:09 (about 3 min per lesson) | 00:15 | item:22 dropped, ≥ 3 facts per 362 lesson, query still passes |
+| verify-Vera (S4-01 option b) · KAS-verify-Vera | 32b check on 362/371 RUNNING since 00:09: 5 of 11 lessons done, item:22 next | 00:15 | item:22 dropped, ≥ 3 facts per 362 lesson, query still passes |
 | store-Dana (videos → DCS4) · KAS-store-Dana [e7cb8a] | ST-01 DONE: verify 282/282 match · turma38 media running on DCS4 (20 lessons) · cutover waits for Mila to stop · 0 deletes | 00:15 | verify 282/282 ✔, mp4 282 via symlink, Note5 C: ≥ 250 GB |
 | monitor-Nina · KAS-monitor-Nina | usage watch every 15 min (level ok) | 11:51 | until told to stop |
 | tester-Tania (subagent) | Lara: plans 6/6, final 6/7 (S4-06 FAIL → round 2) · Cora 5/5 · next: Lara round 2 re-test | 11:51 | per plan |

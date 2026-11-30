@@ -293,8 +293,8 @@
   ],
   "title": "KAS-supervisor-Sofia",
   "start": "2026-11-29T13:00:13.967Z",
-  "summary": "DCS4 came back at 00:09 after almost 3 hours down.",
-  "mtime": 1796008572485.326
+  "summary": "DCS4 is back and working.",
+  "mtime": 1796008986944.9463
  },
  "b6918713-2dde-470e-82c2-146274169764": {
   "file": "2026-11-29-10-00-36---00-KAS-owner-Anny.md",
@@ -471,7 +471,7 @@
   "title": "KAS-check-Cora",
   "start": "2026-11-29T14:29:20.040Z",
   "summary": "The tester passed this lane 5 of 5 at a9e0abe, and the supervisor's own count matches mine.",
-  "mtime": 1796005755106
+  "mtime": 1796009355107
  },
  "77b1b310-0b13-4aba-860b-69bb111aaaf1": {
   "file": "2026-11-29-11-29-15---00-KAS-gpu-Gaia.md",
@@ -669,7 +669,7 @@
   "title": "KAS-gpu-Gaia",
   "start": "2026-11-29T14:29:15.624Z",
   "summary": "Everything is still waiting, nothing is stuck.",
-  "mtime": 1796007663767.0547
+  "mtime": 1796009354991
  },
  "fa433e3b-88cd-4132-855b-e80eabda66fd": {
   "file": "2026-11-29-11-29-15---00-KAS-media-Mila.md",
@@ -727,7 +727,7 @@
   "title": "KAS-media-Mila",
   "start": "2026-11-29T14:29:15.988Z",
   "summary": "The media loop is still running and the watcher is fine.",
-  "mtime": 1796005754752
+  "mtime": 1796009354752
  },
  "8e352f09-e1dd-4d81-b5c9-2d51886e25b3": {
   "file": "2026-11-29-14-05-56---00-KAS-verify-Vera.md",
@@ -805,8 +805,8 @@
   ],
   "title": "KAS-verify-Vera",
   "start": "2026-11-29T17:05:56.658Z",
-  "summary": "Lesson 1.3 (item:13) kept all 5 facts.",
-  "mtime": 1796008670709.042
+  "summary": "The last lesson (11.5) is still running.",
+  "mtime": 1796009764280.8477
  },
  "a2315f27-5e92-4d82-abc0-d8f0fff19e6f": {
   "file": "2026-11-29-14-08-47---00-KAS-store-Dana.md",
@@ -892,6 +892,6 @@
   "title": "KAS-store-Dana",
   "start": "2026-11-29T17:08:47.899Z",
   "summary": "The supervisor confirmed the verify, and the cutover go isn't given yet.",
-  "mtime": 1796008555750.324
+  "mtime": 1796008811571.7214
  }
 }
