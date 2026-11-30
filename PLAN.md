@@ -45,6 +45,7 @@ Since 2026-11-30 (user: "set DCS4 as our production and have Note5 as interface"
 *   Videos: 282 files, 199.7 GB, on DCS4 `C:\KAS-Corpus\<corpus>\media\videos` (size + SHA-256 verified 282 of 282 in `store-verify.csv`).
 *   Note5 copy: Note5 `C:\KAS-Corpus` (including the videos) stays as it is until the user decides; nothing there is deleted. At the switchover, a final sync plus a count/hash check brings DCS4 up to date.
 *   GPU and CPU stages (media, transcribe, diarize, describe, check, embed): run on DCS4 with `gpu.lock`. Transcribe and diarize use GTM's venv-whisper and venv-diar read-only; Ollama is local. Until the switchover, the queue runs from Note5 over ssh tunnels.
+*   Secrets: `curseduca.json` lives at Note5 `C:\Projects\data\secrets` and is mirrored at DCS4 `D:\Projects\data\secrets` (user, 2026-11-30). `config.SECRETS` picks the folder by host, and `KAS_SECRETS` overrides it. Only the fetch reads it; it is never printed or logged.
 *   Interface (Note5): the query CLI runs on DCS4 over ssh. The fetch stays on Note5, because the Curseduca token is there, and new downloads are copied to DCS4.
 
 ## Open decisions
@@ -55,7 +56,7 @@ None.
 
 | Version | Date (local) | By | What changed |
 | --- | --- | --- | --- |
-| v04 | 2026-11-30 18:20 | Claude (KAS-supervisor-Sofia, on the user's word) | Where things live: DCS4 is the KAS home (code D:\Projects\KAS-Knowledge-Assimilation, corpus C:\KAS-Corpus, choice "a"), Note5 is the interface and keeps its copy; switchover after step 5 |
+| v04 | 2026-11-30 18:20 | Claude (KAS-supervisor-Sofia, on the user's word) | Where things live: DCS4 is the KAS home (code D:\Projects\KAS-Knowledge-Assimilation, corpus C:\KAS-Corpus, choice "a"), Note5 is the interface and keeps its copy; switchover after step 5. Secrets: Note5 C:\Projects\data\secrets, mirrored at DCS4 D:\Projects\data\secrets, chosen per host (52c9179) |
 | v03 | 2026-11-30 14:53 | Claude (KAS-owner-Anny, on the user's word) | plan-lite: Status column on Steps (1-4 done with date + commit, 5 doing) |
 | v02 | 2026-11-29 14:09 | Claude (KAS-supervisor-Sofia) | Where things live: videos on DCS4 with a Note5 symlink (user's decision); media on DCS4's CPU; kas.db stays on Note5. 2026-11-30: videos stay on Note5 after all ("keep videos"), and DCS4 holds a verified copy; no symlink. 2026-11-30 14:35: GPU rule: DCS4 GPU is KAS-only (user: GTM is done), no idle gate, still one job at a time via gpu.lock |
 | v01 | 2026-11-28 | Claude | Earlier history |
