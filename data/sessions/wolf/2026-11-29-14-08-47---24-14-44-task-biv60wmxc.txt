@@ -1,0 +1,22 @@
+19
+4532 ok 5953s frames=215 Onboarding  (19/03/2026)
+4537 ok 9073s frames=145 Imers?o 1 | Viabilidade Financeira do Leil?o Extrajudicial (23/03/2026)
+4543 ok 10978s frames=418 Plant?o tira-d?vidas (24/03/2026)
+4557 ok 10961s frames=376 Monitoria | Viabilidade Financeira - An?lise de Card (26/03/2026)
+4562 ok 9154s frames=340 Imers?o 2 | Viabilidade Jur?dica de Leil?o Extrajudicial (30/03/2026)
+4564 ok 9032s frames=180 MasterClass | Im?veis Populares (31/03/2026)
+4568 ok 8293s frames=268 Monitoria | Viabilidade Jur?dica - An?lise de Card (02/04/2026)
+4570 ok 8496s frames=222 Imers?o 3 | Decis?o Final de Leil?o Extrajudicial (06/04/2026)
+4572 ok 7902s frames=315 Plant?o tira-d?vidas (07/04/2026)
+4576 ok 9993s frames=231 Monitoria | Debate Final - An?lise de Card (09/04/2026)
+4578 ok 10037s frames=76 Imers?o 4 | Viabilidade Financeira - Leil?o Judicial (13/03/2026)
+4580 ok 11781s frames=350 Masterclass | Financiamento (14/04/2026)
+4583 ok 11048s frames=175 Monitoria | Viabilidade Financeira - An?lise de Card (16/04/2026)
+4586 ok 7942s frames=66 Imers?o 5 | Viabilidade Jur?dica - Leil?o Judicial (20/04/2026)
+4589 ok 28747s frames=329 Masterclass | Assessoria em Leil?es de Im?veis (23/04/2026)
+4591 ok 7436s frames=67 Monitoria | Leil?o Judicial - An?lise de Card (23/04/2026)
+4593 ok 9634s frames=205 Imers?o 6 | Decis?o Final - Leil?o Judicial (27/04/2026)
+4595 ok 10511s frames=481 Masterclass | Escala nos Leil?es com Fernando Merli (28/04/2026)
+4601 ok 6911s frames=138 Masterclass | Gerenciamento e Organiza??o de Alta Performance (07/04/2026)
+
+[exited with code 0]

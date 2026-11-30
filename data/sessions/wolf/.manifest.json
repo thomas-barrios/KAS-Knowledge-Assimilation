@@ -289,12 +289,19 @@
     "depth": 1,
     "short": "b0e7qyg3z",
     "file": "2026-11-29-10-00-13---18-22-44-task-b0e7qyg3z.txt"
+   },
+   {
+    "kind": "task",
+    "key": "byfk5hwge",
+    "depth": 1,
+    "short": "byfk5hwge",
+    "file": "2026-11-29-10-00-13---36-58-34-task-byfk5hwge.txt"
    }
   ],
   "title": "KAS-supervisor-Sofia",
   "start": "2026-11-29T13:00:13.967Z",
-  "summary": "DCS4 is back and working.",
-  "mtime": 1796008986944.9463
+  "summary": "API Error: Can't reach the API server — check your internet or DNS (ENOTFOUND)",
+  "mtime": 1796054316175.4558
  },
  "b6918713-2dde-470e-82c2-146274169764": {
   "file": "2026-11-29-10-00-36---00-KAS-owner-Anny.md",
@@ -302,7 +309,7 @@
   "title": "KAS-owner-Anny",
   "start": "2026-11-29T13:00:36.094Z",
   "summary": "The run is well behind the 20:00–21:00 estimate: the full-course labelling hasn't started, and media won't finish until after midnight.",
-  "mtime": 1795997989924.7932
+  "mtime": 1796054288593.913
  },
  "8d054c75-6a0b-4d66-98ea-246e43f9ab2d": {
   "file": "2026-11-29-10-57-55---00-You-are-session-KAS-label-Lara-(lane-label-Lara-of-project-KAS,-C--Projects-KAS-.md",
@@ -455,15 +462,23 @@
   "title": "KAS-label-Lara lane coordination",
   "start": "2026-11-29T14:07:22.492Z",
   "summary": "That was the last of my old monitors expiring; nothing left running.",
-  "mtime": 1796008045584
+  "mtime": 1796051245726
  },
  "0b7dc2a9-bddf-47bb-b621-a48fe8b5008d": {
   "file": "2026-11-29-11-16-25---00-KAS-monitor-Nina.md",
-  "comps": [],
+  "comps": [
+   {
+    "kind": "task",
+    "key": "bcav3hyyw",
+    "depth": 1,
+    "short": "bcav3hyyw",
+    "file": "2026-11-29-11-16-25---11-16-53-task-bcav3hyyw.txt"
+   }
+  ],
   "title": "KAS-monitor-Nina",
   "start": "2026-11-29T14:16:25.883Z",
-  "summary": "The usage watch is still running and the level is still ok (5-hour window 2%, 7-day window 37%), so it had nothing to report and I sent no messages.",
-  "mtime": 1796008588229
+  "summary": "API Error: Can't reach the API server — check your internet or DNS (ENOTFOUND)",
+  "mtime": 1796054248194.5977
  },
  "61e09aa1-d203-4ea2-99fe-b8aea6be1401": {
   "file": "2026-11-29-11-29-20---00-KAS-check-Cora.md",
@@ -471,7 +486,7 @@
   "title": "KAS-check-Cora",
   "start": "2026-11-29T14:29:20.040Z",
   "summary": "The tester passed this lane 5 of 5 at a9e0abe, and the supervisor's own count matches mine.",
-  "mtime": 1796009355107
+  "mtime": 1796052555123
  },
  "77b1b310-0b13-4aba-860b-69bb111aaaf1": {
   "file": "2026-11-29-11-29-15---00-KAS-gpu-Gaia.md",
@@ -653,6 +668,13 @@
    },
    {
     "kind": "task",
+    "key": "bj20elf0n",
+    "depth": 1,
+    "short": "bj20elf0n",
+    "file": "2026-11-29-11-29-15---20-03-35-task-bj20elf0n.txt"
+   },
+   {
+    "kind": "task",
     "key": "bhl9im0al",
     "depth": 1,
     "short": "bhl9im0al",
@@ -668,8 +690,8 @@
   ],
   "title": "KAS-gpu-Gaia",
   "start": "2026-11-29T14:29:15.624Z",
-  "summary": "Everything is still waiting, nothing is stuck.",
-  "mtime": 1796009354991
+  "summary": "DCS4 is back and the queue resumed on its own.",
+  "mtime": 1796054314611.1946
  },
  "fa433e3b-88cd-4132-855b-e80eabda66fd": {
   "file": "2026-11-29-11-29-15---00-KAS-media-Mila.md",
@@ -722,12 +744,19 @@
     "depth": 1,
     "short": "bufovs09m",
     "file": "2026-11-29-11-29-15---15-23-48-task-bufovs09m.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bgi4x8c0r",
+    "depth": 1,
+    "short": "bgi4x8c0r",
+    "file": "2026-11-29-11-29-15---15-24-06-task-bgi4x8c0r.txt"
    }
   ],
   "title": "KAS-media-Mila",
   "start": "2026-11-29T14:29:15.988Z",
-  "summary": "The media loop is still running and the watcher is fine.",
-  "mtime": 1796009354752
+  "summary": "API Error: Can't reach the API server — check your internet or DNS (ENOTFOUND)",
+  "mtime": 1796052554777
  },
  "8e352f09-e1dd-4d81-b5c9-2d51886e25b3": {
   "file": "2026-11-29-14-05-56---00-KAS-verify-Vera.md",
@@ -801,12 +830,19 @@
     "depth": 1,
     "short": "b80pjl1v0",
     "file": "2026-11-29-14-05-56---24-05-42-task-b80pjl1v0.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b3swtj2tx",
+    "depth": 1,
+    "short": "b3swtj2tx",
+    "file": "2026-11-29-14-05-56---24-36-01-task-b3swtj2tx.txt"
    }
   ],
   "title": "KAS-verify-Vera",
   "start": "2026-11-29T17:05:56.658Z",
-  "summary": "The last lesson (11.5) is still running.",
-  "mtime": 1796009764280.8477
+  "summary": "API Error: Can't reach the API server — check your internet or DNS (ENOTFOUND)",
+  "mtime": 1796051136098
  },
  "a2315f27-5e92-4d82-abc0-d8f0fff19e6f": {
   "file": "2026-11-29-14-08-47---00-KAS-store-Dana.md",
@@ -887,11 +923,33 @@
     "depth": 1,
     "short": "bcb0y010w",
     "file": "2026-11-29-14-08-47---24-11-20-task-bcb0y010w.txt"
+   },
+   {
+    "kind": "task",
+    "key": "biv60wmxc",
+    "depth": 1,
+    "short": "biv60wmxc",
+    "file": "2026-11-29-14-08-47---24-14-44-task-biv60wmxc.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bm4q1y7ub",
+    "depth": 1,
+    "short": "bm4q1y7ub",
+    "file": "2026-11-29-14-08-47---24-41-25-task-bm4q1y7ub.txt"
    }
   ],
   "title": "KAS-store-Dana",
   "start": "2026-11-29T17:08:47.899Z",
-  "summary": "The supervisor confirmed the verify, and the cutover go isn't given yet.",
-  "mtime": 1796008811571.7214
+  "summary": "API Error: Can't reach the API server — check your internet or DNS (ENOTFOUND)",
+  "mtime": 1796054238995.1672
+ },
+ "bbd5afa5-8e41-4c4a-8ceb-ead6c6a4b6a8": {
+  "file": "2026-11-30-12-56-59---00-KAS-store-Dana.md",
+  "comps": [],
+  "title": "KAS-store-Dana",
+  "start": "2026-11-30T15:56:59.241Z",
+  "summary": "",
+  "mtime": 1796054237534.3438
  }
 }

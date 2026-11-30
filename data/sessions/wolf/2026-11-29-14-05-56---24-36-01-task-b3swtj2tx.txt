@@ -1,0 +1,11 @@
+2026-11-30 00:39:06 item:31 verified=11 kept=11 dropped=0 unverified=0
+2026-11-30 00:39:06 verified=101 kept=98 dropped=3 unverified=0 changed=item:1,item:25 in 2058s
+2026-11-30 00:39:06 EMBED deleted 33 stale rows of facts:item:1 facts:item:25
+2026-11-30 00:39:14 EMBED exit 0 (log verify-embed.log)
+2026-11-30 00:39:14 LOCK released
+2026-11-30 00:39:14 TUNNEL stopped
+371 item:28 11.2 - Desocupação amigável I: 14 facts {'supported': 14}
+371 item:31 11.5 - Desocupação judicial II: 11 facts {'supported': 11}
+verified=101 kept=98 dropped=3
+
+[exited with code 0]
