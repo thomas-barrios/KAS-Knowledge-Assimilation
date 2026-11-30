@@ -20,6 +20,7 @@ Brief: role file `~/.claude/agents/owner.md` (no project brief; the owner only r
 
 - None. 19:07 switchover DONE (kas.db copied from Note5 by WAS, Maya 96c704c); step 5 GPU queue on DCS4 PID 20060, 242 lessons left, GPU ETA 12-01 ~11:00-12:30, then audit (board a247594). Note5 copy script withdrawn; never ask the user to run it.
 - Optional for the user: Note5 cleanup (stale gpu.lock, gpu-queue.STOP, C:\KAS-Corpus\KAS-final staging); delete C:\KAS on DCS4; close old KAS-owner-Anny on Note5 (ref d1e147).
+- GPU shared with GTM (user rule, KAS GPU 03 first): GTM-board-Anny acked the hold (passed to GTM-Supervisor2-Sofia). WHEN Sofia announces the KAS GPU end, tell GTM-board-Anny at once. CLAUDE.md v02 ("GPU KAS's alone") conflicts; asked the user whether to update it.
 - Dashboard: t14 note/end, t15 moved to 12-01 12:30-14:00, t18 switchover done.
 
 ## Notes for the next session
