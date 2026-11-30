@@ -1,0 +1,13 @@
+2026-11-30 15:27:03 GPU END diarize exit 0 in 637s
+2026-11-30 15:27:12 BATCH diarize done 8/8
+2026-11-30 15:27:18 GPU START diarize 5 lessons 847 min audio lock=gpu-Gaia pid=25152
+2026-11-30 15:34:40 GPU END diarize exit 0 in 442s
+2026-11-30 15:34:46 BATCH diarize done 5/5
+2026-11-30 15:34:53 GPU START diarize 5 lessons 1054 min audio lock=gpu-Gaia pid=25152
+2026-11-30 15:44:14 GPU END diarize exit 0 in 562s
+2026-11-30 15:44:20 BATCH diarize done 5/5
+2026-11-30 15:44:29 GPU START describe-redo describe_course.py --all --refs item:19 --redo --parallel 1 --no-gpu-wait lock=gpu-Gaia pid=25152
+2026-11-30 15:44:53 GPU END describe-redo exit 0 in 24s: described 1, failed 0, dropped_t=0 dropped_quote=0
+2026-11-30 15:44:53 GPU START verify 1 described lessons of modules () check=qwen3:32b lock=gpu-Gaia pid=25152
+
+[killed]

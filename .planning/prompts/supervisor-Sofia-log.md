@@ -115,3 +115,6 @@ Run: step 2 full-course fetch + step 3 Module 01 transcribe, taken over from cc-
 - 2026-11-30 15:05 Forced relayout (user via WAS-owner): queue PID 25152 still alive and holding the lock (transcribe batch from 15:03). Asked Nina to restart her usage watch and Gaia to resume watching the queue (no second queue).
 - 2026-11-30 15:10 Both watches back (Nina 15:08 ok, next 15:23; Gaia watching PID 25152, gap 12-16 s). Confirmed to owner.
 - 2026-11-30 15:18 2nd forced relayout: queue 25152 alive (transcribe done; diarize 8 lessons from 15:16). Nina + Gaia watches back; confirmed to owner.
+- 2026-11-30 15:25 Nina watch killed by memory reaper (Note5 2.7/15.8 GB free, 38 claude procs ~6.2 GB). Told Nina: ScheduleWakeup loop, no bg shell. Asked owner/user: close Dana + Vera (done)? Board Needs the user updated.
+- 2026-11-30 15:52 Nina watch back as wakeup loop (15:50 ok, 7d 43%).
+- 2026-11-30 16:20 User via owner: DCS4 production, Note5 interface. Sent ETA (12-01 ~10:00; 32b ~3.5 min/lesson, describe 20 s) and migration plan a-g; recommend cutover after step 5, prep a-c now on "prep now". Dana/Vera closed by WAS relayout; guard-only pass is mine. First describe batch: 9 ok, 1 failed.

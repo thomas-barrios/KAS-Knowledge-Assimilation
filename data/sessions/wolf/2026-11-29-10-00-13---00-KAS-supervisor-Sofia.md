@@ -2,8 +2,8 @@
 
 - Session: `c60b0f73-eb04-4d34-85bd-68be87174aeb`
 - Start: 2026-11-29T13:00:13.967Z
-- End: 2026-11-30T18:16:57.234Z
-- Summary: Both watches are back after the second forced relayout, and I've confirmed it to the owner.
+- End: 2026-11-30T19:18:24.368Z
+- Summary: Step 5 should finish around 10:00 tomorrow (12-01).
 
 ## Subagents & background tasks
 
@@ -25,6 +25,7 @@
 - ⚙️ [task ba6ofj1w1 (archived)](<2026-11-29-10-00-13---39-08-06-task-ba6ofj1w1.txt>)
 - ⚙️ [task btv4wp10m (archived)](<2026-11-29-10-00-13---39-08-06-task-btv4wp10m.txt>)
 - ⚙️ [task bwba0es9d (archived)](<2026-11-29-10-00-13---39-08-06-task-bwba0es9d.txt>)
+- ⚙️ [task bjt1o66g3 (77 bytes)](<2026-11-29-10-00-13---40-17-37-task-bjt1o66g3.txt>)
 
 ---
 
@@ -10429,3 +10430,297 @@ Both watches are back after the second forced relayout, and I've confirmed it to
 - **Gaia:** she's watching the same queue (process 25152). Transcription is finished, and diarizing 8 lessons started at 15:16.
 
 Every forced relayout stops these watches, though not the GPU queue itself. After any further one, ping me so I can restart them.
+
+**Tool: PowerShell**
+
+```
+{
+ "command": "$os = Get-CimInstance Win32_OperatingSystem; \"Free RAM GB: {0:N1} of {1:N1}\" -f ($os.FreePhysicalMemory/1MB), ($os.TotalVisibleMemorySize/1MB); Get-Process | Sort-Object WorkingSet64 -Descending | Select-Object -First 12 Id, ProcessName, @{n='MB';e={[int]($_.WorkingSet64/1MB)}} | Format-Table -AutoSize; (Get-Process claude -ErrorAction SilentlyContinue | Measure-Object WorkingSet64 -Sum) | ForEach-Object { \"claude procs: {0}, {1:N0} MB\" -f $_.Count, ($_.Sum/1MB) }",
+ "description": "Check Note5 free memory and top processes",
+ "timeout": 60000
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+Free RAM GB: 2,7 of 15,8
+
+   Id ProcessName  MB
+   -- -----------  --
+14268 vmmem       959
+ 3816 MsMpEng     549
+ 9512 claude      515
+16628 Code        514
+15976 node        367
+ 6476 claude      360
+ 4624 claude      335
+23980 claude      330
+23668 claude      327
+26064 claude      319
+17144 claude      281
+ 8320 claude      238
+
+claude procs: 38, 6.214 MB
+```
+
+</details>
+
+**Tool: SendMessage**
+
+```
+{
+ "to": "KAS-monitor-Nina",
+ "summary": "Nina: restart watch via ScheduleWakeup, no bg shell",
+ "message": "Please restart your watch now, using ScheduleWakeup instead of a background shell. Every 900 s, run usage-watch.js once in the foreground, send any notices, then schedule the next wakeup. The memory reaper only kills background shells, so a wakeup loop survives it and costs no memory between checks. Note5 has 2.7 GB of 15.8 GB RAM free, with 38 claude processes using about 6.2 GB. I'm raising that with the owner. Don't change env vars or settings. Reply \"watch back\" with the time of the next check.",
+ "type": "message",
+ "recipient": "KAS-monitor-Nina",
+ "recipient_kind": "name",
+ "content": "Please restart your watch now, using ScheduleWake…"
+}
+```
+
+**Tool: SendMessage**
+
+```
+{
+ "to": "KAS-owner-Anny",
+ "summary": "Owner: Note5 low memory, usage watch hit",
+ "message": "Sofia → owner, for the user (via WAS): Note5 is critically low on memory, which stopped Nina's usage watch. Free RAM is 2.7 of 15.8 GB, and 38 claude processes use about 6.2 GB; that likely includes other projects' sessions and leftovers from the two forced relayouts. The GPU work runs on DCS4 and isn't affected; queue PID 25152 is alive. I've told Nina to restart her watch as a wakeup loop with no background shell, which the reaper doesn't kill.\nDecision for the user: free memory by closing KAS-store-Dana and KAS-verify-Vera, which are both done; I run Vera's final guard-only pass myself. Also close any sessions from other projects that aren't needed. Should I close Dana and Vera? I won't touch other projects' sessions.",
+ "type": "message",
+ "recipient": "KAS-owner-Anny",
+ "recipient_kind": "name",
+ "content": "Sofia → owner, for the user (via WAS): Note5 is c…"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+{"success":true,"message":"“Nina: restart watch via ScheduleWakeup, no bg shell” → KAS-monitor-Nina (another Claude session on this machine; in that session's inbox, not yet read by its Claude — a [Cross-session delivery notice] follows if that session holds it (usually a different permission mode) or refuses it)","msg_id":"072b4704-4333-4618-803d-5111fc320c71"}
+```
+
+</details>
+
+<details><summary>Tool result</summary>
+
+```
+{"success":true,"message":"“Owner: Note5 low memory, usage watch hit” → KAS-owner-Anny (another Claude session on this machine; in that session's inbox, not yet read by its Claude — a [Cross-session delivery notice] follows if that session holds it (usually a different permission mode) or refuses it)","msg_id":"823a7480-f453-43f5-bb5b-8b45fb5aacf0"}
+```
+
+</details>
+
+**Tool: Bash**
+
+```
+{
+ "command": "python - <<'EOF'\np='.planning/prompts/SUPERVISOR-STATUS.md'\ns=open(p,encoding='utf-8').read()\ns=s.replace(\"- Nothing open.\",\"- **Note5 memory low** (15:25): 2.7 of 15.8 GB free, with 38 claude processes using about 6.2 GB. This killed Nina's background watch; she's restarting it as a wakeup loop. Decision: may I close KAS-store-Dana and KAS-verify-Vera? Both are done. Also close unneeded sessions from other projects. GPU work on DCS4 isn't affected.\",1)\nopen(p,'w',encoding='utf-8').write(s)\nEOF\nprintf -- '- 2026-11-30 15:25 Nina watch killed by memory reaper (Note5 2.7/15.8 GB free, 38 claude procs ~6.2 GB). Told Nina: ScheduleWakeup loop, no bg shell. Asked owner/user: close Dana + Vera (done)? Board Needs the user updated.\\n' >> .planning/prompts/supervisor-Sofia-log.md",
+ "description": "Add memory item to board and log"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+(Bash completed with no output)
+```
+
+</details>
+
+## 🤖 Claude — 2026-11-30 15:50
+
+Note5 is nearly out of memory, and that's what stopped Nina's usage watch: 2.7 of 15.8 GB is free, and 38 Claude processes use about 6.2 GB.
+
+The GPU work runs on DCS4 and isn't affected; the queue (process 25152) is still running. I've told Nina to restart her watch as a timed check every 15 min instead of a background process. The memory cleanup closes background processes, but not timed checks.
+
+**Decision for you:** may I close KAS-store-Dana and KAS-verify-Vera? Both lanes are finished, and I'll run Vera's last full-course fact-check pass myself. Closing Claude sessions from other projects you don't need would free the most memory; that's your call, and I won't touch them.
+
+I've asked you through the owner as well, and put it under "Needs the user" on the board.
+
+**Tool: Bash**
+
+```
+{
+ "command": "tail -4 /c/KAS-Corpus/learning/gpu-queue.log; cat /c/KAS-Corpus/learning/gpu.lock; echo; timeout 60 python kas/check_corpus.py counts 2>&1 | tail -2; printf -- '- 2026-11-30 15:52 Nina watch back as wakeup loop (15:50 ok, 7d 43%%).\\n' >> .planning/prompts/supervisor-Sofia-log.md",
+ "description": "Check queue progress and counts",
+ "timeout": 90000
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+2026-11-30 15:50:12 GPU END embed-redo exit 0 in 5s: embedded 1, failed 0
+2026-11-30 15:50:12 REDO item:19 exit 0
+2026-11-30 15:50:19 GATE DCS4 GPU idle 1/1
+2026-11-30 15:50:19 GPU START describe describe_course.py --modules 361,363,364,365,366,367,368,369,370,413,414,415,416,417,418,419,421,422,423,424,425,426,427,429,500,502,503,504,505,506,508,509,510,512,513,514,738,757,935,937,945,946,948,950,952,953,998,1008,1009,1010,1012,1014,1017 --limit 10 --parallel 1 --no-gpu-wait lock=gpu-Gaia pid=25152
+{"lane": "gpu-Gaia", "pid": 25152, "started": "2026-11-30T15:50:18-0300"}
+TOTAL                                        285   282         285 282      282        282        281 282        11       11
+short=11
+```
+
+</details>
+
+**Tool: Bash**
+
+```
+{
+ "command": "python - <<'EOF'\nimport re\np='.planning/prompts/SUPERVISOR-STATUS.md'\ns=open(p,encoding='utf-8').read()\ns=re.sub(r\"updated 2026-11-30 \\d\\d:\\d\\d\",\"updated 2026-11-30 15:52\",s)\ns=re.sub(r\"^Last: .*$\",\"Last: transcribed 282/282 · diarize done · item:19 redo done · describe + 32b check started 15:50 (11 of ~270 done) · videos verified 282/282 · 0 deletes · 7d 43 %\",s,flags=re.M)\nrow=[l for l in s.splitlines() if l.startswith(\"| gpu-Gaia\")][0]\ns=s.replace(row,\"| gpu-Gaia (step 5 GPU queue) · KAS-gpu-Gaia | queue PID 25152 (055b302, no gate) · transcribe + diarize DONE · describing 10 per batch with 14b → 32b check + guard → embed, since 15:50 | 15:50 | all verified, described, embedded |\")\ns=s.replace(\"| Step 5 GPU 01 transcribe | Gaia | 11-29 12:00 | est. 11-30 15:05 | running 266/282 |\",\"| Step 5 GPU 01 transcribe | Gaia | 11-29 12:00 | 11-30 15:16 | done 282/282 |\")\ns=s.replace(\"| Step 5 GPU 02 diarize immersions | Gaia | 11-29 14:06 | est. 11-30 15:30 | 18/37 (turma38 next) |\",\"| Step 5 GPU 02 diarize immersions | Gaia | 11-29 14:06 | 11-30 15:50 | done |\")\ns=s.replace(\"| Gaia | est. 11-30 15:30 | est. 12-01 08:00–10:00 | queued (11 of ~270 done) |\",\"| Gaia | 11-30 15:50 | est. 12-01 08:00–10:00 | running (11 of ~270 done) |\")\ns=s.replace(\"| Usage watch | Nina | 11-29 11:17 | until stopped | running |\",\"| Usage watch | Nina | 11-29 11:17 | until stopped | running (wakeup loop since 15:50) |\")\nopen(p,'w',encoding='utf-8
+… [79 chars truncated]
+```
+
+**Tool: ScheduleWakeup**
+
+```
+{
+ "delaySeconds": 2400,
+ "noop": false,
+ "prompt": "KAS supervisor check (13:25-resume prompt): check lanes with ListAgents and relaunch dead ones with -Only. Run run-watch for gpu-Gaia, check gpu.lock and DCS4 over ssh, run check_corpus.py counts and log the result. Record Gaia's describe+verify minutes per lesson and firm up the ETA. Check the owner's reply on closing Dana/Vera (memory). Update the board and Timeline.",
+ "reason": "First describe+32b batch runs ~40 min; check its timing at 16:32"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+(Bash completed with no output)
+```
+
+</details>
+
+<details><summary>Tool result</summary>
+
+```
+Next wakeup scheduled for 16:31:00 (in 2420s). If you owe the user a status update this tick, write it now as ordinary response text; then end the turn — the harness re-invokes you when the wakeup fires or a task-notification arrives.
+```
+
+</details>
+
+## 🤖 Claude — 2026-11-30 15:50
+
+Nina's usage watch is back as a check every 15 min. At 15:50 usage was fine, with the weekly limit at 43%.
+
+- **Done:** transcription is 282/282, diarizing is done, and the item:19 redo is done.
+- **Now:** the full-course describe plus the 32b check started at 15:50, in batches of 10 lessons.
+- **Missed check:** my 15:37 check didn't run, probably because of the restarts. I've scheduled the next one for 16:31, when the first batch's timing should give a firmer ETA.
+
+**Still waiting on you:** may I close the two finished lanes (Dana and Vera) to free memory on Note5?
+
+**Tool: Bash**
+
+```
+{
+ "command": "cd /c/KAS-Corpus/learning && ls -la kas.db* | awk '{print $5, $9}'; for d in media/audio media/frames media/transcripts lessons raw repo; do echo \"$d $(du -sh $d 2>/dev/null | cut -f1)\"; done; timeout 20 ssh dcs4 \"powershell -NoProfile -c \\\"(Get-PSDrive C).Free/1GB; Test-Path C:\\KAS-Corpus\\code\\\"\" 2>&1; grep -n \"CORPUS\\|KAS_DB\\|OLLAMA\\|11434\" /c/Projects/KAS-Knowledge-Assimilation/kas/config.py | head",
+ "description": "Gather sizes and config facts for the migration plan",
+ "timeout": 120000
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+21716992 kas.db
+32768 kas.db-shm
+74192 kas.db-wal
+media/audio 2.9G
+Command did not complete within its 120s timeout and was moved to the background (ID: bjt1o66g3). Output is being written to: C:\Users\Wolf\AppData\Local\Temp\claude\92e6e7a457ce6491\c60b0f73-eb04-4d34-85bd-68be87174aeb\tasks\bjt1o66g3.output. You will be notified when it completes. It is running now: do not start a second copy while it runs. If it is no longer needed, stop it with TaskStop. To check interim output, use Read on that file path.
+Session cwd remains C:\Projects\KAS-Knowledge-Assimilation; directory changes made by the backgrounded command do not apply to subsequent commands.
+```
+
+</details>
+
+**Tool: TaskStop**
+
+```
+{
+ "task_id": "bjt1o66g3"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+{"message":"Successfully stopped task: bjt1o66g3 (cd /c/KAS-Corpus/learning && ls -la kas.db* | awk '{print $5, $9}'; for d in media/audio media/frames media/transcripts lessons raw repo; do echo \"$d $(du -sh $d 2>/dev/null | cut -f1)\"; done; timeout 20 ssh dcs4 \"powershell -NoProfile -c \\\"(Get-PSDrive C).Free/1GB; Test-Path C:\\KAS-Corpus\\code\\\"\" 2>&1; grep -n \"CORPUS\\|KAS_DB\\|OLLAMA\\|11434\" /c/Projects/KAS-Knowledge-Assimilation/kas/config.py | head)","task_id":"bjt1o66g3","task_type":"local_bash","command":"cd /c/KAS-Corpus/learning && ls -la kas.db* | awk '{print $5, $9}'; for d in media/audio media/frames media/transcripts lessons raw repo; do echo \"$d $(du -sh $d 2>/dev/null | cut -f1)\"; done; timeout 20 ssh dcs4 \"powershell -NoProfile -c \\\"(Get-PSDrive C).Free/1GB; Test-Path C:\\KAS-Corpus\\code\\\"\" 2>&1; grep -n \"CORPUS\\|KAS_DB\\|OLLAMA\\|11434\" /c/Projects/KAS-Knowledge-Assimilation/kas/config.py | head"}
+```
+
+</details>
+
+**Tool: Bash**
+
+```
+{
+ "command": "grep -E \"GPU (START|END)|BATCH\" /c/KAS-Corpus/learning/gpu-queue.log | tail -4; date +%H:%M",
+ "description": "Check describe batch timing"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+2026-11-30 15:50:12 GPU END embed-redo exit 0 in 5s: embedded 1, failed 0
+2026-11-30 15:50:19 GPU START describe describe_course.py --modules 361,363,364,365,366,367,368,369,370,413,414,415,416,417,418,419,421,422,423,424,425,426,427,429,500,502,503,504,505,506,508,509,510,512,513,514,738,757,935,937,945,946,948,950,952,953,998,1008,1009,1010,1012,1014,1017 --limit 10 --parallel 1 --no-gpu-wait lock=gpu-Gaia pid=25152
+2026-11-30 15:53:22 GPU END describe exit 0 in 183s: described 9, failed 1, dropped_t=0 dropped_quote=9
+2026-11-30 15:53:22 GPU START verify 9 described lessons of modules [361, 363, 364, 365, 366, 367, 368, 369, 370, 413, 414, 415, 416, 417, 418, 419, 421, 422, 423, 424, 425, 426, 427, 429, 500, 502, 503, 504, 505, 506, 508, 509, 510, 512, 513, 514, 738, 757, 935, 937, 945, 946, 948, 950, 952, 953, 998, 1008, 1009, 1010, 1012, 1014, 1017] check=qwen3:32b lock=gpu-Gaia pid=25152
+16:17
+```
+
+</details>
+
+**Tool: SendMessage**
+
+```
+{
+ "to": "KAS-owner-Anny",
+ "summary": "Owner: step-5 ETA + DCS4 migration plan",
+ "message": "Sofia → owner, for the user (via WAS). TL;DR: step 5 should finish 12-01 around 10:00. Recommendation: prepare the move to DCS4 now, switch over after step 5. Total effort is about half a day of lane work.\n\n(1) Step 5 ETA. The first full-course batch measured: describe (14b) took 183 s for 10 lessons, about 20 s each; the 32b check takes about 3.5 min per lesson and is the bottleneck. About 260 lessons are left, at about 3.8 min each, so roughly 16.5 h: the GPU finishes around 12-01 08:30–09:30. Then the guard-only pass, a final re-index, the audit (counts --strict, 10 citations) and a tester pass: done around 10:00. One lesson failed to describe in the first batch; I'm watching for a retry.\n\n(2) Moving the KAS home to DCS4, with Note5 as the interface. Each part, with time and risk:\na. Code on DCS4: git clone into C:\\KAS-Corpus\\code, with Python and requirements in a KAS-only venv (GTM's venvs remain read-only). 30 min, low risk.\nb. Corpus files: robocopy raw\\, lessons\\, repo\\ and media\\audio, frames and transcripts, a few GB, about 30–60 min over 1 Gbps. Check: check_corpus.py counts on DCS4 equals Note5. Low risk, since these files no longer change during step 5.\nc. Videos: already on DCS4, verified 282/282 by SHA-256. Just point the config there. 0 min, no risk. The Note5 copies stay until you say otherwise.\nd. kas.db (21 MB): stop the queue, copy, run PRAGMA integ
+… [1754 chars truncated]
+```
+
+**Tool: Bash**
+
+```
+{
+ "command": "python - <<'EOF'\nimport re\np='.planning/prompts/SUPERVISOR-STATUS.md'\ns=open(p,encoding='utf-8').read()\ns=re.sub(r\"updated 2026-11-30 \\d\\d:\\d\\d\",\"updated 2026-11-30 16:20\",s)\ns=re.sub(r\"- \\*\\*Note5 memory low\\*\\*.*?\\n\",\"- **DCS4 as the KAS home** (user: \\\"set DCS4 as our production, Note5 as interface\\\"): plan sent to the owner at 16:20. Recommendation: switch over after step 5 (~12-01 10:00), with prep (code clone, copying the corpus files) possible now. Waiting for \\\"prep now\\\" or \\\"after\\\".\\n- Closed: Dana and Vera (closed by WAS's relayout; I run the guard-only pass myself). Note5 memory was low at 15:25, and Nina's watch is now a wakeup loop.\\n\",s,flags=re.S,count=1)\ns=s.replace(\"| Gaia | 11-30 15:50 | est. 12-01 08:00–10:00 | running (11 of ~270 done) |\",\"| Gaia | 11-30 15:50 | est. 12-01 08:30–09:30 (describe 20 s + 32b check ~3.5 min per lesson) | running |\")\ns=s.replace(\"| Guard-only pass, full course | Vera | after GPU 03 | +10 min | queued |\",\"| Guard-only pass, full course | Sofia (Vera closed) | after GPU 03 | +10 min | queued |\")\ns=s.replace(\"| Step 5 final audit (counts --strict, 10 citations, S4B-03 query rerun) | Sofia + Tania | after all | — | queued |\",\"| Step 5 final audit (counts --strict, 10 citations, S4B-03 query rerun) | Sofia + Tania | ~12-01 09:30 | ~12-01 10:00 | queued |\\n| DCS4 as the KAS home (migration) | new lane | prep now or after step 5 | +~2 h after step 5 | waiting for the 
+… [584 chars truncated]
+```
+
+<details><summary>Tool result</summary>
+
+```
+{"success":true,"message":"“Owner: step-5 ETA + DCS4 migration plan” → KAS-owner-Anny (another Claude session on this machine; it is also connected via Remote Control; in that session's inbox, not yet read by its Claude — a [Cross-session delivery notice] follows if that session holds it (usually a different permission mode) or refuses it)","msg_id":"fd849d2f-1e05-47b8-a946-a02897e9ee65"}
+```
+
+</details>
+
+<details><summary>Tool result</summary>
+
+```
+10:| verify-Vera · KAS-verify-Vera | DONE 9cc79ff · tester 3/4 PASS + S4B-03 blocked (rerun in the final audit) · next: `--guard-only --all` at the end | 13:50 | done |
+12:| store-Dana · KAS-store-Dana | DONE 2d337dc · tester 3/3 (videos kept) | 13:40 | done |
+```
+
+</details>
+
+## 🤖 Claude — 2026-11-30 16:18
+
+Step 5 should finish around 10:00 tomorrow (12-01). I've sent you the DCS4 migration plan through the owner, and I recommend switching over after step 5, with preparation starting now.
+
+**ETA:** describing takes about 20 s per lesson, and the 32b check about 3.5 min per lesson. With about 260 lessons left, the GPU work ends around 08:30–09:30. The full-course fact-check pass, the final audit and the tester pass then bring it to about 10:00. One lesson failed to describe in the first batch; I'll check that it gets retried.
+
+**Migration plan, about half a day of lane work:**
+
+| Part | Time | Risk |
+| --- | --- | --- |
+| a. Code on DCS4 (git clone, KAS-only Python environment) | 30 min | low |
+| b. Copy corpus files (raw, lessons, audio, frames, transcripts) and check the counts match | 30–60 min | low |
+| c. Videos: already on DCS4 and verified, just point the config there | 0 | none |
+| d. `kas.db`: stop the queue, copy, check integrity; DCS4 becomes the only writer and Note5 never opens it directly | 15 min | medium |
+| e. Run the GPU queue on DCS4 itself, which removes the ssh tunnels and copy-back steps; needs a code change and a tester pass | 1–2 h | medium |
+| f. Note5 as the interface: a query command that runs on DCS4 over ssh; the fetch and the Curseduca token stay on Note5 | 30–60 min | low |
+| g. Update PLAN.md and CLAUDE.md | 15 min | low |
+
+**Why switch after step 5:** the running queue writes `kas.db` every few minutes, so moving it now risks two writers or lost rows. The audit should also run on the setup that produced the data, and step 5 ends tomorrow anyway.
+
+**Decision for you:** parts a–c are safe to run tonight, which cuts tomorrow's switchover to about 2 h. Say "prep now" and I'll write a brief for one new lane.
+
+Dana and Vera are already closed, so I'll run the final full-course fact-check pass myself. The board shows the ETA, the migration row and this decision. Next check is at 16:31.

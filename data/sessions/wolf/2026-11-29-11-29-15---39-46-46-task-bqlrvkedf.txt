@@ -1,0 +1,8 @@
+2026-11-30 15:50:08 GPU END verify in 315s: verified=14 kept=14 dropped=0 unverified=0 changed=0
+2026-11-30 15:50:08 REEMBED dropped 0 facts: embed rows for item:19; embed --course --modules [371]
+2026-11-30 15:50:08 GPU START embed-redo embed.py --course --modules 371 --keep-alive 5m lock=gpu-Gaia pid=25152
+2026-11-30 15:50:12 GPU END embed-redo exit 0 in 5s: embedded 1, failed 0
+2026-11-30 15:50:12 REDO item:19 exit 0
+2026-11-30 15:50:19 GPU START describe describe_course.py --modules 361,363,364,365,366,367,368,369,370,413,414,415,416,417,418,419,421,422,423,424,425,426,427,429,500,502,503,504,505,506,508,509,510,512,513,514,738,757,935,937,945,946,948,950,952,953,998,1008,1009,1010,1012,1014,1017 --limit 10 --parallel 1 --no-gpu-wait lock=gpu-Gaia pid=25152
+2026-11-30 15:53:22 GPU END describe exit 0 in 183s: described 9, failed 1, dropped_t=0 dropped_quote=9
+2026-11-30 15:53:22 GPU START verify 9 described lessons of modules [361, 363, 364, 365, 366, 367, 368, 369, 370, 413, 414, 415, 416, 417, 418, 419, 421, 422, 423, 424, 425, 426, 427, 429, 500, 502, 503, 504, 505, 506, 508, 509, 510, 512, 513, 514, 738, 757, 935, 937, 945, 946, 948, 950, 952, 953, 998, 1008, 1009, 1010, 1012, 1014, 1017] check=qwen3:32b lock=gpu-Gaia pid=25152

@@ -1,0 +1,6 @@
+21716992 kas.db
+32768 kas.db-shm
+74192 kas.db-wal
+media/audio 2.9G
+
+[killed]
