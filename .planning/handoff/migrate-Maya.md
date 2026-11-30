@@ -4,6 +4,8 @@
 
 Plan 01 done 2026-11-30 except MG-05's old-clone removal on DCS4 (blocked by the local guard, needs the user). Brief at fe089a9 (code home D:\Projects). Stopped: the switchover is plan 02.
 
+Plan 02 (MG-06) done 2026-11-30 at 52c9179: `SECRETS` = `KAS_SECRETS` if set, else `D:\Projects\data\secrets` on host DCS4, else `C:\Projects\data\secrets` (one line in kas/config.py, socket imported inline to keep the edit to that line). New `tests/test_config.py` (3 tests, paths only). Note5 pytest 52 passed (49 + 3), exit 0; DCS4 50 passed + the same 2 kas.db tests. `(SECRETS / "curseduca.json").exists()`: Note5 True, DCS4 True. DCS4 fast-forwarded by bundle (deleted after).
+
 ## Done
 
 - MG-01 PASS with exception: 2 tests need kas.db, rerun at switchover. Note5 49 passed (exit 0); DCS4 47 passed + 2 failed (`test_gpu_queue.py::test_reembed_facts_changed_fact_gets_new_row`, `::test_verify_stage_after_describe_reembeds_changed`; both read the schema from the live kas.db at tests/test_gpu_queue.py:194, and DCS4 has no kas.db by design). Accepted by KAS-supervisor-Sofia; Gaia switches the test to a fixture schema after step 5.
