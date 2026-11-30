@@ -411,6 +411,11 @@ def main():
     try:
         tun = tunnel()
         common.OLLAMA = f"http://127.0.0.1:{PORT}"
+        import requests
+        have = {m.get("name") for m in requests.get(f"{common.OLLAMA}/api/tags", timeout=30).json().get("models", [])}
+        if (a.check_model or a.model) not in have:  # a missing model would turn every fact "unverified"
+            log(f"ABORT model {a.check_model or a.model} not on DCS4 Ollama (have: {', '.join(sorted(have))})")
+            raise SystemExit(2)
         log(f"START {len(refs)} lessons, describe {a.model}, check {a.check_model or a.model}, parallel {a.parallel}, redo={a.redo}")
         t0 = time.time()
         s = verify_refs(con, refs, a.model, a.parallel, redo=a.redo, check_model=a.check_model)
