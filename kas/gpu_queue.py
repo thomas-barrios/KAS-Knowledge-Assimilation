@@ -639,6 +639,142 @@ def disk_free_gb(path="C:\\"):
     return shutil.disk_usage(path).free / 2**30
 
 
+# ---- end chain (plan 04) ----------------------------------------------------------------------------------------
+END = CORPUS_ROOT / "END.json"
+END_QUERY = "desocupação"
+
+
+def all_described_refs(db=None):
+    """Every registered (non-dup) transcript with a DESCRIBE_MODEL row, all modules (362/371 included)."""
+    con = sqlite3.connect(f"file:{db or DB_PATH}?mode=ro", uri=True, timeout=30)
+    try:
+        return [f"item:{i}" for (i,) in con.execute(
+            "SELECT i.id FROM items i JOIN describe d ON d.ref='item:'||i.id AND d.model=? "
+            "WHERE i.kind='transcript' AND i.dup_of IS NULL ORDER BY i.id", (DESCRIBE_MODEL,))]
+    finally:
+        con.close()
+
+
+def run_capture(name, args):
+    """Run a kas/ CLI with the tunnel's OLLAMA_HOST; its whole output goes to gpu-end-<name>.log (overwritten).
+    Retries on 'database is locked'. Returns (exit code, output)."""
+    import subprocess
+    out = CORPUS_ROOT / f"gpu-end-{name}.log"
+    env = dict(os.environ, OLLAMA_HOST=f"http://127.0.0.1:{OLLAMA_PORT}", PYTHONIOENCODING="utf-8")
+    for i in range(DB_RETRY):
+        p = subprocess.run([sys.executable, str(Path(__file__).with_name(args[0]))] + args[1:], env=env,
+                           capture_output=True, text=True, encoding="utf-8", errors="replace",
+                           cwd=Path(__file__).resolve().parents[1])
+        text = (p.stdout or "") + (p.stderr or "")
+        if p.returncode == 0 or "database is locked" not in text[-3000:]:
+            break
+        log(f"DB locked in end {name}, retry {i + 1}/{DB_RETRY} in {DB_WAIT}s")
+        time.sleep(DB_WAIT)
+    out.write_text(f"# {time.strftime('%Y-%m-%d %H:%M:%S')} {' '.join(args)}\n# exit {p.returncode}\n{text}",
+                   encoding="utf-8")
+    return p.returncode, text
+
+
+def _changed(text):
+    """Refs from verify_facts --guard-only's last line 'guarded=G dropped=D changed=a,b|-'."""
+    for line in reversed(text.strip().splitlines()):
+        if line.startswith("guarded="):
+            v = line.split("changed=", 1)[-1].strip()
+            return [] if v in ("", "-") else v.split(",")
+    return []
+
+
+def run_end(db=None, capture=None, verify=None, reembed=None, end_path=None):
+    """End-of-run chain (gpu-Gaia brief, plan 04). The caller holds gpu.lock. Steps, in order:
+    verify every described lesson with the 32b check (facts with no check yet or check=unverified; supported
+    ones are skipped by verify_refs) -> verify_facts --guard-only --all -> re-embed the facts the guard changed ->
+    check_corpus counts --strict -> check_corpus cite --n 10 -> describe_course query "desocupação" --k 10 --check.
+    Each step's output: gpu-end-<step>.log. Writes END.json {started, ended, ok, steps:[{step, exit, secs, ...}],
+    status} and returns it. A failing step is recorded and the chain goes on (the supervisor reviews END.json)."""
+    if capture is None:
+        capture = run_capture
+        ensure_tunnel()  # query --check and the re-embeds go through it; verify heals it itself
+    end_path = end_path or END
+    t_start = time.strftime("%Y-%m-%d %H:%M:%S")
+    log(f"END chain start lock={LANE} pid={os.getpid()}")
+    steps = []
+
+    def step(name, fn):
+        t0 = time.time()
+        try:
+            rc, extra = fn()
+        except Exception as e:  # noqa: BLE001 - recorded in END.json, the chain goes on
+            rc, extra = 1, {"error": f"{type(e).__name__}: {e}"[:300]}
+        steps.append({"step": name, "exit": rc, "secs": round(time.time() - t0), **extra})
+        log(f"END step {name} exit {rc} in {time.time() - t0:.0f}s {json.dumps(extra, ensure_ascii=False)[:300]}")
+
+    def verify_all():
+        refs = all_described_refs(db)
+        st = run_verify(refs=refs, db=db, verify=verify, reembed=reembed)
+        if st is None:
+            return 1, {"lessons": len(refs), "error": "tunnel/Ollama not reachable"}
+        return 0, {"lessons": len(refs), **{k: st.get(k) for k in ("verified", "kept", "dropped", "unverified")},
+                   "changed": len(st.get("changed") or [])}
+
+    guard_changed = []
+
+    def guard_all():
+        rc, text = capture("guard", ["verify_facts.py", "--guard-only", "--all"] + (["--db", str(db)] if db else []))
+        guard_changed[:] = _changed(text)
+        return rc, {"changed": len(guard_changed), "last": text.strip().splitlines()[-1][:200] if text.strip() else ""}
+
+    def reembed_guard():
+        if not guard_changed:
+            return 0, {"refs": 0}
+        return (reembed or reembed_facts)(guard_changed) or 0, {"refs": len(guard_changed)}
+
+    def cli(name, args):
+        def go():
+            rc, text = capture(name, args)
+            lines = text.strip().splitlines()
+            return rc, {"log": f"gpu-end-{name}.log", "tail": lines[-5:]}
+        return go
+
+    dbarg = ["--db", str(db)] if db else []
+    step("verify_all", verify_all)
+    step("guard_all", guard_all)
+    step("reembed_guard", reembed_guard)
+    step("counts_strict", cli("counts", ["check_corpus.py"] + dbarg + ["counts", "--strict"]))
+    step("cite_10", cli("cite", ["check_corpus.py"] + dbarg + ["cite", "--n", "10"]))
+    step("query_check", cli("query", ["describe_course.py", "query", END_QUERY, "--k", "10", "--check"] + dbarg))
+    try:
+        s = status(db=db)
+        st = {"transcribed": list(s["transcribed"]), "diarized": list(s["diarized"]),
+              "unverified_facts": unverified_facts(db)}
+    except Exception as e:  # noqa: BLE001
+        st = {"error": f"{type(e).__name__}: {e}"[:300]}
+    res = {"started": t_start, "ended": time.strftime("%Y-%m-%d %H:%M:%S"), "lane": LANE, "pid": os.getpid(),
+           "ok": all(x["exit"] == 0 for x in steps), "steps": steps, "status": st}
+    tmp = Path(str(end_path) + ".tmp")
+    tmp.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    os.replace(tmp, end_path)
+    log(f"END chain done ok={res['ok']} -> {end_path}")
+    return res
+
+
+def end_locked():
+    """--end: take the lock (no gate: DCS4's GPU is KAS's alone), run the chain, free the lock."""
+    wait_lock_free()
+    while not acquire():
+        wait_lock_free()
+    try:
+        return 0 if run_end()["ok"] else 1
+    finally:
+        release()
+        stop_tunnel()
+
+
+def end_ready(stages, done=None):
+    """The end chain is due when the queue runs the describe+embed stages, step 4 is done, and END.json isn't
+    written yet (the caller has already found no other job)."""
+    return {"describe", "embed"} <= set(stages) and (done or step4_done)() and not END.exists()
+
+
 STAGES = ("transcribe", "diarize", "describe", "embed")
 
 
@@ -689,7 +825,7 @@ def do_job(stage, payload, failed):
                 log(f"FAIL {stage} module {m}: no progress twice, left for the human")
 
 
-def run(once=False, idle_exit_min=120, stages=STAGES, redo_refs=()):
+def run(once=False, idle_exit_min=120, stages=STAGES, redo_refs=(), end=True):
     failed, empty_since, short = {}, None, not GATE  # --gate: full gate at queue start
     log(f"RUN start pid={os.getpid()} stages={','.join(stages)}")
     try:
@@ -701,6 +837,8 @@ def run(once=False, idle_exit_min=120, stages=STAGES, redo_refs=()):
                 log(f"STOP C: free {gb:.0f} GB < {MIN_FREE_GB} GB")
                 return
             job = next_job(failed, stages)
+            if not job and end and end_ready(stages):
+                job = ("end", None)  # nothing left to describe/embed: run the end chain under the lock, then exit
             if not job:
                 empty_since = empty_since or time.time()
                 if once or time.time() - empty_since > idle_exit_min * 60:
@@ -722,7 +860,10 @@ def run(once=False, idle_exit_min=120, stages=STAGES, redo_refs=()):
                 continue
             try:
                 job = next_job(failed, stages) or job  # the manifest may have grown during the gate
-                if redo_refs and job[0] in ("describe", "embed"):  # transcribe/diarize drained: redo first, once
+                if job[0] == "end" and not redo_refs:
+                    run_end()
+                    return
+                if redo_refs and job[0] in ("describe", "embed", "end"):  # transcribe/diarize drained: redo first, once
                     log(f"REDO {' '.join(redo_refs)} exit {redo_locked(list(redo_refs))}")
                     redo_refs = ()
                 else:
@@ -746,6 +887,8 @@ def main():
     ap.add_argument("--redo", help="comma list of refs to re-describe + re-embed once (e.g. item:19); with --run:"
                     " done at the first describe/embed job, i.e. after transcribe/diarize drained")
     ap.add_argument("--idle-exit", type=int, default=120, help="minutes with no work before --run exits")
+    ap.add_argument("--end", action="store_true", help="run only the end chain now (under the lock), write END.json")
+    ap.add_argument("--no-end", action="store_true", help="--run: exit on no work without the end chain")
     ap.add_argument("--gate", action="store_true", help="GTM idle gate back on (5x60 s; 2x15 s after own batch),"
                     " describe batches sized to ~10 min GPU")
     a = ap.parse_args()
@@ -754,7 +897,9 @@ def main():
         GATE, DESCRIBE_N = True, 2
     redo_refs = tuple(x for x in (a.redo or "").split(",") if x)
     if a.run:
-        return run(a.once, a.idle_exit, tuple(x for x in a.stages.split(",") if x), redo_refs)
+        return run(a.once, a.idle_exit, tuple(x for x in a.stages.split(",") if x), redo_refs, not a.no_end)
+    if a.end:
+        return end_locked()
     if redo_refs:
         return redo(list(redo_refs))
     s = status()

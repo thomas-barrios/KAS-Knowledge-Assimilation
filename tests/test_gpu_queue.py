@@ -11,6 +11,8 @@ import gpu_queue as G  # noqa: E402
 
 TMP = Path(tempfile.mkdtemp(prefix="kas-gq-"))
 G.LOG = TMP / "gpu-queue.log"
+G.END = TMP / "END.json"  # never the corpus END.json
+G.LOCK = TMP / "gpu.lock"  # never the corpus gpu.lock
 
 
 def row(lid, slug="modulos-mentoria-dza", mod=400, dur=600, sha=None):
@@ -190,21 +192,20 @@ def test_next_job_respects_stages():
             setattr(G, k, v)
 
 def _course_db(path):
-    """Empty copy of the kas.db schema (tables + indexes, no FTS shadow tables), so common.connect works."""
-    src = sqlite3.connect(f"file:{G.DB_PATH}?mode=ro", uri=True)
-    shadow = ("_data", "_idx", "_content", "_docsize", "_config")
-    stmts = [s for n, s in src.execute("SELECT name, sql FROM sqlite_master WHERE sql IS NOT NULL "
-                                       "AND name NOT LIKE 'sqlite_%' ORDER BY type DESC")
-             if not any(n.endswith(x) and n != "content" for x in shadow)]
-    src.close()
-    con = sqlite3.connect(path)
-    for s in stmts:
-        try:
-            con.execute(s)
-        except sqlite3.OperationalError:
-            pass
+    """Empty kas.db schema built from the code (db.py + repo.py migrate + common step-5 tables), so the test runs
+    on a host without the live kas.db (DCS4 before the switchover)."""
+    import common
+    import db as DB
+    import repo as R
+    con = DB.connect(str(path))
+    for t, c, typ in R.MIGRATE:
+        if c not in {r[1] for r in con.execute(f"PRAGMA table_info({t})")}:
+            con.execute(f"ALTER TABLE {t} ADD COLUMN {c} {typ}")
+    con.executescript(R.TABLES)
     con.commit()
-    return con
+    con.close()
+    common.connect(str(path)).close()
+    return sqlite3.connect(path)
 
 
 def test_reembed_facts_changed_fact_gets_new_row():
@@ -280,7 +281,7 @@ def test_do_job_describe_runs_verify_then_adapts_batch():
 def _run_gates(gate_mode):
     """Run the loop for 4 gated jobs (start ok, busy, ok, ok); return the (checks, poll) of each lock-held gate."""
     names = ["idle_gate", "next_job", "do_job", "acquire", "release", "wait_lock_free", "disk_free_gb",
-             "stop_tunnel", "STOP", "GATE"]
+             "stop_tunnel", "STOP", "GATE", "end_ready"]
     saved = {k: getattr(G, k) for k in names}
     saved_sleep = G.time.sleep
     sleeps = []
@@ -297,6 +298,7 @@ def _run_gates(gate_mode):
         G.idle_gate = gate
         G.next_job = lambda failed, stages: next(jobs, None)
         G.do_job = lambda *a: None
+        G.end_ready = lambda stages: False
         G.acquire = lambda *a: True
         G.release = lambda *a: None
         G.wait_lock_free = lambda *a: None
@@ -372,6 +374,106 @@ def test_unverified_facts_counts_check_unverified():
     con.commit()
     con.close()
     assert G.unverified_facts(db) == 2
+
+
+# ---- end chain (plan 04) ----------------------------------------------------------------------------------------
+
+def _end_db(name="end.db"):
+    db = TMP / name
+    con = _course_db(db)
+    for iid, mod in ((41, 500), (42, 362), (43, 501)):
+        extra = json.dumps({"lesson": {"id": iid, "title": f"L{iid}", "module": {"id": mod}}})
+        con.execute("INSERT INTO items (id, source_key, path, kind, extra) VALUES (?, 'curseduca:learning', ?, "
+                    "'transcript', ?)", (iid, f"transcripts/s{iid}.txt", extra))
+    con.executemany("INSERT INTO describe (ref, dossier, model) VALUES (?, '{}', 'qwen3:14b')",
+                    [("item:41",), ("item:42",)])  # item:43 not described
+    con.commit()
+    con.close()
+    return db
+
+
+def test_end_chain_runs_all_steps_in_order_and_writes_end_json():
+    db, end = _end_db(), TMP / "END-a.json"
+    calls, verified, reemb = [], [], []
+
+    def capture(name, args):
+        calls.append((name, args))
+        if name == "guard":
+            return 0, "GUARD item:42 dropped=1: x\nguarded=12 dropped=1 changed=item:42\n"
+        if name == "cite":
+            return 1, "cite: no citation found\n"
+        return 0, f"{name} ok\n"
+
+    def verify(con, refs):
+        verified.append(list(refs))
+        return {"verified": 4, "kept": 3, "dropped": 1, "unverified": 0, "changed": ["item:41"]}
+    res = G.run_end(db=db, capture=capture, verify=verify, reembed=reemb.append, end_path=end)
+    assert verified == [["item:41", "item:42"]]            # every described lesson, 362 included, not item:43
+    assert reemb == [["item:41"], ["item:42"]]             # verify's changed, then the guard's changed
+    assert [c[0] for c in calls] == ["guard", "counts", "cite", "query"]
+    assert calls[0][1][:3] == ["verify_facts.py", "--guard-only", "--all"]
+    assert calls[1][1][-2:] == ["counts", "--strict"] and calls[2][1][-3:] == ["cite", "--n", "10"]
+    assert calls[3][1][:2] == ["describe_course.py", "query"] and "--check" in calls[3][1] and G.END_QUERY in calls[3][1]
+    saved = json.loads(end.read_text(encoding="utf-8"))
+    assert [x["step"] for x in saved["steps"]] == ["verify_all", "guard_all", "reembed_guard", "counts_strict",
+                                                   "cite_10", "query_check"]
+    assert saved["ok"] is False and saved["steps"][4]["exit"] == 1    # a failed step is recorded, chain goes on
+    assert saved["steps"][0]["lessons"] == 2 and saved["steps"][2]["refs"] == 1
+    assert res == saved
+
+
+def test_end_chain_records_a_crashing_step_and_goes_on():
+    db, end = _end_db("end-b.db"), TMP / "END-b.json"
+
+    def verify(con, refs):
+        raise RuntimeError("ollama gone")
+    res = G.run_end(db=db, capture=lambda n, a: (0, "guarded=0 dropped=0 changed=-"), verify=verify,
+                    reembed=lambda refs: 0, end_path=end)
+    assert res["steps"][0]["exit"] == 1 and "ollama gone" in res["steps"][0]["error"]
+    assert all(x["exit"] == 0 for x in res["steps"][1:]) and res["steps"][2]["refs"] == 0
+    assert end.exists()
+
+
+def test_changed_parse():
+    assert G._changed("x\nguarded=3 dropped=0 changed=-\n") == []
+    assert G._changed("guarded=3 dropped=2 changed=item:1,item:2") == ["item:1", "item:2"]
+    assert G._changed("Traceback ...") == []
+
+
+def test_end_ready_needs_both_stages_step4_and_no_end_json():
+    G.END.unlink(missing_ok=True)
+    assert G.end_ready(G.STAGES, done=lambda: True)
+    assert not G.end_ready(("transcribe", "diarize"), done=lambda: True)
+    assert not G.end_ready(G.STAGES, done=lambda: False)
+    G.END.write_text("{}")
+    try:
+        assert not G.end_ready(G.STAGES, done=lambda: True)
+    finally:
+        G.END.unlink()
+
+
+def test_run_runs_end_chain_once_under_own_lock_then_exits():
+    names = ["idle_gate", "next_job", "end_ready", "run_end", "disk_free_gb", "stop_tunnel", "STOP", "do_job"]
+    saved = {k: getattr(G, k) for k in names}
+    seen = []
+    try:
+        G.idle_gate = lambda **kw: True
+        G.next_job = lambda failed, stages: None
+        G.end_ready = lambda stages: True
+        G.run_end = lambda: seen.append(G.lock_holder())
+        G.do_job = lambda *a: seen.append("job")
+        G.disk_free_gb = lambda: 999
+        G.stop_tunnel = lambda: None
+        G.STOP = TMP / "no-such.STOP"
+        G.run(idle_exit_min=0)
+        assert len(seen) == 1 and seen[0]["lane"] == G.LANE and seen[0]["pid"] == os.getpid()
+        assert not G.LOCK.exists()                           # freed after the chain
+        seen.clear()
+        G.run(idle_exit_min=0, end=False)                    # --no-end: plain exit on no work
+        assert seen == []
+    finally:
+        for k, v in saved.items():
+            setattr(G, k, v)
 
 
 if __name__ == "__main__":
