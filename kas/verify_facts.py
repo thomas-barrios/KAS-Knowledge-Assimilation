@@ -187,7 +187,7 @@ def check(title, blocks, model, chat=None):
     return verdicts, errors
 
 
-def apply(con, ref, todo, verdicts, model=MODEL, dropped_path=None):
+def apply(con, ref, todo, verdicts, model=MODEL, dropped_path=None, check_model=None):
     """Write the result into describe.dossier (re-read inside a short transaction) and the dropped file."""
     want = {key(c, f): (fid, c, f) for fid, c, f in todo}
     stats = {"verified": len(todo), "kept": 0, "dropped": 0, "unverified": 0}
@@ -218,7 +218,7 @@ def apply(con, ref, todo, verdicts, model=MODEL, dropped_path=None):
                     else:
                         stats["dropped"] += 1
                         drops.append({"ref": ref, "category": c, "fact": f, "verdict": v[0], "reason": v[1],
-                                      "model": model, "at": common.now()})
+                                      "model": check_model or model, "at": common.now()})
             for c in d:
                 if c not in new:
                     new[c] = d[c]
@@ -237,14 +237,16 @@ def apply(con, ref, todo, verdicts, model=MODEL, dropped_path=None):
     return stats
 
 
-def verify_refs(con, refs, model=MODEL, parallel=1, redo=False, chat=None, dropped_path=None, log_path=None):
+def verify_refs(con, refs, model=MODEL, parallel=1, redo=False, chat=None, dropped_path=None, log_path=None,
+                check_model=None):
     """Verify the facts of these lesson refs. The caller holds gpu.lock (DCS4 idle) and has OLLAMA_HOST set.
+    model = the describe rows' model (qwen3:14b); check_model = the checking model (default: model).
     Returns {"verified", "kept", "dropped", "unverified", "changed": [refs whose fact list shrank]}."""
     tot = {"verified": 0, "kept": 0, "dropped": 0, "unverified": 0, "changed": []}
     jobs = [(ref, *prepare(con, ref, model, redo)) for ref in refs]  # DB reads stay on the caller's thread
     jobs = [j for j in jobs if j[2]]
     with ThreadPoolExecutor(max_workers=max(1, parallel)) as ex:
-        futs = [(ref, todo, ex.submit(check, title, blocks, model, chat)) for ref, title, todo, blocks in jobs]
+        futs = [(ref, todo, ex.submit(check, title, blocks, check_model or model, chat)) for ref, title, todo, blocks in jobs]
         for ref, todo, fut in futs:
             verdicts, errors = fut.result()
             for e in errors:
@@ -252,7 +254,7 @@ def verify_refs(con, refs, model=MODEL, parallel=1, redo=False, chat=None, dropp
             missing = [fid for fid, _, _ in todo if fid not in verdicts]
             if missing:
                 log(f"UNVERIFIED {ref}: no verdict for {','.join(missing)} (kept, check=unverified)", log_path)
-            s = apply(con, ref, todo, verdicts, model, dropped_path)
+            s = apply(con, ref, todo, verdicts, model, dropped_path, check_model)
             log(f"{ref} verified={s['verified']} kept={s['kept']} dropped={s['dropped']} unverified={s['unverified']}",
                 log_path)
             for k in ("verified", "kept", "dropped", "unverified"):
@@ -386,7 +388,8 @@ def reembed(con, refs, modules):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--db")
-    ap.add_argument("--model", default=MODEL)
+    ap.add_argument("--model", default=MODEL, help="model of the describe rows to check")
+    ap.add_argument("--check-model", help="checking model (default: --model), e.g. qwen3:32b")
     ap.add_argument("--modules", type=lambda s: tuple(int(x) for x in s.split(",")), default=MODULES)
     ap.add_argument("--refs", type=lambda s: [x for x in s.split(",") if x], help="only these lesson refs")
     ap.add_argument("--parallel", type=int, default=1)
@@ -408,9 +411,9 @@ def main():
     try:
         tun = tunnel()
         common.OLLAMA = f"http://127.0.0.1:{PORT}"
-        log(f"START {len(refs)} lessons, {a.model}, parallel {a.parallel}, redo={a.redo}")
+        log(f"START {len(refs)} lessons, describe {a.model}, check {a.check_model or a.model}, parallel {a.parallel}, redo={a.redo}")
         t0 = time.time()
-        s = verify_refs(con, refs, a.model, a.parallel, redo=a.redo)
+        s = verify_refs(con, refs, a.model, a.parallel, redo=a.redo, check_model=a.check_model)
         log(f"verified={s['verified']} kept={s['kept']} dropped={s['dropped']} unverified={s['unverified']} "
             f"changed={','.join(s['changed']) or '-'} in {time.time() - t0:.0f}s")
         rc = 0 if a.no_embed else reembed(con, s["changed"], a.modules)

@@ -79,6 +79,20 @@ def test_drop_contradicted_and_not_stated_keep_supported():
     assert set(bad) >= {"ref", "fact", "verdict", "reason"}
 
 
+def test_checker_model_differs_from_describe_model():
+    con = make_db(base())
+    calls = []
+
+    def chat(title, group, model):
+        calls.append(model)
+        return {"checks": [{"id": f, "verdict": "contradicted" if f == "F0" else "supported", "reason": ""} for f, _ in group]}
+    tmp = Path(tempfile.mkdtemp())
+    s = V.verify_refs(con, ["item:22"], V.MODEL, 1, check_model="qwen3:32b", chat=chat, dropped_path=tmp / "d.jsonl", log_path=tmp / "l.log")
+    assert calls == ["qwen3:32b"] and s["verified"] == 3 and s["dropped"] == 1
+    assert len(facts(con)) == 2  # describe row of qwen3:14b updated in place
+    assert json.loads((tmp / "d.jsonl").read_text(encoding="utf-8"))["model"] == "qwen3:32b"
+
+
 def test_partial_is_dropped():
     con = make_db(base())
     s, dropped, _, _ = run(con, {"F0": "partial", "F1": "supported", "F2": "supported"})
