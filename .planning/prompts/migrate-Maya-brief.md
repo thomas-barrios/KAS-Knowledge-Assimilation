@@ -26,7 +26,8 @@ DCS4 gets everything KAS needs except the live database: a git clone of the repo
 - delete anything on Note5, or delete anything on DCS4 except `C:\KAS\` (only after MG-01 passes at the new path) and the bundle file (no `/MIR`, no `/PURGE`; use `/E`)
 - touch GTM's or other projects' folders, venvs, code or processes on DCS4 (anything in `D:\Projects\` except `D:\Projects\KAS-Knowledge-Assimilation\`; `D:\KAS-Work` belongs to the GPU queue; anything outside those, `C:\KAS\` and `C:\KAS-Corpus\`), or install anything system-wide on DCS4 (the venv uses DCS4's own `C:\Users\Wolf\AppData\Local\Programs\Python\Python314\python.exe`)
 - copy `C:\KAS-Corpus\secrets\**` anywhere, or print or log any token, cookie or signed URL
-- edit any `kas/*.py` or `tests/*.py` file
+- edit any `kas/*.py` or `tests/*.py` file except the `SECRETS` line of `kas/config.py` and the new `tests/test_config.py` (plan 02)
+- open, read, print, hash-print or log the contents of any `secrets` folder or `curseduca.json` (`Path.exists()` only)
 - commit media, DBs, corpus data or secrets
 - delete, skip or weaken a test, widen a limit, or re-record a baseline
 - write outside `## Scope`
@@ -36,6 +37,7 @@ DCS4 gets everything KAS needs except the live database: a git clone of the repo
 ## Scope
 
 - `kas-requirements.txt` (new, repo root)
+- `kas/config.py` (the `SECRETS` line only, plan 02) and `tests/test_config.py` (new, plan 02)
 - `.gitignore` (add `.venv/` only)
 - DCS4 (not git): `D:\Projects\KAS-Knowledge-Assimilation\**` (clone; venv in `.venv`, git-ignored), `C:\KAS\**` (remove only), `C:\KAS-Corpus\learning\{raw,lessons,repo}\**`, `C:\KAS-Corpus\learning\media\{audio,frames,transcripts}\**`, `C:\KAS-Corpus\learning\media\manifest.jsonl` (new files and overwrites only)
 - Note5 corpus (not git): `C:\KAS-Corpus\learning\migrate-*.log`, `C:\KAS-Corpus\learning\migrate-counts.csv`
@@ -45,7 +47,11 @@ DCS4 gets everything KAS needs except the live database: a git clone of the repo
 
 - 01 prep DCS4: clone + venv + tests, corpus copy + counts, config check [size: small]: MG-01 (clone at Note5 HEAD, pytest same passed count), MG-02 (migrate-counts 7 of 7), MG-03 (config paths + 282 mp4), MG-04 (kas-requirements.txt), MG-05 (C:\KAS removed, data-folder report)
 
+- 02 secrets path per host [size: trivial]: MG-06 (`SECRETS` resolves to `C:\Projects\data\secrets` on Note5 and `D:\Projects\data\secrets` on DCS4; `KAS_SECRETS` overrides; `python -m pytest tests -q` passes on Note5 with 49 + the new tests)
+
 ## Decided before launch
+
+- Plan 02 (user's words, 2026-11-30 via owner: "move secret to note5 c:\Projects\data\secrets mirror it in dcs4 D:\Projects\data\secrets"; WAS already moved the file): in config.py, `SECRETS = Path(os.environ["KAS_SECRETS"])` if set, else `D:\Projects\data\secrets` when `socket.gethostname().upper() == "DCS4"`, else `C:\Projects\data\secrets`. tests/test_config.py checks the three cases (env var, DCS4, other host) by monkeypatching `socket.gethostname` and the env, reloading config, and comparing paths only: it never opens the folder. Then `Path.exists()` on `config.SECRETS / "curseduca.json"` prints True on both machines (only True/False, nothing else). After committing, `git pull` (or a bundle) on DCS4 so both are at the same sha. The running queue isn't affected: it loaded config at start, and only curseduca.py uses SECRETS. KAS-supervisor-Sofia updates PLAN.md.
 
 - 2026-11-30 17:40, the user's words via owner: "move it to D:/Project like the others". So the code home on DCS4 is `D:\Projects\KAS-Knowledge-Assimilation` (next to GTM and ROI), with the venv at `.venv` inside it. If C:\KAS already holds a clone, re-clone at the new path (or `git clone C:\KAS\KAS-Knowledge-Assimilation` locally, then set origin to GitHub), carry over any uncommitted file, then recreate the venv. D: has ~66 GB free: code + venv only, no corpus data on D:.
 
