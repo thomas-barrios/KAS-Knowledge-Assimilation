@@ -1,0 +1,6 @@
+# KAS venv direct dependencies (DCS4: C:\KAS\venv, Python 3.14).
+# faster_whisper and pyannote are NOT here: transcribe.py / diarize.py run in GTM's venv-whisper / venv-diar (read-only).
+numpy==2.5.4
+requests==2.34.2
+PyYAML==6.0.3
+pytest==9.2.0
