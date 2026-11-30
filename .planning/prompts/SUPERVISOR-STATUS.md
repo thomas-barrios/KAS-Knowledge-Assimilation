@@ -1,5 +1,5 @@
-# Run status: KAS step 5 · updated 2026-11-30 17:20 (times from Note5's clock) · supervisor KAS-supervisor-Sofia
-State: running unattended · PLAN steps 1–4 done, step 5 in progress · DCS4 GPU is KAS-only (no idle gate since 14:44, 16 s between batches) · fact check = 32b + negation guard · videos stay on Note5 (DCS4 holds a verified copy)
+# Run status: KAS step 5 · updated 2026-11-30 18:03 (DCS4 Get-Date) · supervisor KAS-supervisor-Sofia
+State: **STOPPED BY USER 2026-11-30 18:03** (order via was-wolf-ai-setup-fd). Supervisor watches cancelled, nothing started on DCS4. Note5 queue PID 25152 may still run: DCS4 has no STOP path to Note5 (create C:\KAS-Corpus\learning\gpu-queue.STOP on Note5). kas.db only on Note5; resume = plan C (handoff supervisor-Sofia)
 Last: transcribed 282/282 · diarize done · item:19 redo done · describe + 32b check since 15:50: 2 batches, 18 lessons described, verify of batch 2 running since 16:33 · videos verified 282/282 · 0 deletes · 7d 43 %
 Budget: step 5: 6 of 24 pts spent (7d 34 → 40 %)
 Route: the user talks to WAS-owner-Anny; KAS-owner-Anny passes on the items under Needs the user

@@ -1,6 +1,6 @@
 # Handoff: supervisor-Sofia
 
-Updated: 2026-11-30 18:05 · state: running on DCS4 (watching Note5's queue, plan C) · last commit: see git log
+Updated: 2026-11-30 18:03 · state: STOPPED BY USER 18:03 (all work, all projects). Watches cancelled. Note5 queue may still run (no STOP path from DCS4; user creates C:\KAS-Corpus\learning\gpu-queue.STOP on Note5). On resume: re-check it with the probe below, then continue plan C · last commit: see git log
 Brief: `.planning/prompts/step5-supervisor.md` (board `.planning/prompts/SUPERVISOR-STATUS.md`, log `.planning/prompts/supervisor-Sofia-log.md`)
 
 ## Progress
@@ -10,7 +10,7 @@ Brief: `.planning/prompts/step5-supervisor.md` (board `.planning/prompts/SUPERVI
 - [x] User decisions 18:00: keep the 32b check; C:\KAS on DCS4 is safe, the user deletes it; "Note5 not active, all control from DCS4"
 - [x] Note5 bridge cancelled (never built). Gaia: end chain 9491ec7 (`gpu_queue.py --end` → END.json), DCS4 local mode da780f9 (auto when COMPUTERNAME=DCS4), pytest 57/57
 - [ ] Plan C (proposed to the user via owner-Anny at 17:58; awaiting "Note5 stays on, no sleep"): Note5 finishes → the user runs Maya's `kas-switchover-note5.ps1` on Note5 (checkpoint, hash, copy kas.db + logs to `\\DCS4\C$\KAS-Corpus\learning`, or `-Usb`) → Maya's DCS4 check (hash, integrity_check, pytest, counts 7/7) → GO Gaia `--end` on DCS4 → final audit + tester → PLAN step 5 done
-- [ ] Maya writing kas-switchover-note5.ps1 + the DCS4 check script (GO sent ~17:55)
+- [x] Maya: kas-switchover-note5.ps1 + kas-switchover-check-dcs4.ps1 in cdf24bc (tested on fake data; pytest expectation 57). Lines relayed to owner-Anny with the rule "run only after the Note5 queue has ended"
 
 ## Next
 
