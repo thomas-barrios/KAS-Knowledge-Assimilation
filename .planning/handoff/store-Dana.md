@@ -7,8 +7,8 @@ Brief: `.planning/prompts/store-Dana-brief.md` · scope narrowed by KAS-supervis
 
 - [x] 01 copy: robocopy done 19:55, 282 of 282 files, 0 failed, 199.681 GB (`C:\KAS-Corpus\learning\store-copy.log`)
 - [x] 01 Note5 hashes: `C:\KAS-Corpus\learning\store-hash-note5.csv` 282 of 282 (183 manifest, 99 hashed), 0 errors
-- [ ] 01 ST-01 DCS4 hashes (`store_dcs4.py hash` run on DCS4 from `C:\KAS-Corpus\code`) then `store_dcs4.py verify` -> `C:\KAS-Corpus\learning\store-verify.csv`
-- [ ] 01 ST-02 turma38 media on DCS4 (own work root + own manifest file; merge into Note5 manifest only after Mila stops)
+- [x] 01 ST-01 `store-verify.csv` match=True 282 of 282 (DCS4 hashed locally, `store-hash-dcs4.csv`)
+- [ ] 01 ST-02 turma38 media on DCS4 running: cmd PID 16776, 20 lessons, log `C:\KAS-Corpus\learning\store-media-turma38.log`, rows in DCS4 `C:\KAS-Corpus\learning\media\manifest.jsonl` (2 of 20 at ~00:30). Then copy DCS4 `media\audio` + `media\frames` new files to Note5; `store_dcs4.py merge` into the Note5 manifest only after Mila stops
 - [ ] 02 cutover: only on KAS-supervisor-Sofia's go. No deletes before that
 
 ## Next
@@ -19,7 +19,7 @@ Brief: `.planning/prompts/store-Dana-brief.md` · scope narrowed by KAS-supervis
 
 ## Blockers
 
-- 21:20 DCS4 not answering on 22 or 445 (TCP timeout); retrying
+- none (DCS4 was down 21:18 to 00:09)
 
 ## Notes for the next session
 
