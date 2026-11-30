@@ -1,6 +1,6 @@
-# Run status: KAS steps 2–5 · updated 2026-11-29 22:23 · supervisor KAS-supervisor-Sofia
-State: ⚠ DCS4 unreachable since about 21:18 (ping OK, ssh/SMB time out): all GPU + DCS4 work waits · Note5 media continues
-Last: DCS4 down since about 21:18 · manifest 192 · transcribed 182 (waits for DCS4) · described 11 · videos on DCS4 282/282, Note5 hashes 282/282 · 0 deletes · Note5 free 95 GB · 7d 37 %
+# Run status: KAS steps 2–5 · updated 2026-11-30 00:15 · supervisor KAS-supervisor-Sofia
+State: running unattended · DCS4 back 00:09 · Vera's 32b check on 362/371 running · turma38 media on DCS4 · bonus/outros media on Note5
+Last: video verify 282/282 match (SHA-256 + size) · manifest 206 · transcribed 182 (catches up after Vera) · described 11 · 0 deletes · 7d 38 %
 Budget: step 5: 3 of 24 pts spent (7d 34 → 37 %). run-watch shows each lane the account-wide delta, so the 3-pt lanes (Mila) show 'budget reached'; that's a measurement artifact, not a stop
 
 | Lane / job | State | Heartbeat | Done when |
@@ -10,8 +10,8 @@ Budget: step 5: 3 of 24 pts spent (7d 34 → 37 %). run-watch shows each lane th
 | gpu-Gaia (step 5 GPU queue) · KAS-gpu-Gaia | verify stage built 20db95a (32b check after each describe batch) · queue PID 23640 waits for DCS4 (unreachable ≠ idle, e4e2337) and Vera's 32b result · 182 of 183 transcribed | 21:26 | all transcribed, diarized, verified, described, embedded |
 | media-Mila (step 5 media) · KAS-media-Mila | turma39 DONE 17:48 (manifest 166) · loop 11872 on bonus since 17:48, then outros · manifest owner | 17:49 | turma39 + bonus + outros done |
 | check-Cora (step 5 acceptance) · KAS-check-Cora | DONE 5796b46 · tester 5/5 PASS · idle until the final audit | 11:40 | counts --strict exits 0, cite --n 10 |
-| verify-Vera (S4-01 option b) · KAS-verify-Vera | check_model fix c0651ef + guard f00214f · 32b run on 362/371 started, waits for DCS4 | 21:26 | item:22 dropped, ≥ 3 facts per 362 lesson, query still passes |
-| store-Dana (videos → DCS4) · KAS-store-Dana [e7cb8a] | back after the restart · handoff + store_dcs4.py committed · Note5 hashes DONE 282/282 · DCS4 hashes + turma38 wait for DCS4 · 0 deletes | 21:26 | verify 282/282, mp4 282 via symlink, Note5 C: ≥ 250 GB |
+| verify-Vera (S4-01 option b) · KAS-verify-Vera | 32b check on 362/371 RUNNING since 00:09 (about 3 min per lesson) | 00:15 | item:22 dropped, ≥ 3 facts per 362 lesson, query still passes |
+| store-Dana (videos → DCS4) · KAS-store-Dana [e7cb8a] | ST-01 DONE: verify 282/282 match · turma38 media running on DCS4 (20 lessons) · cutover waits for Mila to stop · 0 deletes | 00:15 | verify 282/282 ✔, mp4 282 via symlink, Note5 C: ≥ 250 GB |
 | monitor-Nina · KAS-monitor-Nina | usage watch every 15 min (level ok) | 11:51 | until told to stop |
 | tester-Tania (subagent) | Lara: plans 6/6, final 6/7 (S4-06 FAIL → round 2) · Cora 5/5 · next: Lara round 2 re-test | 11:51 | per plan |
 
@@ -33,8 +33,8 @@ Budget: step 5: 3 of 24 pts spent (7d 34 → 37 %). run-watch shows each lane th
 | Step 5 GPU 02 diarize immersions | Gaia | 14:06 | follows media | done for current media (12 of 12), tester 4/4 |
 | Step 5 GPU 03 describe + embed full course | Gaia | after Vera's check is wired in + 01 drains | est. 19:00–20:00 (describe + verify at parallel 1) | queued (option B) |
 | Step 4 option B fact check (verify_facts.py) | Vera | 14:11 | est. 15:00 | running |
-| Videos → DCS4 copy + verify | Dana | 14:11 | 19:55 | copy done (282/282); hash check waits for Dana |
-| Media on DCS4 CPU (turma38 only) | Dana | when she's unblocked | — | blocked (prompt) |
+| Videos → DCS4 copy + verify | Dana | 14:11 | 00:10 | done: 282/282 copied and verified |
+| Media on DCS4 CPU (turma38 only) | Dana | 00:10 | est. 01:30 | running |
 | Media bonus + outros on Note5 | Mila | 17:48 | est. after midnight (long masterclasses) | running |
 | Cutover: verified deletes on Note5 + symlink | Dana | after Mila stops + verify | est. 16:30 | queued |
 | Step 5 check_corpus.py counts + cite | Cora | 11:29 | 11:40 | done, tester 5/5 |
@@ -43,7 +43,7 @@ Budget: step 5: 3 of 24 pts spent (7d 34 → 37 %). run-watch shows each lane th
 
 ## Needs the user
 
-- **DCS4 is unreachable (since about 21:18):** it answers ping, but ssh and file sharing time out. Rebooting, Windows update, sleep or a firewall change? All lanes wait and resume on their own when it's back; nothing has failed. If it needs a manual wake or a login, that's on your side.
+- **Done: DCS4 back at 00:09** after about 2 h 50 min down. Nothing was lost.
 
 - **Done: Dana restarted** (21:15). Her block was a permission prompt for reading a file outside the repo. She now avoids those reads.
 - **Not done: a no-prompt mode for the lanes.** That changes permission settings, so I won't do it from a relayed message. Set it yourself if you want it. Meanwhile I restart any lane that gets stuck on a prompt, as I did Dana. The other lanes weren't blocked, so I didn't restart them.

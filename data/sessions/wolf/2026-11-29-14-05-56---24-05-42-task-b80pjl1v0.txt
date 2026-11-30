@@ -1,0 +1,5 @@
+2026-11-30 00:09:31 item:1 verified=13 kept=12 dropped=1 unverified=0
+2026-11-30 00:11:59 item:4 verified=8 kept=8 dropped=0 unverified=0
+2026-11-30 00:14:55 item:7 verified=9 kept=9 dropped=0 unverified=0
+2026-11-30 00:15:51 item:10 verified=3 kept=3 dropped=0 unverified=0
+2026-11-30 00:17:44 item:13 verified=5 kept=5 dropped=0 unverified=0
