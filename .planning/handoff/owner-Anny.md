@@ -14,7 +14,8 @@ Brief: role file `~/.claude/agents/owner.md` (no project brief; the owner only r
 
 
 1. Dashboard refresh re-created on DCS4 at 17:52 (cron ad7f7d86, :07/:37). On any resume, re-create it again: it is a session-only cron at :07 and :37 that dies with the session: read `.planning/prompts/SUPERVISOR-STATUS.md`, then update the dashboard's store with ArtifactData (`data/kas/status/now`, `data/kas/counts/*`, `data/kas/tasks/t01..t18`). Never touch `files/index.html` unless the user asks. Task states: done, running, planned, blocked (only for something blocked now), resolved (past stops; never set t07, t08 or t09 back to blocked).
-2. Answer the user from the board; forward decisions to KAS-supervisor-Sofia, quoting the user verbatim.
+2. Board answers (owner.md "Board answers"): arm Monitor `node ~/.claude/hooks/answers-watch.js` (desc "KAS board answers", 30 min) from the repo root, re-arm on every expiry; forward each ANSWER to Sofia verbatim, marked "from the user via the board".
+3. Answer the user from the board; forward decisions to KAS-supervisor-Sofia, quoting the user verbatim.
 
 ## Blockers
 
