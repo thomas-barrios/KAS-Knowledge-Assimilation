@@ -1,6 +1,6 @@
 # Handoff: gpu-Gaia
 
-Updated: 2026-11-30 17:58 · state: HOLD (plan C: Note5 queue finishes overnight via its tunnel; DCS4 runs `--end` after the kas.db copy) · last commit: 9491ec7 feat(step5): gpu_queue end chain
+Updated: 2026-11-30 18:03 · state: STOPPED by user (order via was-wolf-ai-setup-fd); nothing running from this lane · last commit: bd47559
 Brief: `.planning/prompts/gpu-Gaia-brief.md`
 
 ## Progress
