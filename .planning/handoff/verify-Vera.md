@@ -1,6 +1,6 @@
 # Handoff: verify-Vera
 
-Updated: 2026-11-29 14:56 · state: blocked · last commit: c6c05f1 fix(S4-01B): stricter verify prompt
+Updated: 2026-11-29 22:27 · state: blocked · last commit: f00214f fix(S4-01B): abort if the check model is missing
 Brief: `.planning/prompts/verify-Vera-brief.md`
 
 ## Progress
@@ -14,10 +14,11 @@ Brief: `.planning/prompts/verify-Vera-brief.md`
 
 ## Next
 
-1. Wait for the human's decision on S4B-01 (round limit reached), passed on via KAS-supervisor-Sofia
+1. User chose option b (qwen3:32b). Run PID 20356 `--modules 362,371 --redo --check-model qwen3:32b --parallel 1` (stdout verify-out3.log) waits for lock + gate; then report verified/kept/dropped + item:22 to Sofia and Gaia. If 32b keeps item:22: report and stop
 
 ## Blockers
 
+- DCS4 unreachable from Note5 since ~21:17 (ssh timeout; Gaia's gate also None): someone has to check DCS4 power/network
 - S4B-01: qwen3:14b doesn't catch the negation inversion, even with an explicit rule plus paraphrase-first. Human picks: (a) deterministic negation guard (quote has "não"/"nunca" and the fact doesn't → drop as not_stated), (b) a larger model on DCS4 (if GTM has one), (c) one call per fact, (d) accept and drop this one fact by hand
 
 ## Notes for the next session
