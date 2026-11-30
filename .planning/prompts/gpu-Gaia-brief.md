@@ -38,6 +38,9 @@ Every fetched lesson outside Modules 362 and 371 gets transcribed (large-v3, aut
 - `kas/gpu_queue.py` (new: lock + idle gate + batch loop over transcribe, diarize, describe, embed; calls lessons.py, register.py, describe_course.py, embed.py)
 - `kas/diarize.py` (path/args only, to run on DCS4 with GTM's venv-diar)
 - `tests/test_gpu_queue.py`
+- `kas/note5_bridge.ps1` (new, plan 04)
+- DCS4 (not git, plan 04): `C:\KAS-Corpus\learning
+ote5\**` (mirror and control folder)
 - corpus (not git): `C:\KAS-Corpus\learning\media\transcripts\**`, `C:\KAS-Corpus\learning\lessons\**` (lessons outside 362/371), `C:\KAS-Corpus\learning\gpu.lock`, `C:\KAS-Corpus\learning\gpu-*.log`, DCS4 `D:\KAS-Work\**`
 - shared: `C:\KAS-Corpus\learning\kas.db` (register/describe/embed rows; short transactions; on "database is locked", retry after 5 s, up to 12 times)
 - shared: `.planning/handoff/gpu-Gaia.md` (this lane's own file)
@@ -47,8 +50,14 @@ Every fetched lesson outside Modules 362 and 371 gets transcribed (large-v3, aut
 - 01 gpu_queue.py and the transcribe queue [size: small]: S5-G1 (lock + idle gate + batch loop, tested), S5-G2 (all manifest ok rows transcribed, registered, lesson.md)
 - 02 diarize immersions [size: small]: S5-G3 (turma38 and turma39 diarized, speakers in lesson.md)
 - 03 label + embed the full course [size: small]: S5-G4 (describe_course on all, after step 4 done), S5-G5 (embed all, query works)
+- 04 Note5 bridge + end-of-run chain [size: small]: S5-G6 (bridge mirrors status to DCS4 every 2 min and applies a STOP file from DCS4), S5-G7 (after the last batch the queue runs the end chain and writes END.json)
 
 ## Decided before launch
+
+- Plan 04 (user, 2026-11-30: "close/migrate all terminal KAS sessions to DCS4"; the queue and kas.db stay on Note5 until step 5's audit). DCS4 can't reach Note5: port 22 is closed by Note5's firewall (Public Wi-Fi profile) and SMB is closed too. So Note5 pushes, and DCS4 only reads:
+  - `kas/note5_bridge.ps1`, started detached with Start-Process on Note5. Every 120 s it copies these to DCS4 `C:\KAS-Corpus\learning\note5\` over `scp dcs4:`: `gpu-queue.log` (the last 500 lines), `gpu_queue.py --status` output (as status.txt), gpu.lock, `Get-Date`, the queue PID alive yes/no, and C: free GB. It also reads DCS4 `note5\control\STOP` (via `ssh dcs4 Test-Path`), and if that exists it creates the local `gpu-queue.STOP`, which ends the queue after the current batch. It touches nothing else and exits when END.json has been mirrored and 10 more min have passed. It logs to `C:\KAS-Corpus\learning\note5-bridge.log`.
+  - End chain in gpu_queue.py: when describe/verify/embed have no work left, run in order, under the lock: `verify_facts.py --all` (facts with no check yet, 32b), `verify_facts.py --guard-only --all`, re-embed changed facts, `check_corpus.py counts --strict` (save the output), `check_corpus.py cite --n 10` (save the output), then `describe_course.py query "desocupação" --k 10 --check` (S4B-03 rerun). Write `C:\KAS-Corpus\learning\END.json` with each step's exit code and counts, and exit. The supervisor reviews the citations and runs the tester. The kas.db switchover isn't part of this.
+  - Start the bridge now; it must not touch the running queue. The end chain reaches the running queue through your usual restart between batches.
 
 - GPU lock: `C:\KAS-Corpus\learning\gpu.lock`, created exclusively before each DCS4 GPU batch and holding `{lane, pid, started}`. Delete it after the batch. It's stale if the pid is dead on Note5; then delete it and log the fact. label-Lara takes the same lock by hand for her remaining GPU stages.
 - Order: transcribe first. Slug order: modulos-mentoria-dza (148 outside 362/371), imersao-turma39, imersao-turma38, modulos-bonus, outros. A slug's lessons join the queue as media-Mila adds them to the manifest. Between batches, re-pack new audio with `lessons.cmd_gpu_pack`, which skips audio that's already transcribed.
