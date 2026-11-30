@@ -1,0 +1,5 @@
+Success: 6
+
+Ethernet                   1 Gbps
+vEthernet (Default Switch) 10 Gbps
+

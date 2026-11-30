@@ -1,5 +1,5 @@
-# Run status: KAS steps 2–5 · updated 2026-11-29 21:17 · supervisor KAS-supervisor-Sofia
-State: running unattended (user on mobile) · fact check = b (qwen3:32b): Vera tests it, Gaia describes with a 32b check stage · Dana restarted 21:15 · media slow
+# Run status: KAS steps 2–5 · updated 2026-11-29 21:36 · supervisor KAS-supervisor-Sofia
+State: ⚠ DCS4 unreachable since about 21:18 (ping OK, ssh/SMB time out): all GPU + DCS4 work waits · Note5 media continues
 Last: video copy done 19:55 (282/282) · manifest 182 · transcribed 181 · described 11 · media slow (bonus masterclasses are 2–3 h each) · 0 deletes · Note5 free 95 GB · 7d 37 %
 Budget: step 5: 3 of 24 pts spent (7d 34 → 37 %). run-watch shows each lane the account-wide delta, so the 3-pt lanes (Mila) show 'budget reached'; that's a measurement artifact, not a stop
 
@@ -7,11 +7,11 @@ Budget: step 5: 3 of 24 pts spent (7d 34 → 37 %). run-watch shows each lane th
 | --- | --- | --- | --- |
 | fetch PID 17244 | DONE 12:37: 285 lesson.json, 282 mp4 = 282 video lessons, 0 FAILED | 12:37 | done |
 | label-Lara (step 4) · kas-knowledge-assimilation-84 | CLOSED b720ecf: final round 2 = 6/7, quotes 112/112 grounded; S4-01 OPEN (see Needs the user); 11.4 has 0 facts → Gaia relabels at parallel 1 | 11:57 | done except the open item |
-| gpu-Gaia (step 5 GPU queue) · KAS-gpu-Gaia | plan 03 GO: describe (14b, parallel 1) + verify stage (32b) + reembed + embed, after Vera's 32b run · transcribe/diarize keep up with media | 21:17 | all transcribed, diarized, verified, described, embedded |
+| gpu-Gaia (step 5 GPU queue) · KAS-gpu-Gaia | verify stage built 20db95a (32b check after each describe batch) · queue PID 23640 waits for DCS4 (unreachable ≠ idle, e4e2337) and Vera's 32b result · 182 of 183 transcribed | 21:26 | all transcribed, diarized, verified, described, embedded |
 | media-Mila (step 5 media) · KAS-media-Mila | turma39 DONE 17:48 (manifest 166) · loop 11872 on bonus since 17:48, then outros · manifest owner | 17:49 | turma39 + bonus + outros done |
 | check-Cora (step 5 acceptance) · KAS-check-Cora | DONE 5796b46 · tester 5/5 PASS · idle until the final audit | 11:40 | counts --strict exits 0, cite --n 10 |
-| verify-Vera (S4-01 option b) · KAS-verify-Vera | scoped go: re-run the check with qwen3:32b on 362/371 (model change only); must drop item:22 | 21:17 | item:22 dropped, ≥ 3 facts per 362 lesson, query still passes |
-| store-Dana (videos → DCS4) · KAS-store-Dana [e7cb8a] | RESTARTED 21:17: she had been stuck since 14:14 on a permission prompt (a read of ~/.claude/templates/handoff.md, outside the repo) · copy DONE (282/282) · next: handoff, SHA-256 verify, turma38 media on DCS4, then wait for the cutover go · 0 deletes | 21:17 | verify 282/282, mp4 282 via symlink, Note5 C: ≥ 250 GB |
+| verify-Vera (S4-01 option b) · KAS-verify-Vera | check_model fix c0651ef + guard f00214f · 32b run on 362/371 started, waits for DCS4 | 21:26 | item:22 dropped, ≥ 3 facts per 362 lesson, query still passes |
+| store-Dana (videos → DCS4) · KAS-store-Dana [e7cb8a] | back after the restart · handoff + store_dcs4.py committed · Note5 hashes DONE 282/282 · DCS4 hashes + turma38 wait for DCS4 · 0 deletes | 21:26 | verify 282/282, mp4 282 via symlink, Note5 C: ≥ 250 GB |
 | monitor-Nina · KAS-monitor-Nina | usage watch every 15 min (level ok) | 11:51 | until told to stop |
 | tester-Tania (subagent) | Lara: plans 6/6, final 6/7 (S4-06 FAIL → round 2) · Cora 5/5 · next: Lara round 2 re-test | 11:51 | per plan |
 
@@ -42,6 +42,8 @@ Budget: step 5: 3 of 24 pts spent (7d 34 → 37 %). run-watch shows each lane th
 | Usage watch | Nina | 11:17 | until stopped | running |
 
 ## Needs the user
+
+- **DCS4 is unreachable (since about 21:18):** it answers ping, but ssh and file sharing time out. Rebooting, Windows update, sleep or a firewall change? All lanes wait and resume on their own when it's back; nothing has failed. If it needs a manual wake or a login, that's on your side.
 
 - **Done: Dana restarted** (21:15). Her block was a permission prompt for reading a file outside the repo. She now avoids those reads.
 - **Not done: a no-prompt mode for the lanes.** That changes permission settings, so I won't do it from a relayed message. Set it yourself if you want it. Meanwhile I restart any lane that gets stuck on a prompt, as I did Dana. The other lanes weren't blocked, so I didn't restart them.

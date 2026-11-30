@@ -1,0 +1,8 @@
+8.mp4 0.00 GB 0s
+KEPT (not verified) 2.mp4
+KEPT (not verified) 3.mp4
+deleted 1
+4 passed
+hash PID 22684
+WARNING: TCP connect to (192.168.1.51 : 22) failed
+False

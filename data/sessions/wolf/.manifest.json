@@ -200,6 +200,13 @@
     "file": "2026-11-29-10-00-13---10-00-13-task-btv4wp10m.txt"
    },
    {
+    "kind": "task",
+    "key": "bwba0es9d",
+    "depth": 1,
+    "short": "bwba0es9d",
+    "file": "2026-11-29-10-00-13---10-00-13-task-bwba0es9d.txt"
+   },
+   {
     "kind": "agent",
     "key": "ae116b2877b9dc52b",
     "depth": 1,
@@ -286,8 +293,8 @@
   ],
   "title": "KAS-supervisor-Sofia",
   "start": "2026-11-29T13:00:13.967Z",
-  "summary": "Gaia caught a bug before it cost anything.",
-  "mtime": 1795997976891.491
+  "summary": "Dana has hashed all 282 videos on the Note5 side, with no errors.",
+  "mtime": 1796001537975.618
  },
  "b6918713-2dde-470e-82c2-146274169764": {
   "file": "2026-11-29-10-00-36---00-KAS-owner-Anny.md",
@@ -295,7 +302,7 @@
   "title": "KAS-owner-Anny",
   "start": "2026-11-29T13:00:36.094Z",
   "summary": "The run is well behind the 20:00–21:00 estimate: the full-course labelling hasn't started, and media won't finish until after midnight.",
-  "mtime": 1795997981910.459
+  "mtime": 1795997989924.7932
  },
  "8d054c75-6a0b-4d66-98ea-246e43f9ab2d": {
   "file": "2026-11-29-10-57-55---00-You-are-session-KAS-label-Lara-(lane-label-Lara-of-project-KAS,-C--Projects-KAS-.md",
@@ -448,7 +455,7 @@
   "title": "KAS-label-Lara lane coordination",
   "start": "2026-11-29T14:07:22.492Z",
   "summary": "That was the last of my old monitors expiring; nothing left running.",
-  "mtime": 1795997243623
+  "mtime": 1796000843634
  },
  "0b7dc2a9-bddf-47bb-b621-a48fe8b5008d": {
   "file": "2026-11-29-11-16-25---00-KAS-monitor-Nina.md",
@@ -456,7 +463,7 @@
   "title": "KAS-monitor-Nina",
   "start": "2026-11-29T14:16:25.883Z",
   "summary": "The usage watch is still running and the level is still ok (5-hour window 2%, 7-day window 37%), so it had nothing to report and I sent no messages.",
-  "mtime": 1795997786582
+  "mtime": 1796001386569
  },
  "61e09aa1-d203-4ea2-99fe-b8aea6be1401": {
   "file": "2026-11-29-11-29-20---00-KAS-check-Cora.md",
@@ -464,7 +471,7 @@
   "title": "KAS-check-Cora",
   "start": "2026-11-29T14:29:20.040Z",
   "summary": "The tester passed this lane 5 of 5 at a9e0abe, and the supervisor's own count matches mine.",
-  "mtime": 1795994955114
+  "mtime": 1795998555101
  },
  "77b1b310-0b13-4aba-860b-69bb111aaaf1": {
   "file": "2026-11-29-11-29-15---00-KAS-gpu-Gaia.md",
@@ -643,12 +650,19 @@
     "depth": 1,
     "short": "bdtq5wiju",
     "file": "2026-11-29-11-29-15---19-32-56-task-bdtq5wiju.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bhl9im0al",
+    "depth": 1,
+    "short": "bhl9im0al",
+    "file": "2026-11-29-11-29-15---21-27-26-task-bhl9im0al.txt"
    }
   ],
   "title": "KAS-gpu-Gaia",
   "start": "2026-11-29T14:29:15.624Z",
-  "summary": "The background wait is still running and has fired nothing, so no failure, exit or labeling start in the last 30 minutes.",
-  "mtime": 1795997966741.9895
+  "summary": "The silent watcher isn't stuck; it only fires on a failure or the queue exiting.",
+  "mtime": 1795998862365.414
  },
  "fa433e3b-88cd-4132-855b-e80eabda66fd": {
   "file": "2026-11-29-11-29-15---00-KAS-media-Mila.md",
@@ -706,7 +720,7 @@
   "title": "KAS-media-Mila",
   "start": "2026-11-29T14:29:15.988Z",
   "summary": "The media loop is still running and the watcher is fine.",
-  "mtime": 1795997544297.9565
+  "mtime": 1795998554741
  },
  "8e352f09-e1dd-4d81-b5c9-2d51886e25b3": {
   "file": "2026-11-29-14-05-56---00-KAS-verify-Vera.md",
@@ -738,12 +752,33 @@
     "depth": 1,
     "short": "bfncdww1e",
     "file": "2026-11-29-14-05-56---21-18-43-task-bfncdww1e.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bu3sdpiqs",
+    "depth": 1,
+    "short": "bu3sdpiqs",
+    "file": "2026-11-29-14-05-56---21-22-44-task-bu3sdpiqs.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bf1yrwht9",
+    "depth": 1,
+    "short": "bf1yrwht9",
+    "file": "2026-11-29-14-05-56---21-23-04-task-bf1yrwht9.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b3j9fyp4k",
+    "depth": 1,
+    "short": "b3j9fyp4k",
+    "file": "2026-11-29-14-05-56---21-25-01-task-b3j9fyp4k.txt"
    }
   ],
   "title": "KAS-verify-Vera",
   "start": "2026-11-29T17:05:56.658Z",
-  "summary": "Sofia (relaying Gaia) wants a specific interface, which Gaia will import: model names the describe rows and checkmodel is the checker.",
-  "mtime": 1795997950671.7075
+  "summary": "DCS4 has been unreachable over ssh for about 35 minutes, and Gaia's queue is stuck on it too.",
+  "mtime": 1796000735988
  },
  "a2315f27-5e92-4d82-abc0-d8f0fff19e6f": {
   "file": "2026-11-29-14-08-47---00-KAS-store-Dana.md",
@@ -767,12 +802,33 @@
     "key": "by441rnbv",
     "depth": 1,
     "short": "by441rnbv",
-    "file": "2026-11-29-14-08-47---21-18-41-task-by441rnbv.txt"
+    "file": "2026-11-29-14-08-47---14-08-47-task-by441rnbv.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bfqrnweo3",
+    "depth": 1,
+    "short": "bfqrnweo3",
+    "file": "2026-11-29-14-08-47---21-21-54-task-bfqrnweo3.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b0a17px2q",
+    "depth": 1,
+    "short": "b0a17px2q",
+    "file": "2026-11-29-14-08-47---21-26-24-task-b0a17px2q.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bsc74bbti",
+    "depth": 1,
+    "short": "bsc74bbti",
+    "file": "2026-11-29-14-08-47---21-57-29-task-bsc74bbti.txt"
    }
   ],
   "title": "KAS-store-Dana",
   "start": "2026-11-29T17:08:47.899Z",
-  "summary": "SSH to DCS4 just timed out, so I'm checking SMB access.",
-  "mtime": 1795997941680.263
+  "summary": "The Note5 hashes are done: 282 of 282, no errors.",
+  "mtime": 1796001514096.1177
  }
 }

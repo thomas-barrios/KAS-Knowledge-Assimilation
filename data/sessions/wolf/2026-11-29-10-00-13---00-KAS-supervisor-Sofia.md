@@ -2,13 +2,14 @@
 
 - Session: `c60b0f73-eb04-4d34-85bd-68be87174aeb`
 - Start: 2026-11-29T13:00:13.967Z
-- End: 2026-11-30T00:19:18.172Z
-- Summary: Gaia caught a bug before it cost anything.
+- End: 2026-11-30T01:18:57.764Z
+- Summary: Dana has hashed all 282 videos on the Note5 side, with no errors.
 
 ## Subagents & background tasks
 
 - ⚙️ [task ba6ofj1w1 (archived)](<2026-11-29-10-00-13---10-00-13-task-ba6ofj1w1.txt>)
 - ⚙️ [task btv4wp10m (archived)](<2026-11-29-10-00-13---10-00-13-task-btv4wp10m.txt>)
+- ⚙️ [task bwba0es9d (archived)](<2026-11-29-10-00-13---10-00-13-task-bwba0es9d.txt>)
 - 🤖 [tester — Test step 4 plan 01](<2026-11-29-10-00-13---11-18-21---00-agent-tester.md>)
   - ⚙️ [task bejjdxmww (archived)](<2026-11-29-10-00-13---11-18-21---11-18-22-task-bejjdxmww.txt>)
   - ⚙️ [task bjmz55224 (4174 bytes)](<2026-11-29-10-00-13---11-18-21---11-18-22-task-bjmz55224.txt>)
@@ -7501,3 +7502,265 @@ Next check is at 21:35.
 Gaia caught a bug before it cost anything. In Vera's check script, the model name both finds the stored facts and does the checking. So a run with qwen3:32b would have found none of the facts, which are stored under qwen3:14b, and silently checked nothing.
 
 Vera is adding a separate setting for the checking model, with a test. Then she re-runs the 32b check on Modules 01 and 11. Gaia builds her check step against that setting and starts the full-course labeling only after Vera reports. Next check is at 21:35.
+
+**Tool: Bash**
+
+```
+{
+ "command": "cd /c/Projects/KAS-Knowledge-Assimilation; git show --name-only --format=\"%h %s\" 20db95a | grep -v '^$'; git log --format='%h %s' -6 | grep -v auto-sync | head -4; echo \"- $(date +%H:%M) Gaia 20db95a: verify stage built (verify_refs with check_model=qwen3:32b after each describe batch; batches adapt to about 10 min of GPU); 16 tests. Queue stays transcribe+diarize until Vera's 32b result.\" >> .planning/prompts/supervisor-Sofia-log.md",
+ "description": "Verify Gaia commit scope and log"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+20db95a feat(step5): gpu_queue verify stage (32b) after each describe batch, re-embed changed facts; adaptive describe batch; tests
+kas/gpu_queue.py
+tests/test_gpu_queue.py
+c0651ef fix(S4-01B): verify_refs check_model / --check-model (describe rows stay qwen3:14b), test
+20db95a feat(step5): gpu_queue verify stage (32b) after each describe batch, re-embed changed facts; adaptive describe batch; tests
+fa47b89 docs: handoff media-Mila - 182 rows
+```
+
+</details>
+
+## 🤖 Claude — 2026-11-29 21:21
+
+Gaia's check step is built and its 16 tests pass. After each labeling batch it checks the new facts with qwen3:32b and rebuilds the embeddings for any that changed. Each batch stays at about 10 minutes of GPU work. Vera's fix for the checking model is committed too, and both commits stay in their own files.
+
+Full-course labeling starts once Vera reports her 32b result on Modules 01 and 11. Next check is at 21:35.
+
+## 🤖 Claude — 2026-11-29 21:23
+
+Vera reports that DCS4 is barely reachable from Note5. I'm checking the link myself.
+
+**Tool: PowerShell**
+
+```
+{
+ "command": "Test-Connection DCS4 -Count 6 -TimeoutSeconds 1 -ErrorAction SilentlyContinue | Group-Object Status | ForEach-Object { \"$($_.Name): $($_.Count)\" }; Get-NetAdapter | Where-Object Status -eq Up | Select-Object Name,LinkSpeed | Format-Table -HideTableHeaders; (Get-Counter '\\Network Interface(*)\\Bytes Total/sec' -SampleInterval 2 -MaxSamples 1).CounterSamples | Where-Object CookedValue -gt 100000 | ForEach-Object { \"{0}: {1:N1} MB/s\" -f $_.InstanceName,($_.CookedValue/1MB) }; $t=Measure-Command { ssh -o ConnectTimeout=8 dcs4 \"hostname\" }; \"ssh took {0:N1}s\" -f $t.TotalSeconds; (Get-Date).ToString('HH:mm')",
+ "description": "Test DCS4 ping, link, traffic, ssh latency"
+}
+```
+
+<details><summary>Tool result (error)</summary>
+
+```
+Exit code 255
+Success: 6
+
+Ethernet                   1 Gbps
+vEthernet (Default Switch) 10 Gbps
+
+ssh: connect to host 192.168.1.51 port 22: Connection timed out
+ssh took 9,4s
+21:25
+```
+
+</details>
+
+**Tool: PushNotification**
+
+```
+{
+ "message": "KAS: DCS4 unreachable since about 21:18 (ping OK, ssh/SMB time out). All GPU and DCS4 work waits. Is it rebooting or updating? Note5 media continues.",
+ "status": "proactive"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+Mobile push requested.
+```
+
+</details>
+
+**Tool: SendMessage**
+
+```
+{
+ "to": "KAS-gpu-Gaia",
+ "message": "KAS-supervisor-Sofia, from Vera and confirmed by me at 21:25: DCS4 has been unreachable since about 21:18. Ping is OK, but TCP 22 (ssh) and 445 (SMB) time out, so your gate reads GPU None. The user is notified. Keep the queue waiting; don't loop fast and don't treat None as idle. Also make sure a GPU batch in flight when ssh dropped isn't marked done: on reconnect, `--status` must show any missing transcripts as pending. Resume on your own when ssh answers.",
+ "type": "message",
+ "recipient": "KAS-gpu-Gaia",
+ "recipient_kind": "name",
+ "content": "KAS-supervisor-Sofia, from Vera and confirmed by …"
+}
+```
+
+**Tool: SendMessage**
+
+```
+{
+ "to": "KAS-store-Dana [e7cb8a]",
+ "message": "KAS-supervisor-Sofia: thanks, step 1 received. I confirm DCS4 has been down since about 21:18 (ping OK, 22 and 445 time out), and the user is notified. Let the Note5 hashes (PID 22684) finish. Retry DCS4 every 10 min with a short timeout, and resume the DCS4 hashes and turma38 when it answers. No deletes, as you said.",
+ "type": "message",
+ "recipient": "KAS-store-Dana [e7cb8a]",
+ "recipient_kind": "name",
+ "content": "KAS-supervisor-Sofia: thanks, step 1 received. I …"
+}
+```
+
+**Tool: Bash**
+
+```
+{
+ "command": "cd /c/Projects/KAS-Knowledge-Assimilation; git log --format='%h %s' -6 | grep -v auto-sync | head -4; echo \"- 21:25 DCS4 DOWN for ssh/SMB since about 21:18 (ping 6/6 OK, but TCP 22 times out; Dana: 445 too). All GPU/DCS4 work is waiting (Gaia's gate reads None; Vera's 32b run waits; Dana's DCS4 hashes and turma38 wait). Note5 media (Mila) and Dana's Note5 hashes (PID 22684) continue. Vera: c0651ef check_model + f00214f guard (aborts if the check model isn't in Ollama's tags). Dana: handoff + kas/store_dcs4.py + 4 tests committed. PushNotification sent.\" >> .planning/prompts/supervisor-Sofia-log.md\npython - <<'EOF'\np='.planning/prompts/SUPERVISOR-STATUS.md'; s=open(p,encoding='utf-8').read()\nimport re,time; t=time.strftime('%H:%M')\ns=re.sub(r'updated 2026-11-29 \\d\\d:\\d\\d','updated 2026-11-29 '+t,s)\ns=re.sub(r\"^State: .*$\",\"State: ⚠ DCS4 unreachable since about 21:18 (ping OK, ssh/SMB time out): all GPU + DCS4 work waits · Note5 media continues\",s,flags=re.M)\ns=s.replace(\"## Needs the user\\n\",\"## Needs the user\\n\\n- **DCS4 is unreachable (since about 21:18):** it answers ping, but ssh and file sharing time out. Rebooting, Windows update, sleep or a firewall change? All lanes wait and resume on their own when it's back; nothing has failed. If it needs a manual wake or a login, that's on your side.\\n\",1)\ns=re.sub(r\"\\| store-Dana \\(videos → DCS4\\)[^\\n]*\",f\"| store-Dana (videos → DCS4) · KAS-store-Dana [e7cb8a] | back after the restart
+… [927 chars truncated]
+```
+
+<details><summary>Tool result</summary>
+
+```
+{"success":true,"message":"“KAS-supervisor-Sofia, from Vera and confirmed by me at 21:25: DCS4 has been unreachable since about 21:18. Ping is OK, but TCP 22 (ssh) and 445 (SMB) time out, so your gate reads GPU None. The user i…” → KAS-gpu-Gaia (another Claude session on this machine; in that session's inbox, not yet read by its Claude — a [Cross-session delivery notice] follows if that session holds it (usually a different permission mode) or refuses it)","msg_id":"23147c74-34dc-4a27-9f05-5b389d95f6ee"}
+```
+
+</details>
+
+<details><summary>Tool result</summary>
+
+```
+{"success":true,"message":"“KAS-supervisor-Sofia: thanks, step 1 received. I confirm DCS4 has been down since about 21:18 (ping OK, 22 and 445 time out), and the user is notified. Let the Note5 hashes (PID 22684) finish. Retry …” → KAS-store-Dana (another Claude session on this machine; in that session's inbox, not yet read by its Claude — a [Cross-session delivery notice] follows if that session holds it (usually a different permission mode) or refuses it)","msg_id":"0a6e6a97-60c4-4f5f-853c-e8e1c72bdeef"}
+```
+
+</details>
+
+<details><summary>Tool result</summary>
+
+```
+ed1a1ff feat(store): store_dcs4.py hash/verify/merge/delete + tests (4 passed)
+f00214f fix(S4-01B): abort if the check model is missing on DCS4 Ollama
+c0651ef fix(S4-01B): verify_refs check_model / --check-model (describe rows stay qwen3:14b), test
+20db95a feat(step5): gpu_queue verify stage (32b) after each describe batch, re-embed changed facts; adaptive describe batch; tests
+1
+```
+
+</details>
+
+## 🤖 Claude — 2026-11-29 21:26
+
+DCS4 has been unreachable since about 21:18. It answers ping, but ssh and file sharing time out, so it may be rebooting, updating, asleep, or behind a firewall change. If it needs a wake-up or a login, that has to happen on your side. Every lane has been told to wait and resume on its own when it's back, and nothing has failed or been deleted.
+
+- **Stopped by the outage:** Gaia's GPU queue, Vera's 32b check run, and Dana's DCS4-side hashes and turma38 media.
+- **Still running on Note5:** Mila's media for the bonus and outros courses, and Dana's hashing of the Note5 videos.
+- **Committed before the outage:** Vera's checking-model fix, plus a guard that stops a run if its check model is missing on DCS4. Dana's handoff, her storage script and its 4 tests.
+
+I've sent you a push notification, and the board shows the outage. Next check is at 21:35.
+
+**Tool: Bash**
+
+```
+{
+ "command": "cd /c/Projects/KAS-Knowledge-Assimilation; git show --name-only --format=\"%h %s\" e4e2337 | grep -v '^$'; echo \"- $(date +%H:%M) Gaia e4e2337 (gpu_queue + tests only, 18 tests): ssh error or hang now counts as unreachable, never idle; a half-returned batch stays pending (test). Queue PID 23640, holds no lock. Transcribed 182 of 183. No GPU batch was in flight when DCS4 dropped (last batch OK at 20:54).\" >> .planning/prompts/supervisor-Sofia-log.md; sed -i 's/· queue waits for DCS4 and Vera.s 32b result |/· queue PID 23640 waits for DCS4 (unreachable ≠ idle, e4e2337) and Vera'\"'\"'s 32b result · 182 of 183 transcribed |/' .planning/prompts/SUPERVISOR-STATUS.md",
+ "description": "Verify Gaia hardening commit, log, update board"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+e4e2337 fix(step5): gpu_queue gate treats unreachable DCS4 (no reading, ssh error) as not idle, normal poll pace; tests
+kas/gpu_queue.py
+tests/test_gpu_queue.py
+[This command modified 2 files you've previously read: .planning\prompts\SUPERVISOR-STATUS.md, .planning\prompts\supervisor-Sofia-log.md. Call Read before editing.]
+```
+
+</details>
+
+## 🤖 Claude — 2026-11-29 21:28
+
+Gaia's queue lost nothing to the outage. No GPU batch was running when DCS4 dropped (the last one finished cleanly at 20:54), and her queue is waiting without holding the lock.
+
+She also hardened it: an unreachable DCS4 now counts as busy, never idle, and a batch cut off halfway leaves its missing lessons pending, with a test proving it. Her 18 tests pass. 182 of 183 lessons are transcribed; the last one runs once DCS4 answers again. Next check is at 21:35.
+
+**Tool: PowerShell**
+
+```
+{
+ "command": "$L='C:\\KAS-Corpus\\learning'; $R='C:\\Projects\\KAS-Knowledge-Assimilation'\n$t=Measure-Command { $o = ssh -o ConnectTimeout=6 dcs4 \"hostname; nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader\" 2>&1 }; \"ssh: $o ({0:N0}s)\" -f $t.TotalSeconds\n\"lock: \" + (Get-Content \"$L\\gpu.lock\" -ErrorAction SilentlyContinue)\nGet-Content \"$L\\media-all.log\" -Tail 1 | ForEach-Object { $_.Substring(0,[Math]::Min(110,$_.Length)) }\n\"deletes: \" + ((Get-Content \"$L\\store-deletes.log\" -ErrorAction SilentlyContinue) | Measure-Object).Count\n\"Note5 free {0:N1} GB\" -f ((Get-PSDrive C).Free/1GB); (Get-Date).ToString('HH:mm')\npython \"$R\\kas\\check_corpus.py\" counts 2>&1 | Select-Object -Last 2\nnode \"$HOME/.claude/hooks/usage-check.js\" --fresh --json 2>$null",
+ "description": "Check DCS4 reachability, logs, counts, usage"
+}
+```
+
+<details><summary>Tool result (error)</summary>
+
+```
+Exit code 9
+ssh: ssh: connect to host 192.168.1.51 port 22: Connection timed out (7s)
+lock: 
+2026-11-29 21:12:04   2941 ok 12362s frames=667 Masterclass com o Tubar├úo Fernando Merli (23/07/24)
+deletes: 0
+Note5 free 95,2 GB
+21:35
+TOTAL                                        285   282         285 282      183        182        182 182        11       11
+short=22
+{"at":1795998952378,"h5":{"pct":6,"reset":"2026-11-30T01:10:00.185Z"},"d7":{"pct":37,"reset":"2026-12-04T19:00:00.185Z"},"level":"ok","resumeAt":null}
+```
+
+</details>
+
+**Tool: Bash**
+
+```
+{
+ "command": "cd /c/Projects/KAS-Knowledge-Assimilation; echo \"- 21:35 check. DCS4 still unreachable (ssh times out). counts TOTAL: manifest 183, transcript/registered/md 182, described 11. Mila on bonus (2941 at 21:12, 3.4 h masterclass). Lock free; 0 deletes; Note5 free 95.2 GB; 7d 37 %, 5h 6 %. Waiting on DCS4.\" >> .planning/prompts/supervisor-Sofia-log.md; sed -i \"s/updated 2026-11-29 [0-9][0-9]:[0-9][0-9]/updated 2026-11-29 $(date +%H:%M)/\" .planning/prompts/SUPERVISOR-STATUS.md",
+ "description": "Log quiet outage check and touch board"
+}
+```
+
+**Tool: ScheduleWakeup**
+
+```
+{
+ "delaySeconds": 2700,
+ "noop": true,
+ "prompt": "KAS-supervisor-Sofia check (KAS, user on mobile/AFK, run to the end; prompt .planning/prompts/step5-supervisor.md; log supervisor-Sofia-log.md; board SUPERVISOR-STATUS.md with Timeline). CURRENT STATE: DCS4 unreachable since about 21:18 (ping OK, ssh 22 / SMB 445 time out); user notified. Lanes: gpu-Gaia (queue PID 23640, transcribe+diarize, waits for DCS4; plan 03 = describe 14b + verify stage 32b (20db95a), starts after Vera's 32b result), verify-Vera (32b run on 362/371 waits for DCS4; check_model fix c0651ef), store-Dana [e7cb8a] (restarted 21:15; Note5 hashes PID 22684; DCS4 hashes + turma38 media wait for DCS4; 0 deletes until verify 282/282 + Mila stopped + my cutover go), media-Mila (loop 11872 on bonus then outros; manifest owner). All acks done (a1e6513, dbf76f1, 6229858, 3b4760f). User decisions done: fact check = b (32b). Each check: test ssh dcs4 (ConnectTimeout 6); run-watch per lane (bases 05febe5 / 1c4d24a, d7 34, budgets 10/3/5/4; PHASE-BUDGET on small lanes and SCOPE/HANDOFF-Gaia are artifacts); real GUARD/TRIGGER → PushNotification; gpu.lock one holder; no paid API; `python kas/check_corpus.py counts` TOTAL → log; Note5 free. When DCS4 is back: tell Gaia/Vera/Dana, and watch Vera's 32b result (if item:22 is dropped and S4B-02/03 pass, run the tester on S4B-01..04, then tell Gaia to restart with all stages + --redo item:19; if not, it goes to the user). Don't use a Get-Process/Win32_Process pipeline; use Li
+… [250 chars truncated]
+```
+
+<details><summary>Tool result</summary>
+
+```
+[This command modified 2 files you've previously read: .planning\prompts\SUPERVISOR-STATUS.md, .planning\prompts\supervisor-Sofia-log.md. Call Read before editing.]
+```
+
+</details>
+
+<details><summary>Tool result</summary>
+
+```
+Next wakeup scheduled for 22:22:00 (in 2743s). If you owe the user a status update this tick, write it now as ordinary response text; then end the turn — the harness re-invokes you when the wakeup fires or a task-notification arrives.
+```
+
+</details>
+
+## 🤖 Claude — 2026-11-29 21:36
+
+DCS4 is still unreachable, so all GPU and DCS4 work is waiting. ssh times out after about 7 seconds. The lanes resume on their own once it's back; if it needs a wake-up or a login, that's on your side.
+
+Mila's media extraction on Note5 continues: 183 of 282 lessons have media, and 182 are transcribed. Nothing has been deleted, and Note5 has 95 GB free.
+
+Next check is at 22:22.
+
+**Tool: Bash**
+
+```
+{
+ "command": "cd /c/Projects/KAS-Knowledge-Assimilation; echo \"- $(date +%H:%M) Dana: Note5 hashes done, 282 of 282 (183 from the manifest, 99 hashed), 0 errors (store-hash-note5.csv). DCS4 side still waits. 0 deletes.\" >> .planning/prompts/supervisor-Sofia-log.md; sed -i 's/· Note5 hashes running (PID 22684) ·/· Note5 hashes DONE 282\\/282 ·/' .planning/prompts/SUPERVISOR-STATUS.md",
+ "description": "Log Dana's hash result and update board"
+}
+```
+
+<details><summary>Tool result</summary>
+
+```
+[This command modified 2 files you've previously read: .planning\prompts\supervisor-Sofia-log.md, .planning\prompts\SUPERVISOR-STATUS.md. Call Read before editing.]
+```
+
+</details>
+
+## 🤖 Claude — 2026-11-29 22:18
+
+Dana has hashed all 282 videos on the Note5 side, with no errors. Matching them against the DCS4 copies starts when DCS4 is reachable again, and nothing gets deleted before that. Next check is at 22:22.
