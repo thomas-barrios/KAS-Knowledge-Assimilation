@@ -1,6 +1,6 @@
 # Handoff: gpu-Gaia
 
-Updated: 2026-11-30 18:59 · state: HOLD (resumed by user; waiting for supervisor GO + kas.db on DCS4) · last commit: 2b414e5
+Updated: 2026-11-30 19:08 · state: RUNNING on DCS4 (local mode), queue PID 20060 since 19:07:11, baseline undescribed=242 unembedded=11 unverified_facts=43 · last commit: f37d51b
 Brief: `.planning/prompts/gpu-Gaia-brief.md`
 
 ## Progress
