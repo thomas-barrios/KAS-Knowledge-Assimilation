@@ -8,6 +8,6 @@ RAW = CORPUS_ROOT / "raw"      # staging per source (was GTM D:\Projects\data\<s
 MEDIA = CORPUS_ROOT / "media"  # audio, keyframes, transcripts, videos (was GTM D:\Projects\data\youtube)
 REPO = CORPUS_ROOT / "repo"    # content-addressed copies (was GTM C:\InfonovaRepo)
 
-SECRETS = Path(os.environ.get("KAS_SECRETS", r"C:\KAS-Corpus\secrets"))  # outside repo and corpus
+SECRETS = Path(os.environ.get("KAS_SECRETS") or (r"D:\Projects\data\secrets" if __import__("socket").gethostname().upper() == "DCS4" else r"C:\Projects\data\secrets"))  # per host, outside repo and corpus
 
 CONFIG = {"db_path": str(DB_PATH)}  # GTM db.py read this from config.json
