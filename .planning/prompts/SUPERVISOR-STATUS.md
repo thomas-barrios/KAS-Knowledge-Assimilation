@@ -38,8 +38,9 @@ Budget: step 5: 14 of 24 pts (7d 34 → 48 %)
 
 ## Needs the user
 
-- [KAS-A1] Optional, any time: on Note5, remove the stale C:\KAS-Corpus\learning\gpu.lock, gpu-queue.STOP and the staging folder C:\KAS-Corpus\KAS-final (Note5's kas.db stays as a backup)
+none
 
+- Closed 19:47 [KAS-A1]: on Note5, the stale gpu.lock, gpu-queue.STOP and C:\KAS-Corpus\KAS-final (a copy of the DCS4 kas.db, same sha) removed by the supervisor on the user's "do it"; Note5's own kas.db kept.
 - Decided 19:17: fact check stays 32b + guard.
 - Closed 19:18: C:\KAS on DCS4 removed by the user. Closed ~19:25: C:\KAS-Corpus\code removed by the user (decision #9).
 - Rule (user, via WAS): DCS4's 4090 is shared with GTM; KAS GPU 03 goes first; KAS announces GPU start/end to KAS-owner-Anny. Announced start 19:07.
