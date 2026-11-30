@@ -34,8 +34,9 @@ def make_db(dossier):
 
 def base():
     return {"concepts": [], "legal_refs": [], "procedures": [], "examples": [], "risks": [],
+            # model-path fixture: a quote without negation, so the negation guard leaves it to the model
             "checklists": [fact("verificar se o imóvel está ocupado antes de arrematar", "00:19",
-                                "não deixe de arrematar um imóvel porque ele está ocupado")],
+                                "arrematar um imóvel porque ele está ocupado")],
             "figures": [fact("90% dos imóveis ocupados são desocupados de forma amigável", "00:41",
                              "90% das vezes o imóvel ocupado é desocupado de forma amigável"),
                         fact("o curso tem 12 módulos", "00:10", "bem-vindos ao módulo de desocupação")]}
@@ -139,6 +140,69 @@ def test_unverified_fact_is_retried():
     s, _, _, calls = run(con, {"F2": "not_stated"})
     assert calls == [["F2"]] and s["dropped"] == 1
     assert all(f["check"] == "supported" for f in facts(con))
+
+
+ITEM22 = fact("verificar se o imóvel está ocupado antes de arrematar", "00:19",
+              "não deixe de arrematar um imóvel porque ele está ocupado")
+KEEPS_NEG = fact("Não entrar em contato com o ocupante antes de arrematar", "00:53",
+                 "não entre em contato com o ocupante antes mesmo de arrematar")
+
+
+def test_guard_drops_item22_inversion():
+    d = base()
+    d["checklists"] = [ITEM22]
+    con = make_db(d)
+    tmp = Path(tempfile.mkdtemp())
+    g = V.guard_refs(con, ["item:22"], dropped_path=tmp / "d.jsonl", log_path=tmp / "l.log")
+    assert (g["guarded"], g["dropped"], g["changed"]) == (3, 1, ["item:22"]), g
+    assert ITEM22["text"] not in [f["text"] for f in facts(con)]
+    x = json.loads((tmp / "d.jsonl").read_text(encoding="utf-8"))
+    assert x["verdict"] == "negation_guard" and x["fact"]["t"] == "00:19" and "nao" in x["reason"]
+
+
+def test_guard_keeps_fact_with_negation_and_untouched_without():
+    d = base()
+    d["risks"] = [KEEPS_NEG]
+    con = make_db(d)
+    before = facts(con)
+    tmp = Path(tempfile.mkdtemp())
+    g = V.guard_refs(con, ["item:22"], dropped_path=tmp / "d.jsonl", log_path=tmp / "l.log")
+    assert g["dropped"] == 0 and g["changed"] == [] and facts(con) == before
+    assert V.negation_guard(KEEPS_NEG) is None
+    assert V.negation_guard(fact("x", "00:41", "90% das vezes o imóvel ocupado")) is None
+    assert V.negation_guard(fact("evitar o contato", "00:53", "Nunca procure o ocupante")) is not None
+
+
+def test_guard_runs_before_model_in_verify_refs():
+    d = base()
+    d["checklists"].append(ITEM22)
+    con = make_db(d)
+    seen = []
+
+    def chat(title, group, model):
+        seen.extend(b for _, b in group)
+        return {"checks": [{"id": f, "verdict": "supported", "reason": ""} for f, _ in group]}
+    tmp = Path(tempfile.mkdtemp())
+    s = V.verify_refs(con, ["item:22"], V.MODEL, 1, chat=chat, dropped_path=tmp / "d.jsonl", log_path=tmp / "l.log")
+    assert s["guarded"] == 1 and s["dropped"] == 1 and s["kept"] == 3 and s["changed"] == ["item:22"], s
+    assert not any("não deixe de arrematar" in b for b in seen)  # never sent to the model
+
+
+def test_guard_only_touches_no_ollama():
+    d = base()
+    d["checklists"] = [ITEM22]
+    con = make_db(d)
+
+    def boom(*a, **k):
+        raise AssertionError("Ollama called")
+    old = (V.common.ollama, V.common.chat_json, V.ask)
+    V.common.ollama = V.common.chat_json = V.ask = boom
+    try:
+        tmp = Path(tempfile.mkdtemp())
+        g = V.guard_refs(con, ["item:22"], dropped_path=tmp / "d.jsonl", log_path=tmp / "l.log")
+    finally:
+        V.common.ollama, V.common.chat_json, V.ask = old
+    assert g["dropped"] == 1
 
 
 def test_window_and_split():

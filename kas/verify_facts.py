@@ -9,6 +9,8 @@ and written to verify-dropped.jsonl. A fact the model doesn't return, or a malfo
   python kas/verify_facts.py --modules 362,371          # lock + idle gate + tunnel, verify, re-embed changed facts
   python kas/verify_facts.py --modules 362 --counts     # per-lesson fact counts, no model
   python kas/verify_facts.py --refs item:22 --redo
+  python kas/verify_facts.py --guard-only --modules 362,371   # negation guard only (no GPU, no Ollama)
+  python kas/verify_facts.py --embed-refs item:22,item:31      # re-embed changed facts (lock + gate + tunnel)
 
 Library: verify_refs(con, refs, model, parallel) -> stats; the caller holds gpu.lock and has OLLAMA_HOST set
 (gpu-Gaia calls it after each describe batch, before embed).
@@ -237,12 +239,55 @@ def apply(con, ref, todo, verdicts, model=MODEL, dropped_path=None, check_model=
     return stats
 
 
+NEGATIONS = {"nao", "nunca", "jamais", "nem"}  # accent- and case-folded (D.fold)
+
+
+def negation_guard(f):
+    """Reason string if the quote has a negation word and the fact text has none (an inverted claim), else None."""
+    q = NEGATIONS & set(D.fold(f.get("quote")).split())
+    if q and not NEGATIONS & set(D.fold(f.get("text")).split()):
+        return f"quote has negation ({', '.join(sorted(q))}), fact text has none"
+    return None
+
+
+def guard_refs(con, refs, model=MODEL, dropped_path=None, log_path=None):
+    """Deterministic pass, no model: drop every fact of these refs that negation_guard flags (whatever its check).
+    Returns {"guarded": facts looked at, "dropped", "changed": [refs]}."""
+    tot = {"guarded": 0, "dropped": 0, "changed": []}
+    for ref in refs:
+        d = dossier(con, ref, model)
+        if not d:
+            continue
+        todo, verdicts, i = [], {}, 0
+        for c in D.CATEGORIES:
+            for f in d.get(c) or []:
+                tot["guarded"] += 1
+                why = negation_guard(f)
+                if why:
+                    todo.append((f"G{i}", c, f))
+                    verdicts[f"G{i}"] = ("negation_guard", why)
+                i += 1
+        if not todo:
+            continue
+        s = apply(con, ref, todo, verdicts, model, dropped_path, "negation_guard")
+        log(f"GUARD {ref} dropped={s['dropped']}: " + "; ".join(f"@{f.get('t')} {f.get('text')}" for _, _, f in todo),
+            log_path)
+        tot["dropped"] += s["dropped"]
+        if s["dropped"]:
+            tot["changed"].append(ref)
+    return tot
+
+
 def verify_refs(con, refs, model=MODEL, parallel=1, redo=False, chat=None, dropped_path=None, log_path=None,
                 check_model=None):
     """Verify the facts of these lesson refs. The caller holds gpu.lock (DCS4 idle) and has OLLAMA_HOST set.
     model = the describe rows' model (qwen3:14b); check_model = the checking model (default: model).
-    Returns {"verified", "kept", "dropped", "unverified", "changed": [refs whose fact list shrank]}."""
-    tot = {"verified": 0, "kept": 0, "dropped": 0, "unverified": 0, "changed": []}
+    The negation guard runs first on every fact of the refs (dropped as verdict negation_guard, no model call).
+    Returns {"verified", "kept", "dropped" (guard + model), "unverified", "guarded", "changed": [refs whose facts shrank]}."""
+    refs = list(refs)
+    g = guard_refs(con, refs, model, dropped_path, log_path)  # before the model: guarded facts never reach it
+    tot = {"verified": 0, "kept": 0, "dropped": g["dropped"], "unverified": 0, "changed": list(g["changed"]),
+           "guarded": g["dropped"]}
     jobs = [(ref, *prepare(con, ref, model, redo)) for ref in refs]  # DB reads stay on the caller's thread
     jobs = [j for j in jobs if j[2]]
     with ThreadPoolExecutor(max_workers=max(1, parallel)) as ex:
@@ -259,7 +304,7 @@ def verify_refs(con, refs, model=MODEL, parallel=1, redo=False, chat=None, dropp
                 log_path)
             for k in ("verified", "kept", "dropped", "unverified"):
                 tot[k] += s[k]
-            if s["dropped"]:
+            if s["dropped"] and ref not in tot["changed"]:
                 tot["changed"].append(ref)
     return tot
 
@@ -396,8 +441,16 @@ def main():
     ap.add_argument("--redo", action="store_true", help="also re-check facts already marked supported")
     ap.add_argument("--counts", action="store_true", help="print per-lesson fact counts and exit (no model)")
     ap.add_argument("--no-embed", action="store_true")
+    ap.add_argument("--guard-only", action="store_true", help="negation guard only: no GPU, no Ollama, no re-embed")
+    ap.add_argument("--all", action="store_true", help="--guard-only / --counts: every described lesson")
+    ap.add_argument("--embed-refs", type=lambda s: [x for x in s.split(",") if x],
+                    help="only re-embed the facts of these refs (gpu.lock + idle gate + tunnel)")
     a = ap.parse_args()
-    if set(a.modules) - {362, 371}:
+    if a.all:
+        if not (a.guard_only or a.counts):
+            raise SystemExit("--all only with --guard-only or --counts")
+        a.modules = None
+    elif set(a.modules) - {362, 371}:
         raise SystemExit("this lane runs on modules 362 and 371 only")
     con = common.connect(a.db)
     lessons = D.lessons(con, a.modules)
@@ -406,6 +459,22 @@ def main():
             print(f"{mod} {ref} {title}: {n} facts {by}")
         return
     refs = [ref for ref, _, _, _ in lessons if not a.refs or ref in a.refs]
+    if a.guard_only:
+        g = guard_refs(con, refs, a.model)
+        print(f"guarded={g['guarded']} dropped={g['dropped']} changed={','.join(g['changed']) or '-'}")
+        return
+    if a.embed_refs:
+        take_gpu()
+        tun = None
+        try:
+            tun = tunnel()
+            rc = reembed(con, a.embed_refs, a.modules)
+        finally:
+            release()
+            if tun and tun.poll() is None:
+                tun.terminate()
+                log("TUNNEL stopped")
+        raise SystemExit(rc)
     take_gpu()
     tun = None
     try:
