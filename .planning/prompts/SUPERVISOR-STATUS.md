@@ -41,7 +41,9 @@ Budget: step 5: 14 of 24 pts (7d 34 → 48 %)
 - [KAS-A1] Optional, any time: on Note5, remove the stale C:\KAS-Corpus\learning\gpu.lock, gpu-queue.STOP and the staging folder C:\KAS-Corpus\KAS-final (Note5's kas.db stays as a backup)
 
 - Decided 19:17: fact check stays 32b + guard.
-- Closed 19:18: C:\KAS on DCS4 removed by the user.
+- Closed 19:18: C:\KAS on DCS4 removed by the user. Closed ~19:25: C:\KAS-Corpus\code removed by the user (decision #9).
+- Rule (user, via WAS): DCS4's 4090 is shared with GTM; KAS GPU 03 goes first; KAS announces GPU start/end to KAS-owner-Anny. Announced start 19:07.
+- FYI: C:\KAS-Corpus\learning\_note5-final (18:14 pre-checkpoint kas.db + wal) is superseded by the 19:04 checkpointed copy in use; kept as a backup, not placed.
 - Closed 19:06: DCS4 is the KAS home; switchover done (kas.db copied by WAS, Maya check 96c704c).
 - FYI: Note5's last verify (28 lessons, 17:31) was cut by the stop; DCS4's first verify re-checks them (30 lessons), so batch 1 runs longer.
 - FYI: DCS4 check found a 0-byte kas.db-wal + shm from a read at 19:04; the hash still equals Note5's, accepted.
