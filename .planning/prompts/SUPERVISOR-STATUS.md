@@ -43,7 +43,7 @@ none
 - Closed 19:47 [KAS-A1]: on Note5, the stale gpu.lock, gpu-queue.STOP and C:\KAS-Corpus\KAS-final (a copy of the DCS4 kas.db, same sha) removed by the supervisor on the user's "do it"; Note5's own kas.db kept.
 - Decided 19:17: fact check stays 32b + guard.
 - Closed 19:18: C:\KAS on DCS4 removed by the user. Closed ~19:25: C:\KAS-Corpus\code removed by the user (decision #9).
-- Rule (user, via WAS): DCS4's 4090 is shared with GTM; KAS GPU 03 goes first; KAS announces GPU start/end to KAS-owner-Anny. Announced start 19:07.
+- Decided 19:46 (user, in force): DCS4's 4090 is shared with GTM; KAS GPU 03 goes first; KAS announces GPU start/end to KAS-owner-Anny. Announced start 19:07.
 - FYI: C:\KAS-Corpus\learning\_note5-final (18:14 pre-checkpoint kas.db + wal) is superseded by the 19:04 checkpointed copy in use; kept as a backup, not placed.
 - Closed 19:06: DCS4 is the KAS home; switchover done (kas.db copied by WAS, Maya check 96c704c).
 - FYI: Note5's last verify (28 lessons, 17:31) was cut by the stop; DCS4's first verify re-checks them (30 lessons), so batch 1 runs longer.
