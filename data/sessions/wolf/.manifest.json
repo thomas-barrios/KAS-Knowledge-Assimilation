@@ -19,8 +19,8 @@
   ],
   "title": "KAS-monitor-Nina",
   "start": "2026-11-29T14:16:25.883Z",
-  "summary": "I've read the new commit-and-push rule in ~/.claude/CLAUDE.md.",
-  "mtime": 1796069754025.136
+  "summary": "I wrote my handoff at .planning/handoff/monitor-Nina.md for the move to DCS4, pushed it as e412284, and sent the hash to KAS-supervisor-Sofia.",
+  "mtime": 1796070019233.1152
  },
  "3094669f-6279-4412-9764-1b3302a54210": {
   "file": "2026-11-29-08-30-16---00-Claude-in-Chrome-browser-automation.md",
@@ -411,7 +411,7 @@
   "title": "KAS-gpu-Gaia",
   "start": "2026-11-29T14:29:15.624Z",
   "summary": "Batch 2's check has been running since 16:33.",
-  "mtime": 1796069741658.3977
+  "mtime": 1796069966467.7236
  },
  "85121390-8af5-4d69-96a7-e79d40c39fba": {
   "file": "2026-11-28-17-57-26---00-Note5-project-location.md",
@@ -727,8 +727,8 @@
   ],
   "title": "KAS-migrate-Maya",
   "start": "2026-11-30T19:40:47.643Z",
-  "summary": "I checked your ~/.claude/CLAUDE.md and the new commit-and-push rule is there, so I'm following it from now on.",
-  "mtime": 1796069819972.7595
+  "summary": "The switchover checklist is written and pushed in bf5ef77, and I've sent that hash to KAS-supervisor-Sofia; the hourly auto-sync committed on top of it, so…",
+  "mtime": 1796070022409.5125
  },
  "a2315f27-5e92-4d82-abc0-d8f0fff19e6f": {
   "file": "2026-11-29-14-08-47---00-KAS-store-Dana.md",
@@ -822,7 +822,7 @@
   "title": "KAS-owner-Anny",
   "start": "2026-11-29T13:00:36.094Z",
   "summary": "The KAS sessions are getting ready to move to DCS4.",
-  "mtime": 1796069861823.464
+  "mtime": 1796069862557.4873
  },
  "bbd5afa5-8e41-4c4a-8ceb-ead6c6a4b6a8": {
   "file": "2026-11-30-12-56-59---00-KAS-store-Dana.md",
@@ -932,13 +932,13 @@
     "key": "bfus5yejr",
     "depth": 1,
     "short": "bfus5yejr",
-    "file": "2026-11-29-10-00-13---41-17-15-task-bfus5yejr.txt"
+    "file": "2026-11-29-10-00-13---41-18-00-task-bfus5yejr.txt"
    }
   ],
   "title": "KAS-supervisor-Sofia",
   "start": "2026-11-29T13:00:13.967Z",
-  "summary": "Maya pushed her handoff (726bf36).",
-  "mtime": 1796069839541.3435
+  "summary": "At 17:22, step 5's queue is running normally on Note5, about 3–4 min per lesson.",
+  "mtime": 1796070145814.2983
  },
  "c7702dcd-239a-4b85-b408-e1abf4f8c050": {
   "file": "2026-11-28-21-12-32---00-WAS-Wolf-AI-Setup-repository.md",
