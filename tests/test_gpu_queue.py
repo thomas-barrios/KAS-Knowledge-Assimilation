@@ -453,7 +453,7 @@ def test_end_ready_needs_both_stages_step4_and_no_end_json():
 
 
 def test_run_runs_end_chain_once_under_own_lock_then_exits():
-    names = ["idle_gate", "next_job", "end_ready", "run_end", "disk_free_gb", "stop_tunnel", "STOP", "do_job"]
+    names = ["idle_gate", "next_job", "end_ready", "run_end", "disk_free_gb", "stop_tunnel", "STOP", "do_job", "end_guard"]
     saved = {k: getattr(G, k) for k in names}
     seen = []
     try:
@@ -462,6 +462,7 @@ def test_run_runs_end_chain_once_under_own_lock_then_exits():
         G.end_ready = lambda stages: True
         G.run_end = lambda: seen.append(G.lock_holder())
         G.do_job = lambda *a: seen.append("job")
+        G.end_guard = lambda: (0, 0)
         G.disk_free_gb = lambda: 999
         G.stop_tunnel = lambda: None
         G.STOP = TMP / "no-such.STOP"
@@ -475,6 +476,72 @@ def test_run_runs_end_chain_once_under_own_lock_then_exits():
         for k, v in saved.items():
             setattr(G, k, v)
 
+
+def test_describe_slice_and_failures_only_inside_the_limit_slice():
+    """60 ready modules, --limit 10 reaches only the first: only slice modules go to describe and are judged."""
+    db = TMP / "slice.db"
+    con = _course_db(db)
+    iid = 100
+    for mod in range(600, 660):
+        for _ in range(3):
+            iid += 1
+            extra = json.dumps({"lesson": {"id": iid, "title": f"L{iid}", "module": {"id": mod}}})
+            con.execute("INSERT INTO items (id, source_key, path, kind, extra) VALUES (?, 'curseduca:learning', ?, "
+                        "'transcript', ?)", (iid, f"transcripts/s{iid}.txt", extra))
+    con.execute("INSERT INTO describe (ref, dossier, model) VALUES ('item:101', '{}', 'qwen3:14b')")
+    con.commit()
+    con.close()
+    mods = list(range(600, 660))
+    assert G.describe_slice(mods, 10, db) == [600, 601, 602, 603]   # 2 + 3 + 3 + 2 undescribed
+    saved = {k: getattr(G, k) for k in ("run_describe", "run_verify", "course_state", "describe_slice")}
+    st = {m: 3 for m in mods}
+    seen = []
+
+    def describe_ok(m):
+        seen.append(list(m))
+        for x in m:
+            st[x] = 0
+        return 0
+    try:
+        G.describe_slice = lambda m, n: [x for x in m if st[x]][:4]
+        G.run_describe = describe_ok
+        G.run_verify = lambda m: {"verified": 1, "changed": []}
+        G.course_state = lambda: {"mods": {m: {"undesc": n, "unemb": 0} for m, n in st.items()},
+                                  "describe": [], "embed": []}
+        failed = {}
+        for _ in range(3):
+            G.do_job("describe", [m for m in mods if st[m]], failed)
+        assert seen[0] == [600, 601, 602, 603] and failed == {}  # modules outside the slice never counted
+        G.run_describe = lambda m: 0                              # slice stuck: only slice modules counted
+        G.do_job("describe", [m for m in mods if st[m]], failed)
+        G.do_job("describe", [m for m in mods if st[m]], failed)
+        assert set(failed) == {("describe", m) for m in (612, 613, 614, 615)} and set(failed.values()) == {2}
+    finally:
+        for k, v in saved.items():
+            setattr(G, k, v)
+
+
+def test_run_holds_end_chain_while_undescribed_and_exits_nonzero():
+    names = ["idle_gate", "next_job", "end_ready", "run_end", "disk_free_gb", "stop_tunnel", "STOP", "course_state"]
+    saved = {k: getattr(G, k) for k in names}
+    seen = []
+    try:
+        G.idle_gate = lambda **kw: True
+        G.next_job = lambda failed, stages: None                   # queue empty because jobs are stuck
+        G.end_ready = lambda stages: True
+        G.run_end = lambda: seen.append("end")
+        G.course_state = lambda: {"mods": {500: {"undesc": 3, "unemb": 0}}, "describe": [500], "embed": []}
+        G.disk_free_gb = lambda: 999
+        G.stop_tunnel = lambda: None
+        G.STOP = TMP / "no-such.STOP"
+        assert G.run(idle_exit_min=0) == 2 and seen == []
+        assert "END held: 3 undescribed" in G.LOG.read_text(encoding="utf-8")
+        G.course_state = lambda: {"mods": {500: {"undesc": 0, "unemb": 0}}, "describe": [], "embed": []}
+        G.run(idle_exit_min=0)
+        assert seen == ["end"]
+    finally:
+        for k, v in saved.items():
+            setattr(G, k, v)
 
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]

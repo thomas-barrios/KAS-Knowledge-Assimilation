@@ -775,6 +775,10 @@ def run_end(db=None, capture=None, verify=None, reembed=None, end_path=None):
 
 def end_locked():
     """--end: take the lock (no gate: DCS4's GPU is KAS's alone), run the chain, free the lock."""
+    u, e = end_guard()
+    if u or e:
+        log(f"END held: {u} undescribed, {e} unembedded outside {sorted(SKIP_MODULES)}; --end refused")
+        return 2
     wait_lock_free()
     while not acquire():
         wait_lock_free()
@@ -813,6 +817,25 @@ def next_job(failed, stages=STAGES):
     return None
 
 
+def describe_slice(mods, n, db=None):
+    """Modules that describe_course --modules <mods> --limit n will actually reach: the first n undescribed
+    registered transcripts of mods in item-id order (describe_course.lessons order)."""
+    con = sqlite3.connect(f"file:{db or DB_PATH}?mode=ro", uri=True, timeout=30)
+    try:
+        have = {r for (r,) in con.execute("SELECT ref FROM describe WHERE model=?", (DESCRIBE_MODEL,))}
+        out = []
+        for i, extra in con.execute("SELECT id, extra FROM items WHERE kind='transcript' AND dup_of IS NULL "
+                                    "ORDER BY id"):
+            m = ((json.loads(extra or "{}").get("lesson") or {}).get("module") or {}).get("id")
+            if m in mods and f"item:{i}" not in have:
+                out.append(m)
+                if len(out) >= n:
+                    break
+        return sorted(set(out), key=list(mods).index)
+    finally:
+        con.close()
+
+
 def do_job(stage, payload, failed):
     if stage in ("transcribe", "diarize"):
         for s in (run_transcribe if stage == "transcribe" else run_diarize)(payload):
@@ -820,6 +843,10 @@ def do_job(stage, payload, failed):
         return
     global DESCRIBE_N
     key = "undesc" if stage == "describe" else "unemb"
+    if stage == "describe":
+        # only the modules the --limit slice reaches go to describe (and get judged); bug 2026-11-30 20:44:
+        # all ready modules went in, --limit 10 moved only the first, ~50 others were marked FAIL after 2 batches
+        payload = describe_slice(payload, DESCRIBE_N) or payload
     before = {m: d[key] for m, d in course_state()["mods"].items() if m in payload}
     t0 = time.time()
     rc = (run_describe if stage == "describe" else run_embed)(payload)
@@ -834,11 +861,18 @@ def do_job(stage, payload, failed):
             if GATE:  # GTM gate: keep each batch within ~10 min of GPU
                 DESCRIBE_N = max(1, min(24, int((GPU_S - 60) / per)))
             log(f"  describe+verify {per:.0f}s ({per / 60:.1f} min) per lesson: next describe batch {DESCRIBE_N}")
-    for m in payload:
-        if rc or after.get(m, 0) >= before.get(m, 0):  # no progress on this module
+    # no progress is judged on the whole batch (sum over the slice), never per module
+    if rc or sum(after.get(m, 0) for m in payload) >= sum(before.get(m, 0) for m in payload):
+        for m in payload:
             failed[(stage, m)] = failed.get((stage, m), 0) + 1
             if failed[(stage, m)] >= 2:
                 log(f"FAIL {stage} module {m}: no progress twice, left for the human")
+
+
+def end_guard(cs=None):
+    """(undescribed, unembedded) outside SKIP_MODULES; the end chain may run only when both are 0."""
+    cs = cs or course_state()
+    return (sum(d["undesc"] for d in cs["mods"].values()), sum(d["unemb"] for d in cs["mods"].values()))
 
 
 def run(once=False, idle_exit_min=120, stages=STAGES, redo_refs=(), end=True):
@@ -854,6 +888,10 @@ def run(once=False, idle_exit_min=120, stages=STAGES, redo_refs=(), end=True):
                 return
             job = next_job(failed, stages)
             if not job and end and end_ready(stages):
+                u, e = end_guard()
+                if u or e:  # the queue is empty only because jobs are stuck: never end on that
+                    log(f"END held: {u} undescribed, {e} unembedded outside {sorted(SKIP_MODULES)}; left for the human")
+                    return 2
                 job = ("end", None)  # nothing left to describe/embed: run the end chain under the lock, then exit
             if not job:
                 empty_since = empty_since or time.time()
@@ -933,4 +971,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
