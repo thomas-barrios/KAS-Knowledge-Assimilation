@@ -56,7 +56,7 @@ None.
 
 | Version | Date (local) | By | What changed |
 | --- | --- | --- | --- |
-| v04 | 2026-11-30 18:20 | Claude (KAS-supervisor-Sofia, on the user's word) | Where things live: DCS4 is the KAS home (code D:\Projects\KAS-Knowledge-Assimilation, corpus C:\KAS-Corpus, choice "a"), Note5 is the interface and keeps its copy; switchover after step 5. Secrets: Note5 C:\Projects\data\secrets, mirrored at DCS4 D:\Projects\data\secrets, chosen per host (52c9179) |
+| v04 | 2026-11-30 17:00 | Claude (KAS-supervisor-Sofia, on the user's word) | Where things live: DCS4 is the KAS home (code D:\Projects\KAS-Knowledge-Assimilation, corpus C:\KAS-Corpus, choice "a"), Note5 is the interface and keeps its copy; switchover after step 5. Secrets: Note5 C:\Projects\data\secrets, mirrored at DCS4 D:\Projects\data\secrets, chosen per host (52c9179) |
 | v03 | 2026-11-30 14:53 | Claude (KAS-owner-Anny, on the user's word) | plan-lite: Status column on Steps (1-4 done with date + commit, 5 doing) |
 | v02 | 2026-11-29 14:09 | Claude (KAS-supervisor-Sofia) | Where things live: videos on DCS4 with a Note5 symlink (user's decision); media on DCS4's CPU; kas.db stays on Note5. 2026-11-30: videos stay on Note5 after all ("keep videos"), and DCS4 holds a verified copy; no symlink. 2026-11-30 14:35: GPU rule: DCS4 GPU is KAS-only (user: GTM is done), no idle gate, still one job at a time via gpu.lock |
 | v01 | 2026-11-28 | Claude | Earlier history |
