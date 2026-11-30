@@ -59,6 +59,27 @@ def test_idle_gate_abort_on_busy():
     assert G.idle_gate(util=lambda: 0, checks=3, poll=0, sleep=lambda s: None, abort_on_busy=True) is True
 
 
+def test_idle_gate_unreachable_is_not_idle():
+    def boom():
+        raise TimeoutError("ssh")
+    seq = iter([None, boom, None, 0, 0])
+    def util():
+        v = next(seq)
+        return v() if callable(v) else v
+    sleeps = []
+    assert G.idle_gate(util=util, checks=2, poll=60, sleep=sleeps.append) is True
+    assert sleeps == [60, 60, 60, 60]  # polls at the normal pace, no fast loop
+    assert G.idle_gate(util=lambda: None, checks=5, poll=0, sleep=lambda s: None, abort_on_busy=True) is False
+
+
+def test_missing_transcript_stays_pending():
+    tdir = TMP / "t5"
+    tdir.mkdir()
+    rows = [row(71), row(72)]
+    (tdir / f"{G.stem(rows[0])}.json").write_text("{}")  # batch dropped mid-way: only the first came back
+    assert [r["lesson"]["id"] for r in G.pending_transcribe(rows, tdir)] == [72]
+
+
 def test_pick_batch_limits():
     assert len(G.pick_batch([row(i, dur=900) for i in range(1, 8)], max_s=3600, max_n=10)) == 4  # explicit caps
     assert len(G.pick_batch([row(i, dur=60) for i in range(1, 60)])) == 40                      # lesson cap

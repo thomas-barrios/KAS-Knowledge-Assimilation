@@ -126,15 +126,20 @@ def idle_gate(util=None, checks=IDLE_CHECKS, pct=IDLE_PCT, poll=POLL_S, sleep=ti
     util = util or L.gpu_util
     quiet, busy_logged = 0, False
     while quiet < checks:
-        u = util()
+        try:
+            u = util()
+        except Exception as e:  # ssh hang past its timeout, DCS4 unreachable: unknown = not idle
+            log(f"GATE DCS4 unreachable ({type(e).__name__}): waiting")
+            u = None
         if u is not None and u <= pct:
             quiet += 1
         else:
+            why = "unreachable (no reading)" if u is None else f"GPU {u}% busy"
             if abort_on_busy:
-                log(f"GATE DCS4 GPU {u}% busy: lock released, waiting")
+                log(f"GATE DCS4 {why}: lock released, waiting")
                 return False
             if quiet or not busy_logged:
-                log(f"GATE DCS4 GPU {u}% busy: waiting (GTM keeps it)")
+                log(f"GATE DCS4 {why}: waiting")
                 busy_logged = True
             quiet = 0
         if quiet < checks:
