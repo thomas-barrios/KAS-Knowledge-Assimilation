@@ -8,7 +8,7 @@ Brief: `.planning/prompts/store-Dana-brief.md` · scope narrowed by KAS-supervis
 - [x] 01 copy: robocopy done 19:55, 282 of 282 files, 0 failed, 199.681 GB (`C:\KAS-Corpus\learning\store-copy.log`)
 - [x] 01 Note5 hashes: `C:\KAS-Corpus\learning\store-hash-note5.csv` 282 of 282 (183 manifest, 99 hashed), 0 errors
 - [x] 01 ST-01 `store-verify.csv` match=True 282 of 282 (DCS4 hashed locally, `store-hash-dcs4.csv`)
-- [ ] 01 ST-02 turma38 media on DCS4 running: cmd PID 16776, 20 lessons, log `C:\KAS-Corpus\learning\store-media-turma38.log`, rows in DCS4 `C:\KAS-Corpus\learning\media\manifest.jsonl` (2 of 20 at ~00:30). Then copy DCS4 `media\audio` + `media\frames` new files to Note5; `store_dcs4.py merge` into the Note5 manifest only after Mila stops
+- [x] 01 ST-02 turma38 media on DCS4: 19 ok (4534 Roadmap has no video); audio + frames copied to Note5 (sizes/counts match); merged: Note5 manifest 282 ok/dup, 282 unique ids (Mila stopped 07:51)
 - [ ] 02 cutover: only on KAS-supervisor-Sofia's go. No deletes before that
 
 ## Next
@@ -19,7 +19,8 @@ Brief: `.planning/prompts/store-Dana-brief.md` · scope narrowed by KAS-supervis
 
 ## Blockers
 
-- none (DCS4 was down 21:18 to 00:09)
+- 2026-11-30: cutover step (3) delete was DENIED by the Claude Code permission classifier (destructive action). 0 files deleted, 282 still on Note5. Needs the user, not a peer: either run it themselves (`! python kas/store_dcs4.py delete C:\KAS-Corpus\learning\store-verify.csv C:\KAS-Corpus\learning\media\videos C:\KAS-Corpus\learning\store-deletes.log`) or add a permission rule. After that: remove empty folder, `cmd /c mklink /D C:\KAS-Corpus\learning\media\videos \\DCS4\C$\KAS-Corpus\learning\media\videos`, `check_corpus.py counts` (mp4 282)
+- (earlier) DCS4 was down 21:18 to 00:09
 
 ## Notes for the next session
 
