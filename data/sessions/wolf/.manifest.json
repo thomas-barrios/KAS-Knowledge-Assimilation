@@ -286,16 +286,16 @@
   ],
   "title": "KAS-supervisor-Sofia",
   "start": "2026-11-29T13:00:13.967Z",
-  "summary": "All 282 videos are now on DCS4 (199.7 GB, finished 19:55), and robocopy reports 0 failures.",
-  "mtime": 1795993061994.0918
+  "summary": "Gaia caught a bug before it cost anything.",
+  "mtime": 1795997976891.491
  },
  "b6918713-2dde-470e-82c2-146274169764": {
   "file": "2026-11-29-10-00-36---00-KAS-owner-Anny.md",
   "comps": [],
   "title": "KAS-owner-Anny",
   "start": "2026-11-29T13:00:36.094Z",
-  "summary": "Three things are waiting on you.",
-  "mtime": 1795974997224.2703
+  "summary": "The run is well behind the 20:00–21:00 estimate: the full-course labelling hasn't started, and media won't finish until after midnight.",
+  "mtime": 1795997981910.459
  },
  "8d054c75-6a0b-4d66-98ea-246e43f9ab2d": {
   "file": "2026-11-29-10-57-55---00-You-are-session-KAS-label-Lara-(lane-label-Lara-of-project-KAS,-C--Projects-KAS-.md",
@@ -448,7 +448,7 @@
   "title": "KAS-label-Lara lane coordination",
   "start": "2026-11-29T14:07:22.492Z",
   "summary": "That was the last of my old monitors expiring; nothing left running.",
-  "mtime": 1795990043603
+  "mtime": 1795997243623
  },
  "0b7dc2a9-bddf-47bb-b621-a48fe8b5008d": {
   "file": "2026-11-29-11-16-25---00-KAS-monitor-Nina.md",
@@ -456,7 +456,7 @@
   "title": "KAS-monitor-Nina",
   "start": "2026-11-29T14:16:25.883Z",
   "summary": "The usage watch is still running and the level is still ok (5-hour window 2%, 7-day window 37%), so it had nothing to report and I sent no messages.",
-  "mtime": 1795990586542
+  "mtime": 1795997786582
  },
  "61e09aa1-d203-4ea2-99fe-b8aea6be1401": {
   "file": "2026-11-29-11-29-20---00-KAS-check-Cora.md",
@@ -464,7 +464,7 @@
   "title": "KAS-check-Cora",
   "start": "2026-11-29T14:29:20.040Z",
   "summary": "The tester passed this lane 5 of 5 at a9e0abe, and the supervisor's own count matches mine.",
-  "mtime": 1795991355093
+  "mtime": 1795994955114
  },
  "77b1b310-0b13-4aba-860b-69bb111aaaf1": {
   "file": "2026-11-29-11-29-15---00-KAS-gpu-Gaia.md",
@@ -647,8 +647,8 @@
   ],
   "title": "KAS-gpu-Gaia",
   "start": "2026-11-29T14:29:15.624Z",
-  "summary": "Everything in the manifest is done: 180 of 180 lessons transcribed, and all 18 immersion recordings have speaker labels.",
-  "mtime": 1795993419586.3098
+  "summary": "The background wait is still running and has fired nothing, so no failure, exit or labeling start in the last 30 minutes.",
+  "mtime": 1795997966741.9895
  },
  "fa433e3b-88cd-4132-855b-e80eabda66fd": {
   "file": "2026-11-29-11-29-15---00-KAS-media-Mila.md",
@@ -705,19 +705,12 @@
   ],
   "title": "KAS-media-Mila",
   "start": "2026-11-29T14:29:15.988Z",
-  "summary": "imersao-turma39 is finished, and I've told the supervisor.",
-  "mtime": 1795991354719
+  "summary": "The media loop is still running and the watcher is fine.",
+  "mtime": 1795997544297.9565
  },
  "8e352f09-e1dd-4d81-b5c9-2d51886e25b3": {
   "file": "2026-11-29-14-05-56---00-KAS-verify-Vera.md",
   "comps": [
-   {
-    "kind": "task",
-    "key": "b7rffbqd4",
-    "depth": 1,
-    "short": "b7rffbqd4",
-    "file": "2026-11-29-14-05-56---14-16-43-task-b7rffbqd4.txt"
-   },
    {
     "kind": "task",
     "key": "bcyzp02kh",
@@ -727,23 +720,30 @@
    },
    {
     "kind": "task",
-    "key": "bfncdww1e",
-    "depth": 1,
-    "short": "bfncdww1e",
-    "file": "2026-11-29-14-05-56---14-33-34-task-bfncdww1e.txt"
-   },
-   {
-    "kind": "task",
     "key": "b4h1uwegf",
     "depth": 1,
     "short": "b4h1uwegf",
     "file": "2026-11-29-14-05-56---14-33-54-task-b4h1uwegf.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b7rffbqd4",
+    "depth": 1,
+    "short": "b7rffbqd4",
+    "file": "2026-11-29-14-05-56---21-18-43-task-b7rffbqd4.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bfncdww1e",
+    "depth": 1,
+    "short": "bfncdww1e",
+    "file": "2026-11-29-14-05-56---21-18-43-task-bfncdww1e.txt"
    }
   ],
   "title": "KAS-verify-Vera",
   "start": "2026-11-29T17:05:56.658Z",
-  "summary": "Sofia has put the bad-fact decision on the board for you and recommends option (a), the fixed negation rule.",
-  "mtime": 1795989935970
+  "summary": "Sofia (relaying Gaia) wants a specific interface, which Gaia will import: model names the describe rows and checkmodel is the checker.",
+  "mtime": 1795997950671.7075
  },
  "a2315f27-5e92-4d82-abc0-d8f0fff19e6f": {
   "file": "2026-11-29-14-08-47---00-KAS-store-Dana.md",
@@ -754,11 +754,25 @@
     "depth": 1,
     "short": "be65bxcur",
     "file": "2026-11-29-14-08-47---14-08-47-task-be65bxcur.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bxujlge88",
+    "depth": 1,
+    "short": "bxujlge88",
+    "file": "2026-11-29-14-08-47---14-08-47-task-bxujlge88.txt"
+   },
+   {
+    "kind": "task",
+    "key": "by441rnbv",
+    "depth": 1,
+    "short": "by441rnbv",
+    "file": "2026-11-29-14-08-47---21-18-41-task-by441rnbv.txt"
    }
   ],
   "title": "KAS-store-Dana",
   "start": "2026-11-29T17:08:47.899Z",
-  "summary": "Copy running (robocopy PID 15080).",
-  "mtime": 1795990111357
+  "summary": "SSH to DCS4 just timed out, so I'm checking SMB access.",
+  "mtime": 1795997941680.263
  }
 }

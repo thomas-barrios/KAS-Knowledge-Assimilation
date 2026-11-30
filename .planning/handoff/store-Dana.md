@@ -1,0 +1,29 @@
+# Handoff: store-Dana
+
+Updated: 2026-11-29 21:20 · state: running (plan 01) · last commit: 1c4d24a (none by this lane yet)
+Brief: `.planning/prompts/store-Dana-brief.md` · scope narrowed by KAS-supervisor-Sofia 21:15: DCS4 media for `imersao-turma38-mentoriadza` only (Mila does bonus + outros on Note5)
+
+## Progress
+
+- [x] 01 copy: robocopy done 19:55, 282 of 282 files, 0 failed, 199.681 GB (`C:\KAS-Corpus\learning\store-copy.log`)
+- [ ] 01 ST-01 SHA-256 verify 282 of 282 -> `C:\KAS-Corpus\learning\store-verify.csv`
+- [ ] 01 ST-02 turma38 media on DCS4 (own work root + own manifest file; merge into Note5 manifest only after Mila stops)
+- [ ] 02 cutover: only on KAS-supervisor-Sofia's go. No deletes before that
+
+## Next
+
+1. Hash verify: Note5 sha from manifest where present, else `Get-FileHash` on Note5; DCS4 hashes locally via `ssh dcs4`
+2. turma38 media on DCS4 (copy `kas/*.py` to `C:\KAS-Corpus\code`, lesson.json to DCS4 raw, `KAS_CORPUS=C:\KAS-Corpus\learning`, scratch `KAS_DB`, GTM python read-only)
+3. Wait for cutover go
+
+## Blockers
+
+- 21:20 DCS4 not answering on 22 or 445 (TCP timeout); retrying
+
+## Notes for the next session
+
+- Don't read outside the repo or `C:\KAS-Corpus` (a prompt for `~/.claude/templates` blocked the lane 14:14-21:15)
+- DCS4 ssh default shell is pwsh: send PowerShell, not cmd. ffmpeg is on PATH there (WinGet); GTM python is 3.14.5
+- Mila's media loop was PID 23972 at 14:10 (brief says 18184)
+- Videos are flat: `media\videos\<lessonid>.mp4`
+- `lessons.py media` hard-links the video into `media\tmp`, so work root and videos must be on the same DCS4 volume (C:)
