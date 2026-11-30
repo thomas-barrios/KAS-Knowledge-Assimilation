@@ -29,3 +29,4 @@ Brief: `.planning/prompts/gpu-Gaia-brief.md`
 - Before any DCS4 GPU start: no sshd-session from Note5 (192.168.1.68) is holding 11434 (Note5's gpu.lock lives on Note5's disk, so DCS4's lock can't see it)
 - Note5 progress from DCS4 (read-only): Ollama /api/ps expires_at minus keep_alive (32b 30m, 14b 5m) = last call; plus nvidia-smi and the count of ssh sessions from .68. The Ollama server (manual `ollama serve`, since 11-29) writes no request log
 - DCS4 GPU is KAS's alone: no gate (default), one job at a time via gpu.lock
+- Hard stop (supervisor 19:0x): GPU errors or 3 failed batches in a row -> create gpu-queue.STOP and tell KAS-supervisor-Sofia. On GO send her the --status baseline + PID, then the first batch rate
