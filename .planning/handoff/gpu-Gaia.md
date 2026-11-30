@@ -1,6 +1,6 @@
 # Handoff: gpu-Gaia
 
-Updated: 2026-11-30 18:03 · state: STOPPED by user (order via was-wolf-ai-setup-fd); nothing running from this lane · last commit: bd47559
+Updated: 2026-11-30 18:59 · state: HOLD (resumed by user; waiting for supervisor GO + kas.db on DCS4) · last commit: 2b414e5
 Brief: `.planning/prompts/gpu-Gaia-brief.md`
 
 ## Progress
