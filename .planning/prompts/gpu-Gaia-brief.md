@@ -20,7 +20,7 @@ Every fetched lesson outside Modules 362 and 371 gets transcribed (large-v3, aut
 
 ## Must not
 
-- edit, run, restart or reconfigure GTM code, venvs, runs, Ollama settings or models (no `ollama pull/rm/create`). Use GTM's venvs and Ollama read-only
+- edit, run, restart or reconfigure GTM code, venvs, runs, Ollama settings or models (no `ollama pull/rm/create`). Use GTM's venvs and Ollama read-only (one exception, user's direct word 2026-11-30 23:58, CLAUDE.md v05: restart DCS4's `ollama serve` once with `OLLAMA_NUM_PARALLEL=1`, every other setting unchanged, at a batch boundary)
 - start any DCS4 GPU job unless the GPU-idle test passes (`lessons.gpu_util() <= 10` on 5 checks 60 s apart) and `C:\KAS-Corpus\learning\gpu.lock` is free
 - run a GPU batch whose estimated GPU wall time is over 10 min (transcribe ≈ audio / 80, so ≤ about 13 h of audio or 40 lessons; describe ≈ 25 s per lesson, so ≤ 24 lessons; diarize by measured speed). Recheck idle between batches, so GTM gets its GPU back within about 10 min (changed by the supervisor at 12:50: the old 60-min-of-audio cap meant 40 s of GPU work per 5-min gate)
 - edit `kas/lessons.py`, `kas/describe_course.py`, `kas/embed.py`, `kas/common.py` or `kas/curseduca.py` (label-Lara and the fetch own them). Import and call them instead. If one needs a change, send the patch to KAS-supervisor-Sofia
@@ -75,3 +75,10 @@ none
 ## Handoff
 
 `.planning/handoff/gpu-Gaia.md` (format: `~/.claude/templates/handoff.md`). Update it at the end of every plan, before any pause, and when the usage watch asks you to save.
+
+## Document versions
+
+| Version | Date (local) | By | What changed |
+| --- | --- | --- | --- |
+| v02 | 2026-11-30 23:59 | Claude (KAS-supervisor-Sofia, on the user's direct word "(b) Restart now") | Must not: one-time exception to restart Ollama with OLLAMA_NUM_PARALLEL=1 |
+| v01 | 2026-11-29 | Claude (KAS-supervisor-Sofia) | Earlier history (plans 01–04) |
