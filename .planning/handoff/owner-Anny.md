@@ -1,6 +1,6 @@
 # Handoff: owner-Anny
 
-Updated: 2026-12-01 15:48 · state: resumed after restart; cron 7d87063c (:07) re-created, dashboard and heartbeat refreshed; queue running, no END.json; Sofia and Gaia live
+Updated: 2026-12-01 15:55 · state: CLOSED on user order via SPOC ("close them all"); cron deleted; gpu-Gaia left open for the GPU end steps and reports "KAS GPU free" and "Smart Leilões done" to SPOC itself (skip Next 3 unless it did not); dashboard not refreshing
 Start light: read this file and the top of `.planning/prompts/SUPERVISOR-STATUS.md` (head -12) only; role `~/.claude/agents/owner.md`. No old transcripts.
 
 ## State
