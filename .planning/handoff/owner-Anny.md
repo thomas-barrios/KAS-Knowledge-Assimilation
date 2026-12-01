@@ -14,7 +14,7 @@ Brief: role file `~/.claude/agents/owner.md` (no project brief; the owner only r
 
 
 1. Dashboard refresh re-created on DCS4 at 17:52 (cron ad7f7d86, :07/:37). On any resume, re-create it again: it is a session-only cron at :07 and :37 that dies with the session: read `.planning/prompts/SUPERVISOR-STATUS.md`, then update the dashboard's store with ArtifactData (`data/kas/status/now`, `data/kas/counts/*`, `data/kas/tasks/t01..t18`). Never touch `files/index.html` unless the user asks. Task states: done, running, planned, blocked (only for something blocked now), resolved (past stops; never set t07, t08 or t09 back to blocked).
-2. Board answers (owner.md "Board answers"): arm Monitor `node ~/.claude/hooks/answers-watch.js` (desc "KAS board answers", 30 min) from the repo root, re-arm on every expiry; forward each ANSWER to Sofia verbatim, marked "from the user via the board".
+2. Board is display-only since WAS 924dc24: no answers-watch, no OWNER-REPLIES.md; user decisions come only via the WAS hub.
 3. Answer the user from the board; forward decisions to KAS-supervisor-Sofia, quoting the user verbatim.
 
 ## Blockers
@@ -24,6 +24,7 @@ Brief: role file `~/.claude/agents/owner.md` (no project brief; the owner only r
 - GPU shared with GTM (user rule, KAS GPU 03 first): GTM-board-Anny acked the hold (passed to GTM-Supervisor2-Sofia). WHEN Sofia announces the KAS GPU end, tell GTM-board-Anny at once. CLAUDE.md v02 ("GPU KAS's alone") conflicts; asked the user whether to update it.
 - 20:20 user decisions via WAS hub (was-wolf-ai-setup-34), forwarded to Sofia: (a) other projects (GTM first) can run KAS tooling for their own corpus; (b) rename C:\KAS-Corpus\learning -> Smart-Leiloes (timed around the GPU queue). CLAUDE.md GPU-shared edit: NOT done, waits for the user's direct word here. WHEN Smart Leiloes assimilation (step 5) is done: tell the WAS hub (was-wolf-ai-setup-34), NOT ROI (ROI sessions closing).
 - 21:35 user: generalize KAS tooling (self-serve corpus for any project) = step 6, forwarded to Sofia; send the hub the firm ETA once PLAN.md step 6 is updated. GPU queue restarted 21:31 PID 32228, ETA 12-01 11:20-14:00 (GTM told).
+- Step 6b (9784a91): videos C: -> D:\KAS-Corpus\Smart-Leiloes\mediaideos + junction, ETA 12-01 17:00-18:00 (hub told).
 - Dashboard: t14 note/end, t15 moved to 12-01 12:30-14:00, t18 switchover done.
 
 ## Notes for the next session
