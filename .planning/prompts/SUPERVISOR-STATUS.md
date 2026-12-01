@@ -1,6 +1,6 @@
 # Run status: KAS step 5 · updated 2026-12-01 09:58 · supervisor KAS-supervisor-Sofia
 State: running (on DCS4; Note5 retired from the run)
-Last: PROGRESS 09:55 · 66 lessons left · ~20 lessons per hour · GPU free ~12:00–13:00, step 5 done ~13:00–14:00 · unverified facts in pass 1 (e.g. 652: 58) are the long ones deferred to pass 2 of the same verify, not failures
+Last: PROGRESS 10:30 · 66 lessons left · last batch (bonus modules 935–946, long lessons) took 2 h for 10 (describe 25 min + verify 91 min, 640 facts) · pass 2 cleared all 65 deferred facts, 0 unverified · GPU free ~17:00–21:00 if the rest is as long, ~13:00–15:00 if not; step 5 done ~1 h after
 Budget: step 5: 14 of 24 pts (7d 34 → 48 %)
 
 | Lane | State | Plan / step | Last commit | Heartbeat | Handoff | Gate | Blocker → who, next step |
@@ -39,8 +39,8 @@ Budget: step 5: 14 of 24 pts (7d 34 → 48 %)
 ## Needs the user
 
 - [KAS-5-ollama-1-slot] Restart Ollama with 1 slot for the rest of step 5? Evidence: data/analysis/2026-12-01-09-52-gpu-under-use-step5.md
-  - leave it (default, recommended): step 5 done ~13:00–14:00, no change to the shared server
-  - restart with 1 slot now: you run Gaia's script at a batch boundary; 32b fully on GPU, saves ~45–75 min (estimate); back to 4 slots before GTM's next run (GTM's request)
+  - leave it (default): step 5 done ~14:00–22:00 depending on lesson length, no change to the shared server
+  - restart with 1 slot now: you run Gaia's script at a batch boundary; 32b fully on GPU; verify is ~75 % of the time on long lessons, so it may save ~2–4 h (estimate); back to 4 slots before GTM's next run (GTM's request)
 
 - Decided 23:58 (user, direct, KAS-D3-ollama-1-slot-tonight): "(b) Restart now": Ollama restarted once with 1 slot so the 32b check runs fully on the GPU (CLAUDE.md v05, a1d28e3); gpu-Gaia does it at a batch boundary.
 
