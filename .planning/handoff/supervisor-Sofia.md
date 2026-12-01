@@ -28,6 +28,8 @@ Brief: `.planning/prompts/step5-supervisor.md` (board `.planning/prompts/SUPERVI
 
 ## Notes for the next session
 
+- Step 7 plan 03 brief must include: Ollama slot count is per run (KAS 32b check: 1 slot; GTM 14b runs: 4 slots), with an Ollama restart at each GPU handover (GTM via SPOC 2026-12-01; analysis v02).
+
 - Each check (≤ 30 min, on the monitor expiry): `python .planning/prompts/tools/board_heartbeats.py` (heartbeats from ~/.claude/state/heartbeat/KAS-*.txt + queue log time), commit, push. Re-arm the queue watch (errors, FAIL, RUN, END, 60-min stall).
 - KAS owner = session KAS-owner-Anny (renamed from was-wolf-ai-setup-b6; use the ref from ListAgents if the name is ambiguous). Cross-project goes owner → SPOC (the WAS hub). Send it (1) KAS GPU end the moment END.json lands (it relays to GTM-board-Anny, owner to owner) and (2) step 5 / Smart Leilões done (it relays to SPOC for ROI). Never message GTM sessions directly.
 - After step 5: OLLAMA_NUM_PARALLEL=1 + flash-attn/KV q8 (Gaia handoff).

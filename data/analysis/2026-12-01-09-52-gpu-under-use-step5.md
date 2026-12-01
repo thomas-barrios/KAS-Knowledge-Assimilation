@@ -47,6 +47,8 @@
 
 **Recommendation: (a) for today.** Step 5 has ~2.5–3 h left; (b) saves at most about an hour and needs the user's own command plus GTM's agreement on a shared setting, and the user said "skip it" at 00:3x. Set (b) as the standing config before step 7's shared GPU queue and GTM's own runs, when it pays back every day.
 
+Revised 2026-12-01: not a standing setting. GTM (via SPOC) runs 4 concurrent requests on qwen3:14b, which fits fully on the 4090 with 4 slots; at 1 slot GTM's run would be ~2–3× slower (GTM's estimate, not measured here). So the slot count is per run: 1 slot while KAS runs the 32b check, 4 slots for GTM's 14b runs, with an Ollama restart at each GPU handover. Step 7's shared queue must plan for that restart.
+
 ## Method
 
 GPU sampled with `nvidia-smi --query-gpu=... -lms 1000` for 120 s while the queue ran a verify batch (32b loaded); describe figures come from 5 samples taken last night during a 14b batch. Stage times are the sums of `GPU END <stage> ... in <N>s` lines in the queue log between 06:00 and 09:30. CPU load from `\Processor(_Total)\% Processor Time`.
@@ -68,4 +70,5 @@ GPU sampled with `nvidia-smi --query-gpu=... -lms 1000` for 120 s while the queu
 
 | Version | Date (local) | By | What changed |
 | --- | --- | --- | --- |
+| v02 | 2026-12-01 10:05 | Claude (KAS-supervisor-Sofia) | Recommendation revised: 1 Ollama slot is per run (KAS 32b), not standing; GTM needs 4 slots for its 14b runs; restart at handover |
 | v01 | 2026-12-01 09:55 | Claude (KAS-supervisor-Sofia) | Created: GPU under-use analysis for step 5, options and recommendation |
