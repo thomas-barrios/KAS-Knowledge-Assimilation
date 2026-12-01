@@ -1,6 +1,7 @@
 # Handoff: gpu-Gaia
 
 Updated: 2026-11-30 22:50 · state: RUNNING on DCS4, queue PID 17852 since 22:48:15 on 925a279 (verify ctx 4096 + 12288 fallback), undescribed=192, 7.2 s/fact, ETA 12-01 ~04:45 + end chain · last commit: 925a279
+Now: labeling + checking lessons, 192 left, done ~05:00
 Brief: `.planning/prompts/gpu-Gaia-brief.md`
 
 ## Progress
