@@ -573,7 +573,7 @@ VERIFY_CHARS = 6000             # user-prompt chars per call (+~1350 system): fi
 VERIFY_PREDICT = 1000           # output cap; ~105 tokens per fact, <= 8 facts; prompt (<= ~2900) + cap < ctx
 CHARS_PER_TOKEN = 3.2           # conservative (measured 3.45)
 OUT_TOKENS_PER_FACT = 120       # conservative (measured 104)
-CTX_STATS = {"calls": 0, "max_total": 0, "load_s": 0.0}
+CTX_STATS = {"calls": 0, "max_total": 0, "load_s": 0.0, "over": 0, "full": 0}
 
 
 def small_ctx(VF):
@@ -591,15 +591,18 @@ def ctx_estimate(system, user, n_facts):
     return (len(system) + len(user)) / CHARS_PER_TOKEN + OUT_TOKENS_PER_FACT * n_facts
 
 
-def ask_ctx(VF, title, group, model, chat_json=None):
-    """VF.ask with num_ctx VERIFY_CTX. Raises (facts stay unverified, logged MALFORMED by VF.check) when the
-    estimate + 25 % exceeds the context, or when the answer used the whole context (possible truncation)."""
+def ask_ctx(VF, title, group, model, chat_json=None, fallback=None):
+    """VF.ask with num_ctx VERIFY_CTX. A call whose estimate + 25 % exceeds the context is not sent at this ctx,
+    and an answer that used the whole context/output cap is discarded; both go to `fallback` (default: the
+    unmodified VF.ask, num_ctx 12288: slow, complete, never truncated) and are counted (CTX over / CTX full)."""
     import common
+    fallback = fallback or (lambda t, g, m: VF.ask(t, g, m))  # looked up only when needed
     user = f"Aula: {title}\n\n" + "\n".join(b for _, b in group) + "\n\nDevolva o JSON com um item por id."
     est = ctx_estimate(VF.SYSTEM, user, len(group))
     if est * 1.25 > VERIFY_CTX:
-        log(f"CTX over: {len(group)} facts, est {est:.0f} tokens * 1.25 > {VERIFY_CTX}: not sent (no truncation)")
-        raise ValueError(f"verify prompt est {est:.0f} tokens too big for num_ctx {VERIFY_CTX}")
+        CTX_STATS["over"] += 1
+        log(f"CTX over: {len(group)} facts, est {est:.0f} tokens * 1.25 > {VERIFY_CTX}: verify_facts.ask (12288)")
+        return fallback(title, group, model)
     out, res = (chat_json or common.chat_json)(model, VF.SYSTEM, user, VF.SCHEMA, num_ctx=VERIFY_CTX, temperature=0,
                                                num_predict=VERIFY_PREDICT, keep_alive=VF.KEEP_ALIVE)
     total = res.get("prompt_eval_count", 0) + res.get("eval_count", 0)
@@ -607,8 +610,10 @@ def ask_ctx(VF, title, group, model, chat_json=None):
     CTX_STATS["max_total"] = max(CTX_STATS["max_total"], total)
     CTX_STATS["load_s"] += res.get("load_duration", 0) / 1e9
     if total >= VERIFY_CTX or res.get("eval_count", 0) >= VERIFY_PREDICT:
-        log(f"CTX full: prompt {res.get('prompt_eval_count')} + out {res.get('eval_count')} >= limits: answer dropped")
-        raise ValueError(f"verify call used the whole context ({total} tokens)")
+        CTX_STATS["full"] += 1
+        log(f"CTX full: prompt {res.get('prompt_eval_count')} + out {res.get('eval_count')} >= limits: answer "
+            f"discarded, verify_facts.ask (12288)")
+        return fallback(title, group, model)
     return out
 
 
@@ -650,8 +655,9 @@ def run_verify(mods=(), db=None, verify=None, reembed=None, refs=None):
     log(f"GPU END verify in {time.time() - t0:.0f}s: verified={st['verified']} kept={st.get('kept')} "
         f"dropped={st.get('dropped')} unverified={st.get('unverified')} changed={len(st['changed'])} "
         f"unverified_total={unverified_facts(db)} ctx={VERIFY_CTX} calls={CTX_STATS['calls']} "
-        f"max_tokens={CTX_STATS['max_total']} load_s={CTX_STATS['load_s']:.0f}")
-    CTX_STATS.update(calls=0, max_total=0, load_s=0.0)
+        f"max_tokens={CTX_STATS['max_total']} load_s={CTX_STATS['load_s']:.0f} ctx_over={CTX_STATS['over']} "
+        f"ctx_full={CTX_STATS['full']}")
+    CTX_STATS.update(calls=0, max_total=0, load_s=0.0, over=0, full=0)
     if st["changed"]:
         (reembed or reembed_facts)(st["changed"])
     return st

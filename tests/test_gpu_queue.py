@@ -549,20 +549,17 @@ def test_verify_ctx_groups_fit_and_oversize_fails_loudly():
         return {"checks": []}, {"prompt_eval_count": 3000, "eval_count": 500, "load_duration": 2e9}
     assert G.ask_ctx(VF, "T", gs[0], "qwen3:32b", chat_json=fake) == {"checks": []}
     assert calls[0]["num_ctx"] == G.VERIFY_CTX and calls[0]["num_predict"] == G.VERIFY_PREDICT
-    try:                                             # one huge block: refused before the call, never truncated
-        G.ask_ctx(VF, "T", [("F0", "y" * 30000)], "qwen3:32b", chat_json=fake)
-        raise AssertionError("oversize prompt was sent")
-    except ValueError:
-        pass
-    assert len(calls) == 1
+    slow = []
+    fb = lambda title, group, model: (slow.append(len(group)), {"checks": ["slow"]})[1]  # noqa: E731
+    # one huge block: not sent at the small ctx, goes to the 12288 fallback instead (never truncated)
+    assert G.ask_ctx(VF, "T", [("F0", "y" * 30000)], "qwen3:32b", chat_json=fake, fallback=fb) == {"checks": ["slow"]}
+    assert len(calls) == 1 and slow == [1] and G.CTX_STATS["over"] >= 1
 
     def full(model, system, user, schema, **kw):
         return {"checks": []}, {"prompt_eval_count": 5000, "eval_count": G.VERIFY_PREDICT}
-    try:                                             # answer hit the output cap: dropped loudly
-        G.ask_ctx(VF, "T", gs[0], "qwen3:32b", chat_json=full)
-        raise AssertionError("truncated answer accepted")
-    except ValueError:
-        pass
+    # answer hit the output cap: discarded, redone by the fallback
+    assert G.ask_ctx(VF, "T", gs[0], "qwen3:32b", chat_json=full, fallback=fb) == {"checks": ["slow"]}
+    assert slow == [1, len(gs[0])] and G.CTX_STATS["full"] >= 1
 
 
 def test_run_holds_end_chain_while_undescribed_and_exits_nonzero():

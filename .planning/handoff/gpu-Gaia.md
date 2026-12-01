@@ -33,3 +33,6 @@ Brief: `.planning/prompts/gpu-Gaia-brief.md`
 - 20:44 bug (all modules sent, --limit 10 reached 1-2, the rest marked FAIL) -> STOP, fixed c47fdf4 (describe_slice + END guard: exit 2 'END held' unless undescribed=0 and unembedded=0). Rate ~18 s per fact, 11-14.5 facts per lesson, describe ~21-25 s per lesson
 - GPU shared with GTM (CLAUDE.md v04): KAS announces GPU start/end via supervisor -> owner-Anny -> GTM owner. Send the end when END.json lands
 - Patches from Python: open(..., newline='') to keep the files' line endings (Sofia nit, c47fdf4)
+- POST-STEP-5 (supervisor, not before): OLLAMA_NUM_PARALLEL=1 on DCS4 Ollama (4 slots x ctx keep qwen3:32b at 92 % GPU even at ctx 4096) plus flash-attn / KV q8 (the 11-27 server.log showed FLASH_ATTENTION=true, KV q8_0 for the app; check the env of the manual 'ollama serve' since 11-29). Needs an Ollama restart; then re-check 100 % GPU and maybe go back to bigger verify groups
+- Verify ctx (5513343 + fallback): 32b at num_ctx 4096, groups <= 6000 chars, output <= 1000; over/full calls go to the unmodified verify_facts.ask (12288), counted ctx_over/ctx_full in the GPU END verify line. The end chain's verify-all takes the same path
+- Before any STOP: one line to the supervisor first
