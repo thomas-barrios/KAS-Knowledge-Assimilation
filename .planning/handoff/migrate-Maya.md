@@ -2,8 +2,10 @@
 
 ## Status
 
-Updated: 2026-12-01 00:26
-Now: corpus browser running; waiting for step 5, then rename ~07:00
+Updated: 2026-12-01 00:39
+Now: rename dry run passed; waiting for the GO after step 5
+
+**Plan 04 prep (dry run) 2026-12-01 00:40, nothing live changed.** Files in D:\KAS-Work\rename-dryrun: migrate-counts-rename-pre.csv (7 rows: _note5-final 3, heartbeat 2, lessons 282, media 23,206 files / 218.6 GB, raw 291, repo 954, root files 63), kas.db (backup-API copy, 0.09 s), mg08.sql, paths.patch (5 lines in config.py, gpu_queue.py, browse.py, check-dcs4.ps1; `git apply --check` OK, not applied), kas-rename-whatif.log. MG-08 on the copy: before items.local_path 880 + items.repo_path 880 (single \), items.extra 281 (JSON \\), blobs.repo_path 954; 0 forward-slash rows; content/embed text 0. 2,995 rows rewritten, 0 left in every form, integrity ok, extra still valid JSON. `kas-rename.ps1 -WhatIf`: exit 0 in 4 s; the preflight shows that the queue (gpu.lock present) and the browsers are still running, which would stop a real run. Open: (a) the Note5-side paths (store_dcs4.NOTE5_CORPUS, test_store_dcs4, kas-switchover-note5.ps1, -Note5Root) name Note5's corpus, which keeps its name, so they are on the allow-list, not patched; (b) the new, not-yet-committed tests/test_kas_cli.py (another lane) has `KAS-Corpus\\learning`: regenerate paths.patch at the GO; (c) PLAN.md is a manual edit via doc-versions after the script.
 
 **Plan 05 (MG-12) 2026-12-01 00:30: corpus browser, commit 0105317.** Running detached: http://127.0.0.1:7790/ (kas.db, PID 12272, log C:\KAS-Corpus\learning\browse.log) and http://127.0.0.1:7791/ (Infonova index, read-only per CLAUDE.md v06, PID 30804, log browse-infonova.log). Search `desocupação` 25 hits, query 0.009 s (page 0.016 s); Infonova `Barbosa` 25 hits, page 0.82 s; item page shows text + local_path (item:535, 12,954 chars). 5-min test (177 requests, 00:26–00:31): kas.db size 37,732,352 and mtime 00:22:40 unchanged; kas.db-wal 107,152 → 131,872 B (the queue's writes; browse.py is query_only). grep insert/update/delete/create/immutable in browse.py = 0. tests/test_browse.py 3 passed (0 open connections after 20 requests); full pytest 63 passed. One full run took 301 s once (not reproduced: 1.67 s after, browse tests 0.56 s). **Stop both PIDs before plan 04's rename** (their logs are in the corpus folder), then restart them on the new path.
 
