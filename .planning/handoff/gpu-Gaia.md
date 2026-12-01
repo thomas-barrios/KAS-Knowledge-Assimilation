@@ -37,6 +37,8 @@ Brief: `.planning/prompts/gpu-Gaia-brief.md`
   6. GTM end to end, from USING-KAS alone: `kas.py --project GTM-test init` -> `import <folder>` -> `kas.py --project GTM-test queue` (= gpu_queue --project GTM-test --run, detached via Start-Process, log in its corpus) -> `status` until described=embedded=items -> `query "<text>"`. Ask KAS owner before the first GPU run (shared 4090)
   7. Migration: Smart-Leiloes' own lock path moves to the shared one at the rename (step 6, Maya) so there is one lock file; tests for --project env, the shared lock path and the prompt hook with/without env
   DECIDED (supervisor 00:5x): the shared lock moves in plan 03 itself (not at the rename): plan 03 owns lock path + holder `project` + KAS-first, tested together. Brief after step 5's queue ends; until then queue watch only
+- POST-STEP-5: full `pytest tests` sometimes hangs after ~49 tests (2x tonight, one 300 s run seen by the supervisor); each file alone passes, 4 reruns passed. Suspect a lock/sleep test in test_gpu_queue (real wait_lock_free/lock_holder while the live queue holds C:\KAS-Corpus\learning\gpu.lock?)
+- Describe fixes: 7fc74fa num_predict 5000; 09eb3de giant-line split (11 lessons' parts change). Redo check: none of the 5 already-described changed lessons was over the context line (421/457/460/472 at cap 2500 with <= 5.8k prompt; 433 at cap 5000 with 6.9k). item:497 (~11.4k old part) must be redone if the 02:57 batch described it with the old split
 
 ## Blockers
 
