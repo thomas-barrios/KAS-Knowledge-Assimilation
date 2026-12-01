@@ -2,7 +2,7 @@
 param([int]$Parallel = 1)
 $ErrorActionPreference = 'Stop'
 $exe = 'C:\Users\Wolf\AppData\Local\Programs\Ollama\ollama.exe'
-$log = 'C:\KAS-Corpus\learning\gpu-ollama-serve.log'
+$log = 'C:\KAS-Corpus\logs\gpu-ollama-serve.log'  # outside the corpus folder, so renaming it never meets an open handle
 function Up { try { (Invoke-RestMethod http://127.0.0.1:11434/api/version -TimeoutSec 3).version } catch { $null } }
 function Stop-Ollama {
     Get-CimInstance Win32_Process -Filter "Name='ollama.exe' or Name='llama-server.exe'" |
