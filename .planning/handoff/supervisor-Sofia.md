@@ -1,6 +1,7 @@
 # Handoff: supervisor-Sofia
 
 Updated: 2026-11-30 23:15 · state: running on DCS4. Queue PID 17852 (925a279: ctx 4096 + full-ctx fallback, slice fix c47fdf4), ~1.8 min per lesson, GPU end ~04:40, step 5 done ~06:00–07:00. Then step 6 rename + 6b videos to D: + 7 corpus per project (PLAN v05), all via migrate-Maya (reuse rule) · last commit: see git log
+Now: watching the lessons being labeled; step 5 done ~06:00–07:00
 Brief: `.planning/prompts/step5-supervisor.md` (board `.planning/prompts/SUPERVISOR-STATUS.md`, log `.planning/prompts/supervisor-Sofia-log.md`)
 
 ## Progress
