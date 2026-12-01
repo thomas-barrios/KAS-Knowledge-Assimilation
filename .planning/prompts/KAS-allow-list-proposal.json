@@ -1,0 +1,35 @@
+{
+  "_what": "KAS routine local commands for permissions.allow. User decisions 2026-12-01: WAS-Decision8-allow-lists = a (routine list), KAS-Decision7-allow-ollama-restart = a (restart script). Apply to D:/Projects/KAS-Knowledge-Assimilation/.claude/settings.local.json (machine-local, not committed).",
+  "permissions": {
+    "allow": [
+      "Bash(.venv/Scripts/python.exe kas/gpu_queue.py --status:*)",
+      "Bash(.venv/Scripts/python.exe kas/check_corpus.py counts:*)",
+      "Bash(.venv/Scripts/python.exe kas/check_corpus.py cite:*)",
+      "Bash(.venv/Scripts/python.exe kas/lessons.py search:*)",
+      "Bash(.venv/Scripts/python.exe kas/kas.py --project:*)",
+      "Bash(.venv/Scripts/python.exe kas/browse.py:*)",
+      "Bash(.venv/Scripts/python.exe -m pytest tests:*)",
+      "Bash(nvidia-smi:*)",
+      "Bash(ollama ps:*)",
+      "Bash(ollama list:*)",
+      "Bash(git status:*)",
+      "Bash(git log:*)",
+      "Bash(git diff:*)",
+      "Bash(git pull --rebase --autostash:*)",
+      "Bash(git add:*)",
+      "Bash(git commit -m:*)",
+      "Bash(git push)",
+      "Bash(pwsh -NoProfile -File D:\\Projects\\KAS-Knowledge-Assimilation\\kas-ollama-restart.ps1:*)",
+      "PowerShell(& .venv\\Scripts\\python.exe kas/gpu_queue.py --status:*)",
+      "PowerShell(& .venv\\Scripts\\python.exe kas/check_corpus.py:*)",
+      "PowerShell(& .venv\\Scripts\\python.exe -m pytest tests:*)",
+      "PowerShell(nvidia-smi:*)",
+      "PowerShell(ollama ps:*)",
+      "PowerShell(git status:*)",
+      "PowerShell(git log:*)",
+      "PowerShell(git diff:*)",
+      "PowerShell(pwsh -NoProfile -File D:\\Projects\\KAS-Knowledge-Assimilation\\kas-ollama-restart.ps1:*)"
+    ]
+  },
+  "_not_allowed": "describe/verify/embed/transcribe runs (write kas.db), curseduca fetch (network), deletes, git push --force, anything outside this repo or in GTM's folders"
+}
