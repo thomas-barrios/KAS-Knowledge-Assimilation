@@ -14,7 +14,7 @@ The plan and its rules are in `PLAN.md` (KISS: no planning docs beyond it, no fe
 
 | Version | Date (local) | By | What changed |
 | --- | --- | --- | --- |
-| v06 | 2026-12-01 00:40 | Claude (KAS-owner-Anny, on the user's direct word) | Supervised runs: KAS may open and test C:\KAS-Corpus\Infonova\_index read-only (mode=ro, short queries) |
+| v06 | 2026-12-01 00:19 | Claude (KAS-owner-Anny, on the user's direct word) | Supervised runs: KAS may open and test C:\KAS-Corpus\Infonova\_index read-only (mode=ro, short queries) |
 | v05 | 2026-11-30 23:59 | Claude (KAS-supervisor-Sofia, on the user's direct word "(b) Restart now") | Supervised runs: one-time exception to read-only Ollama: restart DCS4 ollama serve with OLLAMA_NUM_PARALLEL=1 |
 | v04 | 2026-11-30 20:55 | Claude (owner-Anny, on the user's word "y") | Supervised runs: DCS4 GPU shared with GTM, KAS GPU 03 first, start/end announced owner to owner |
 | v03 | 2026-11-30 14:53 | Claude (owner-Anny, on the user's word) | plan-lite: re-read PLAN.md before major decisions; whoever passes a Done when sets the step's Status |
