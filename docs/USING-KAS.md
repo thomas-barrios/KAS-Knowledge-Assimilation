@@ -55,5 +55,6 @@ Not built yet (step 7 plan 03): `media` (audio/video transcription), a per-proje
 
 | Version | Date (local) | By | What changed |
 | --- | --- | --- | --- |
+| v03 | 2026-12-01 17:12 | Claude (KAS migrate lane, step 6) | Corpus path learning -> Smart-Leiloes (browse commands, log path) |
 | v02 | 2026-12-01 00:39 | Claude (gpu-Gaia, step 7 plan 01) | New: Start a corpus (kas/kas.py --project init/status/commands); 00:44 Import files and mail (kas.py import, plan 02) |
 | v01 | 2026-12-01 00:25 | Claude (migrate-Maya, plan 05) | New: Browse a corpus (kas/browse.py) |
