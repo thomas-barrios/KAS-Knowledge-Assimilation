@@ -69,6 +69,7 @@ def stage_ids(root, con):
         if m.get("file") and (root / m["file"]).exists():
             s["mp4"].add(lid)
     man = root / "media" / "manifest.jsonl"
+    twins = {}  # audio stem -> lesson ids sharing that video (status dup: one transcript serves all of them)
     for line in (man.read_text(encoding="utf-8").splitlines() if man.exists() else []):
         try:
             r = json.loads(line)
@@ -79,6 +80,7 @@ def stage_ids(root, con):
             continue
         s["manifest"].add(lid)
         stem = Path(r["audio"]).stem if r.get("audio") else (r.get("sha256") or "")[:16]
+        twins.setdefault(stem, set()).add(lid)
         if stem and (root / "media" / "transcripts" / f"{stem}.json").exists():
             s["transcript"].add(lid)
     for p in (root / "lessons").glob("*/*/*.md"):
@@ -97,6 +99,10 @@ def stage_ids(root, con):
             s["described"].add(lid)
         if any(x in embedded or f"facts:{x}" in embedded for x in rs):
             s["embedded"].add(lid)
+    for ids in twins.values():  # a duplicate video (manifest status dup) is registered/described/embedded once, under its twin
+        for st in ("registered", "described", "embedded"):
+            if ids & s[st]:
+                s[st] |= ids
     return s
 
 
