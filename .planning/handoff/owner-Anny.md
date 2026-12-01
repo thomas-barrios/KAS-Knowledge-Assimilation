@@ -7,6 +7,8 @@ Start light: read this file and the top of `.planning/prompts/SUPERVISOR-STATUS.
 
 - Step 5 GPU queue runs detached (survives closing): lock gpu-Gaia, pid 18564, Ollama 1 slot, `C:\KAS-Corpus\learning\gpu-queue.log`; `gpu.hold` keeps GTM waiting.
 - At 15:27 no END.json. ETA: GPU free ~16:00–20:00, Smart Leilões done ~17:00–21:00.
+- Closing windows is fine; a machine REBOOT kills the queue and Ollama (restart steps: `gpu-Gaia.md`, step 4). Gaia (15:30): END.json expected ~16:15–16:30; nobody is notified until sessions are back.
+- All safe to close: Sofia 2dabfa8, Gaia 93f8441; no live Nina.
 - 1-slot speed: fact check 6.4 → 3.4 s/fact (~1.9x).
 
 ## Next
