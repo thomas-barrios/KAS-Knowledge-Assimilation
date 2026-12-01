@@ -5,10 +5,11 @@
   python kas/kas.py --project <P> <cmd> [args...]      runs the existing module for <cmd> on that corpus:
       assimilate -> assimilate.py   describe -> describe_course.py   embed -> embed.py
       query      -> describe_course.py query            browse   -> browse.py
+      import     -> importer.py <src> [--kind all|files|mail]  (files + .eml/.mbox, incremental)
 
 The corpus is <corpus-root>\\<P> (default root C:\\KAS-Corpus). Every module runs as a subprocess with KAS_CORPUS,
 KAS_DB and INDEX_DB set to that project, so config.py points it at the project's own folder and kas.db; no
-module is changed and corpora are never shared. Not built yet: import adapters, media and the GPU path (plans 02-03).
+module is changed and corpora are never shared. Not built yet: media and the GPU path (plan 03).
 """
 import argparse
 import json
@@ -31,6 +32,7 @@ COMMANDS = {
     "embed": ["embed.py"],
     "query": ["describe_course.py", "query"],
     "browse": ["browse.py"],
+    "import": ["importer.py"],
 }
 # kas.db schema = db.py tables + repo.py migrate (columns, blobs/attachments) + the step-5 tables of common.py,
 # built by the code itself in a subprocess pointed at the new path (no schema text copied here)

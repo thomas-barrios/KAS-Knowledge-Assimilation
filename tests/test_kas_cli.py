@@ -53,7 +53,7 @@ def test_every_module_command_runs_with_the_project_env_only():
     c.mkdir(parents=True)
     (c / "kas.db").write_bytes(b"")
     want = {"assimilate": ["assimilate.py"], "describe": ["describe_course.py"], "embed": ["embed.py"],
-            "query": ["describe_course.py", "query"], "browse": ["browse.py"]}
+            "query": ["describe_course.py", "query"], "browse": ["browse.py"], "import": ["importer.py"]}
     assert set(want) == set(K.COMMANDS)
     for cmd, mod in want.items():
         seen = []

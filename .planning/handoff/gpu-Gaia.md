@@ -27,6 +27,7 @@ Brief: `.planning/prompts/gpu-Gaia-brief.md`
   - Describe prompt per project: project.json `describe_prompt` = path of a prompt file in the corpus folder; describe step reads it (plan 02 or 03, needs a hook in describe_course.py -> owner lane decides)
   - Tests: temp folder with 6 files (incl. 1 dup, 1 docx, 1 noise exe), 3 .eml + 1 .mbox of 2 mails, then re-run with 5 new files -> counts exact; never C:\KAS-Corpus\learning
   - Open for the brief: pdf text reader choice; whether attachments count as items or blobs only; mailbox label default (file stem)
+- Step 7 plan 02: DONE. kas/importer.py (files + .eml/.mbox, SHA-256 repo copy, dup_of, text: plain/office xml/pdftotext, media registered, attachments = items linked by extra.msg, incremental new/changed/same), kas.py import command, tests/test_importer.py 3 passed, full pytest 71, USING-KAS 'Import files and mail'. Next: plan 03 (media, describe prompt hook, GPU path) on supervisor GO
 
 ## Blockers
 
