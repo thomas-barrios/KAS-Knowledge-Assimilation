@@ -1,6 +1,6 @@
 # Handoff: gpu-Gaia
 
-Updated: 2026-12-01 00:16 · state: RUNNING on DCS4, queue PID 29540 since 00:14:53, undescribed=152, ~2 min/lesson · Ollama NUM_PARALLEL=1 restart DENIED by Claude Code permission check (not run; user must allow or run it) · last commit: 28e5c63
+Updated: 2026-12-01 00:35 · state: RUNNING on DCS4, queue PID 29540, Ollama restart cancelled by the user (4 slots kept) · last commit: c2b4f4b
 Now: labeling + checking lessons, 152 left, done ~05:30
 Brief: `.planning/prompts/gpu-Gaia-brief.md`
 
@@ -39,3 +39,4 @@ Brief: `.planning/prompts/gpu-Gaia-brief.md`
 - Before any STOP: one line to the supervisor first
 - Ollama on DCS4 (read-only record, 2026-12-01 ~00:00): manual `ollama.exe serve` PID 13916 since 11-29 09:43, parent 18528 gone (no tray app, no scheduled task). Env from the USER environment (none machine-wide): OLLAMA_NUM_PARALLEL=4, OLLAMA_FLASH_ATTENTION=1, OLLAMA_KV_CACHE_TYPE=q8_0, OLLAMA_KEEP_ALIVE=-1. These are GTM's settings; the brief's Must-not forbids restarting or reconfiguring them, so the NUM_PARALLEL=1 restart (supervisor GO 'b', relayed) is held for the user's direct word or a brief/CLAUDE.md change
 - 2026-12-01 00:14 Ollama restart (exception CLAUDE.md v05) denied by the Claude Code permission check before running; nothing changed. Script ready: scratchpad ollama_restart.ps1 (stop ollama + llama-server, USER NUM_PARALLEL=1, restart serve hidden, log gpu-ollama-serve.log, rollback to 4). Never retry around the denial; only the user can run it (`! pwsh -File ...`) or allow it
+- 00:34 Ollama NUM_PARALLEL=1 restart cancelled by the user ('skip it'); STOP deleted, queue continued; Ollama untouched
