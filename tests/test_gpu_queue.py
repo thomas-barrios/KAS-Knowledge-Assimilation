@@ -521,6 +521,50 @@ def test_describe_slice_and_failures_only_inside_the_limit_slice():
             setattr(G, k, v)
 
 
+def test_verify_ctx_groups_fit_and_oversize_fails_loudly():
+    import types
+    calls = []
+
+    def orig_groups(blocks, size=99999):
+        out, cur, n = [], [], 0
+        for fid, b in blocks:
+            if cur and n + len(b) > size:
+                out.append(cur)
+                cur, n = [], 0
+            cur.append((fid, b))
+            n += len(b)
+        return out + ([cur] if cur else [])
+    VF = types.SimpleNamespace(groups=orig_groups, SYSTEM="s" * 1350, SCHEMA={}, KEEP_ALIVE="30m")
+    G.small_ctx(VF)
+    G.small_ctx(VF)                                   # idempotent: wraps the original once
+    blocks = [(f"F{i}", "x" * 1500) for i in range(9)]
+    gs = VF.groups(blocks)
+    assert all(sum(len(b) for _, b in g) <= G.VERIFY_CHARS for g in gs) and sum(len(g) for g in gs) == 9
+    for g in gs:                                     # every capped group passes the 25 % margin
+        user = "Aula: T\n\n" + "\n".join(b for _, b in g) + "\n\nDevolva o JSON com um item por id."
+        assert G.ctx_estimate(VF.SYSTEM, user, len(g)) * 1.25 <= G.VERIFY_CTX
+
+    def fake(model, system, user, schema, **kw):
+        calls.append(kw)
+        return {"checks": []}, {"prompt_eval_count": 3000, "eval_count": 500, "load_duration": 2e9}
+    assert G.ask_ctx(VF, "T", gs[0], "qwen3:32b", chat_json=fake) == {"checks": []}
+    assert calls[0]["num_ctx"] == G.VERIFY_CTX and calls[0]["num_predict"] == G.VERIFY_PREDICT
+    try:                                             # one huge block: refused before the call, never truncated
+        G.ask_ctx(VF, "T", [("F0", "y" * 30000)], "qwen3:32b", chat_json=fake)
+        raise AssertionError("oversize prompt was sent")
+    except ValueError:
+        pass
+    assert len(calls) == 1
+
+    def full(model, system, user, schema, **kw):
+        return {"checks": []}, {"prompt_eval_count": 5000, "eval_count": G.VERIFY_PREDICT}
+    try:                                             # answer hit the output cap: dropped loudly
+        G.ask_ctx(VF, "T", gs[0], "qwen3:32b", chat_json=full)
+        raise AssertionError("truncated answer accepted")
+    except ValueError:
+        pass
+
+
 def test_run_holds_end_chain_while_undescribed_and_exits_nonzero():
     names = ["idle_gate", "next_job", "end_ready", "run_end", "disk_free_gb", "stop_tunnel", "STOP", "course_state"]
     saved = {k: getattr(G, k) for k in names}

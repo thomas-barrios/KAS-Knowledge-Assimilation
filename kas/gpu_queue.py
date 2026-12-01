@@ -562,6 +562,56 @@ def described_refs(mods, db=None):
         con.close()
 
 
+# 32b verify context (supervisor 2026-11-30 22:00): at num_ctx 12288 (x OLLAMA_NUM_PARALLEL 4 KV slots) qwen3:32b
+# sits 34/66 % CPU/GPU and evals at 2.9 tok/s. Measured worst group: 4471 prompt + 728 output tokens (7 facts,
+# 15420 chars, 3.45 chars/token). Groups are capped at VERIFY_CHARS so prompt + output + 25 % fits VERIFY_CTX;
+# a call that might not fit fails loudly (its facts stay unverified) instead of being truncated.
+# Parity 2026-11-30 22:29 on item:37 + item:1 (21 facts): 6144 -> 21/21 same, 10.7 s/fact, 83 % GPU;
+# 4096 -> 21/21 same, 6.0 s/fact, 92 % GPU (100 % needs OLLAMA_NUM_PARALLEL=1, after step 5). Was 19.4 s/fact.
+VERIFY_CTX = 4096
+VERIFY_CHARS = 6000             # user-prompt chars per call (+~1350 system): fits <= 8 facts with the 25 % margin
+VERIFY_PREDICT = 1000           # output cap; ~105 tokens per fact, <= 8 facts; prompt (<= ~2900) + cap < ctx
+CHARS_PER_TOKEN = 3.2           # conservative (measured 3.45)
+OUT_TOKENS_PER_FACT = 120       # conservative (measured 104)
+CTX_STATS = {"calls": 0, "max_total": 0, "load_s": 0.0}
+
+
+def small_ctx(VF):
+    """Cap verify groups at VERIFY_CHARS (VF.check looks VF.groups up at call time; verify_facts.py untouched)."""
+    orig = getattr(VF.groups, "__wrapped__", VF.groups)
+
+    def groups(blocks, size=VERIFY_CHARS):
+        return orig(blocks, min(size, VERIFY_CHARS))
+    groups.__wrapped__ = orig
+    VF.groups = groups
+
+
+def ctx_estimate(system, user, n_facts):
+    """Estimated prompt + output tokens of one verify call (conservative)."""
+    return (len(system) + len(user)) / CHARS_PER_TOKEN + OUT_TOKENS_PER_FACT * n_facts
+
+
+def ask_ctx(VF, title, group, model, chat_json=None):
+    """VF.ask with num_ctx VERIFY_CTX. Raises (facts stay unverified, logged MALFORMED by VF.check) when the
+    estimate + 25 % exceeds the context, or when the answer used the whole context (possible truncation)."""
+    import common
+    user = f"Aula: {title}\n\n" + "\n".join(b for _, b in group) + "\n\nDevolva o JSON com um item por id."
+    est = ctx_estimate(VF.SYSTEM, user, len(group))
+    if est * 1.25 > VERIFY_CTX:
+        log(f"CTX over: {len(group)} facts, est {est:.0f} tokens * 1.25 > {VERIFY_CTX}: not sent (no truncation)")
+        raise ValueError(f"verify prompt est {est:.0f} tokens too big for num_ctx {VERIFY_CTX}")
+    out, res = (chat_json or common.chat_json)(model, VF.SYSTEM, user, VF.SCHEMA, num_ctx=VERIFY_CTX, temperature=0,
+                                               num_predict=VERIFY_PREDICT, keep_alive=VF.KEEP_ALIVE)
+    total = res.get("prompt_eval_count", 0) + res.get("eval_count", 0)
+    CTX_STATS["calls"] += 1
+    CTX_STATS["max_total"] = max(CTX_STATS["max_total"], total)
+    CTX_STATS["load_s"] += res.get("load_duration", 0) / 1e9
+    if total >= VERIFY_CTX or res.get("eval_count", 0) >= VERIFY_PREDICT:
+        log(f"CTX full: prompt {res.get('prompt_eval_count')} + out {res.get('eval_count')} >= limits: answer dropped")
+        raise ValueError(f"verify call used the whole context ({total} tokens)")
+    return out
+
+
 def run_verify(mods=(), db=None, verify=None, reembed=None, refs=None):
     """verify_facts.verify_refs on every described lesson of these modules (it skips facts already
     check=supported, so only this batch's new facts and any left by a crash get checked), check model 32b.
@@ -580,14 +630,11 @@ def run_verify(mods=(), db=None, verify=None, reembed=None, refs=None):
         common.OLLAMA = os.environ["OLLAMA_HOST"]
         VF.KEEP_ALIVE = KEEP_ALIVE  # module constant read at call time by VF.ask (no edit of verify_facts.py)
 
-        import inspect
-        if "check_model" in inspect.signature(VF.verify_refs).parameters:  # Vera's fix
-            def verify(con, refs):
-                return VF.verify_refs(con, refs, model=DESCRIBE_MODEL, parallel=1, check_model=CHECK_MODEL)
-        else:
-            def verify(con, refs):
-                return VF.verify_refs(con, refs, model=DESCRIBE_MODEL, parallel=1,
-                                      chat=lambda title, group, model: VF.ask(title, group, CHECK_MODEL))
+        small_ctx(VF)
+
+        def verify(con, refs):
+            return VF.verify_refs(con, refs, model=DESCRIBE_MODEL, parallel=1,
+                                  chat=lambda title, group, model: ask_ctx(VF, title, group, CHECK_MODEL))
     log(f"GPU START verify {len(refs)} described lessons of modules {mods} check={CHECK_MODEL} lock={LANE} pid={os.getpid()}")
     t0 = time.time()
     con = sqlite3.connect(db or DB_PATH, timeout=60)
@@ -602,7 +649,9 @@ def run_verify(mods=(), db=None, verify=None, reembed=None, refs=None):
         con.close()
     log(f"GPU END verify in {time.time() - t0:.0f}s: verified={st['verified']} kept={st.get('kept')} "
         f"dropped={st.get('dropped')} unverified={st.get('unverified')} changed={len(st['changed'])} "
-        f"unverified_total={unverified_facts(db)}")
+        f"unverified_total={unverified_facts(db)} ctx={VERIFY_CTX} calls={CTX_STATS['calls']} "
+        f"max_tokens={CTX_STATS['max_total']} load_s={CTX_STATS['load_s']:.0f}")
+    CTX_STATS.update(calls=0, max_total=0, load_s=0.0)
     if st["changed"]:
         (reembed or reembed_facts)(st["changed"])
     return st
