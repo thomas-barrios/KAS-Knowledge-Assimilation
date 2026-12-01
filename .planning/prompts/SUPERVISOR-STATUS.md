@@ -38,9 +38,9 @@ Budget: step 5: 14 of 24 pts (7d 34 → 48 %)
 
 ## Needs the user
 
-- [KAS-5-ollama-1-slot] Restart Ollama with 1 slot for the rest of step 5? Evidence: data/analysis/2026-12-01-09-52-gpu-under-use-step5.md
-  - leave it (default): step 5 done ~14:00–22:00 depending on lesson length, no change to the shared server
-  - restart with 1 slot now: you run Gaia's script at a batch boundary; 32b fully on GPU; verify is ~75 % of the time on long lessons, so it may save ~2–4 h (estimate); back to 4 slots before GTM's next run (GTM's request)
+- [KAS-Action6-ollama-back-to-4-slots]: when step 5's GPU work ends (END.json), run in KAS-gpu-Gaia's window `! pwsh -NoProfile -File D:\Projects\KAS-Knowledge-Assimilation\kas-ollama-restart.ps1 -Parallel 4` (Gaia and the supervisor will tell you the moment it's due); GTM needs 4 slots before its next run, and KAS holds the GPU lock until then
+
+- Decided 10:4x (user, KAS-Decision5-ollama-1-slot: a): Ollama 1 slot for the rest of step 5; the queue stops at a batch boundary, you run the restart with -Parallel 1 (lines sent when due); gpu.hold keeps the GPU for KAS until 4 slots are back.
 
 - Decided 23:58 (user, direct, KAS-D3-ollama-1-slot-tonight): "(b) Restart now": Ollama restarted once with 1 slot so the 32b check runs fully on the GPU (CLAUDE.md v05, a1d28e3); gpu-Gaia does it at a batch boundary.
 
