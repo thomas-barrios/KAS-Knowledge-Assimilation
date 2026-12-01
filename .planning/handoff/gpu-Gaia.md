@@ -1,6 +1,6 @@
 # Handoff: gpu-Gaia
 
-Updated: 2026-11-30 19:08 · state: RUNNING on DCS4 (local mode), queue PID 20060 since 19:07:11, baseline undescribed=242 unembedded=11 unverified_facts=43 · last commit: f37d51b
+Updated: 2026-11-30 21:32 · state: RUNNING on DCS4 (local mode), queue PID 32228 since 21:31:05 on c47fdf4 (slice fix), undescribed=212 unembedded=2, ETA 12-01 ~11:20-14:00 · last commit: c47fdf4
 Brief: `.planning/prompts/gpu-Gaia-brief.md`
 
 ## Progress
@@ -30,3 +30,6 @@ Brief: `.planning/prompts/gpu-Gaia-brief.md`
 - Note5 progress from DCS4 (read-only): Ollama /api/ps expires_at minus keep_alive (32b 30m, 14b 5m) = last call; plus nvidia-smi and the count of ssh sessions from .68. The Ollama server (manual `ollama serve`, since 11-29) writes no request log
 - DCS4 GPU is KAS's alone: no gate (default), one job at a time via gpu.lock
 - Hard stop (supervisor 19:0x): GPU errors or 3 failed batches in a row -> create gpu-queue.STOP and tell KAS-supervisor-Sofia. On GO send her the --status baseline + PID, then the first batch rate
+- 20:44 bug (all modules sent, --limit 10 reached 1-2, the rest marked FAIL) -> STOP, fixed c47fdf4 (describe_slice + END guard: exit 2 'END held' unless undescribed=0 and unembedded=0). Rate ~18 s per fact, 11-14.5 facts per lesson, describe ~21-25 s per lesson
+- GPU shared with GTM (CLAUDE.md v04): KAS announces GPU start/end via supervisor -> owner-Anny -> GTM owner. Send the end when END.json lands
+- Patches from Python: open(..., newline='') to keep the files' line endings (Sofia nit, c47fdf4)
