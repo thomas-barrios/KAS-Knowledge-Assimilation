@@ -1,6 +1,6 @@
 # Handoff: owner-Anny
 
-Updated: 2026-12-01 15:30 · state: closing for a restart (user via SPOC: "close all windows and i restart, assure no start overload at context in restart")
+Updated: 2026-12-01 15:48 · state: resumed after restart; cron 7d87063c (:07) re-created, dashboard and heartbeat refreshed; queue running, no END.json; Sofia and Gaia live
 Start light: read this file and the top of `.planning/prompts/SUPERVISOR-STATUS.md` (head -12) only; role `~/.claude/agents/owner.md`. No old transcripts.
 
 ## State
