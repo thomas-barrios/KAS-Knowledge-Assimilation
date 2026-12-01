@@ -1,4 +1,4 @@
-# Run status: KAS step 5 · updated 2026-12-01 09:52 · supervisor KAS-supervisor-Sofia
+# Run status: KAS step 5 · updated 2026-12-01 09:58 · supervisor KAS-supervisor-Sofia
 State: running (on DCS4; Note5 retired from the run)
 Last: PROGRESS 09:55 · 66 lessons left · ~20 lessons per hour · GPU free ~12:00–13:00, step 5 done ~13:00–14:00 · unverified facts in pass 1 (e.g. 652: 58) are the long ones deferred to pass 2 of the same verify, not failures
 Budget: step 5: 14 of 24 pts (7d 34 → 48 %)
