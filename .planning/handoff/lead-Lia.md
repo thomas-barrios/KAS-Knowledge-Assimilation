@@ -8,7 +8,8 @@ Updated: 2026-12-01 16:10 · brief: `.planning/prompts/lead-Lia-brief.md` · sta
 - All old KAS sessions offline. No SPOC: report to the user.
 
 ## Next
-0. 17:25 step 6b copy RUNNING detached: robocopy C:..\mediaideos -> D:\KAS-Corpus\Smart-Leiloes\mediaideos, log C:\KAS-Corpus\Smart-Leiloesobocopy-6b.log. When it exits (0 failed): SHA-256 D: files vs sha_dcs4 in store-verify.csv (282/282), rename C: videos to videos.old, junction C: -> D:, Test-Path 282/282 on kas.db paths, only then delete videos.old, check ports 7790/7791 and counts --strict 282/282. Then PLAN row 6b done (doc-versions first).
+0. Step 6b DONE 2026-12-01 (282/282 SHA-256 on D:, C: media/videos is a junction, C: copy deleted).
+obocopy-6b.log. When it exits (0 failed): SHA-256 D: files vs sha_dcs4 in store-verify.csv (282/282), rename C: videos to videos.old, junction C: -> D:, Test-Path 282/282 on kas.db paths, only then delete videos.old, check ports 7790/7791 and counts --strict 282/282. Then PLAN row 6b done (doc-versions first).
 1. Steps 5, 6 DONE (6: 51f3c52, corpus = C:\KAS-Corpus\Smart-Leiloes). Step 6b videos C: -> D: per PLAN row 6b (worker subagent, detached robocopy, hash check).
 2. Flaky full-pytest hang in test_gpu_queue end-chain test (1 in 3).
 3. Step 7 plan 03 paused until Fri 04/12 16:00 (gpu-Gaia.md After step 5).
