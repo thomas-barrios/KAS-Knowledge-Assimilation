@@ -1,7 +1,7 @@
 # Handoff: owner-Anny
 
 Updated: 2026-11-30 23:40 · state: LIVE again (user: "you is KAS owner, coordinate with SPOC") in session KAS-owner-Anny (renamed from was-wolf-ai-setup-b6) · dashboard cron 8db0bbd8 (:07/:37, heartbeat included)
-Now: owner live (KAS-owner-Anny); 01:0x saved at 95 % (5h, reset 02:20); queue on 4 slots, ~142 left at 00:45, GPU free ~05:00-05:30; browser :7790/:7791; dashboard cron 8db0bbd8 (session-only); next: "KAS GPU free" + "Smart Leilões done" to SPOC (~06:30-07:30)
+Now: owner live (KAS-owner-Anny, cron de95fd72 :07/:37, heartbeat OVERWRITE); step 5: 36 left at 14:15, GPU free ~16:00-20:00; queue on 4 slots with gpu.hold + lock hold (8bf350a, a0328cc); pending user: allow-list sentence in Gaia's session (KAS-Decision7 a + WAS-Decision8 a, proposal 1c9b2de), then Gaia does 1-slot + back-to-4 herself (KAS-Action6) and records CLAUDE.md v07; next: "KAS GPU free" + "Smart Leilões done" to SPOC; decisions to SPOC as KAS-Decision<N>-<name> with a (recommended)/b; browser :7790/:7791; analyses f5222dc (GPU), 2123b06 (KAS-7 index value)
 Brief: role file `~/.claude/agents/owner.md` (no project brief; the owner only reads and forwards)
 
 ## Progress
