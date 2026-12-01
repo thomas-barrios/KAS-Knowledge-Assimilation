@@ -1,6 +1,6 @@
 # Run status: KAS step 5 · updated 2026-12-01 08:28 · supervisor KAS-supervisor-Sofia
 State: running (on DCS4; Note5 retired from the run)
-Last: PROGRESS 07:30 · ~96 lessons left · speed depends on facts per lesson: last batches 3.2 and 6.0 min per lesson (6.5 s per fact, no fallbacks) → GPU free ~13:00–16:00, step 5 done ~14:00–17:00 · no failures, 0 unverified
+Last: PROGRESS 08:28 · 76 lessons left (96 at 07:30: ~20 per hour) → GPU free ~12:00–13:00, step 5 done ~13:00–14:00 · no failures, 0 unverified
 Budget: step 5: 14 of 24 pts (7d 34 → 48 %)
 
 | Lane | State | Plan / step | Last commit | Heartbeat | Handoff | Gate | Blocker → who, next step |
@@ -27,10 +27,10 @@ Budget: step 5: 14 of 24 pts (7d 34 → 48 %)
 | Step 5 GPU 01 transcribe | Gaia | 11-29 12:00 | 11-30 15:16 | done 282/282 |
 | Step 5 GPU 02 diarize immersions | Gaia | 11-29 14:06 | 11-30 15:50 | done |
 | Step 5 GPU 03 on Note5 (describe 14b + 32b check + guard + embed) | Gaia | 11-30 15:50 | 11-30 18:08 (stopped by user) | 28 described, kas.db copied to DCS4 |
-| Step 5 GPU 03 on DCS4 (rest: 242 lessons) + end chain | Gaia | 11-30 19:07 | est. 12-01 ~13:00–16:00 (3–6 min per lesson) | running PID 17852 |
+| Step 5 GPU 03 on DCS4 (rest: 242 lessons) + end chain | Gaia | 11-30 19:07 | est. 12-01 ~12:00–13:00 (~20 lessons per hour) | running PID 17852 |
 | Step 5 check_corpus.py counts + cite | Cora | 11-29 11:29 | 11-29 11:40 | done |
 | End chain (verify --all, guard-only --all, re-embed, counts --strict, cite, query --check → END.json) | Gaia queue (auto) | after GPU 03 | +~30 min | queued |
-| Step 5 final audit (counts --strict, 10 citations, S4B-03 query rerun) | Sofia + Tania | after END.json | est. 12-01 14:00–17:00 | queued |
+| Step 5 final audit (counts --strict, 10 citations, S4B-03 query rerun) | Sofia + Tania | after END.json | est. 12-01 13:00–14:00 | queued |
 | DCS4 prep (code, venv, corpus copy) | Maya | 11-30 16:41 | 11-30 17:03 | done 0ee4407 (counts 7/7) |
 | SECRETS path per host | Maya plan 02 | 11-30 17:04 | 11-30 17:05 | done 52c9179 |
 | DCS4 switchover (kas.db copy + check) | WAS + Maya plan 03 | 11-30 19:03 | 11-30 19:06 | done 96c704c (hash = Note5, integrity ok, pytest 57, counts 7/7) |
