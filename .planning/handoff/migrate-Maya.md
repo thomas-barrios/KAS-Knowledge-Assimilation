@@ -2,8 +2,10 @@
 
 ## Status
 
-Updated: 2026-12-01 10:53
-Now: waiting for the rename GO; hold check added
+Updated: 2026-12-01 18:10
+Now: closed for pace, reopen on sonnet after step 5's audit
+
+**2026-12-01 18:10 closed for pace (user via SPOC: move to sonnet).** Browsers left running (PIDs 12272 :7790, 30804 :7791), since this handoff had no exact restart command. At the plan 04 GO: stop them, regenerate paths.patch (7 hits incl. kas-ollama-restart.ps1), run kas-rename.ps1, then restart: `Start-Process .venv\Scripts\python.exe -ArgumentList 'kas\browse.py','--db','C:\KAS-Corpus\Smart-Leiloes\kas.db','--port','7790'` (and `--db C:\KAS-Corpus\Infonova\_index\infonova-index.db --port 7791`), detached, logs to browse.log / browse-infonova.log in the corpus folder.
 
 **2026-12-01 10:53, Sofia's additions for plan 04:** (1) kas-ollama-restart.ps1 line 5 logs to `C:\KAS-Corpus\learning\gpu-ollama-serve.log`: the regenerated paths.patch must cover it (the -WhatIf grep now shows 7 hits, 6 in the current patch). (2) The rename waits until `gpu.hold` (gpu-Gaia) is gone: kas-rename.ps1 preflight now checks `no-gpu.hold` (stops a real run). -WhatIf 10:51: exit 0, pytest 75 passed, MG-08 PASS on the copy, patch --check OK; queue, browsers and gpu.lock still present.
 
