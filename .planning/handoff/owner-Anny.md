@@ -1,7 +1,7 @@
 # Handoff: owner-Anny
 
 Updated: 2026-11-30 23:40 · state: LIVE again (user: "you is KAS owner, coordinate with SPOC") in session was-wolf-ai-setup-b6 · dashboard cron 266872ba (:07/:37, heartbeat included)
-Now: owner window live; watching step 5 GPU (end ~12-01 04:40) to relay to GTM-board-Anny and the WAS hub
+Now: owner window live; SPOC = WAS hub in was-wolf-ai-setup-9a; watching step 5 GPU (free ~12-01 04:40-05:10) to tell GTM-board-Anny, then step 5 done (~06:00-07:00) to the hub
 Brief: role file `~/.claude/agents/owner.md` (no project brief; the owner only reads and forwards)
 
 ## Progress
