@@ -13,6 +13,10 @@ The Smart Leilões corpus lives at `C:\KAS-Corpus\Smart-Leiloes` instead of `C:\
 
 Start now; it must be done before the plan 04 GO (~07:00). If it isn't, stop it, write the state in the handoff, and plan 04 goes first. One stdlib-only file `kas/browse.py` (no pip installs): `python kas/browse.py --db <path> [--port 7790]` serves one page on `127.0.0.1` only. It opens the DB with `file:<path>?mode=ro` (never `immutable=1`: the GPU queue writes kas.db now, and immutable shows stale pages) and holds no long read transaction: one short query per request, connection opened and closed per request, so a WAL checkpoint is never pinned and discovers tables: full-text search over FTS5 tables, filters on columns named like source/date/sender/client when they exist, an item page (text, metadata, file path), a people list when a people/persons table exists, and paging. Plain HTML, no JS framework. Two DBs: kas.db and GTM's `C:\KAS-Corpus\Infonova\_index\infonova-index.db` (11.4 GB, WAL, GTM writes it; CLAUDE.md v06 allows read-only access). Same rules for both: mode=ro never immutable, short queries, connection per request, no writes. Open nothing else under `C:\KAS-Corpus\Infonova\**` and no other project's files; don't copy the Infonova DB.
 
+## Plan 04 prep (now, before the GO; no live changes)
+
+Dry run only: (1) per-folder file counts and bytes of `C:\KAS-Corpus\learning` into `migrate-counts-rename-pre.csv`; (2) a consistent copy of kas.db made with the SQLite backup API (`src` opened mode=ro, short) into `D:\KAS-Workename-dryrun\kas.db`, then the MG-08 rewrite SQL run on that copy only, with counts per form before/after (0 left) and `integrity_check` = ok; (3) the MG-09 file list (grep hits, file:line) and the exact edits as a patch file `D:\KAS-Workename-dryrun\paths.patch`, not applied; (4) a timed script `kas-rename.ps1` (repo root, in Scope) that does MG-07–MG-09 in order with a stop on the first failed check, tested with `-WhatIf`. Never write to the live corpus, kas.db or code paths before the GO. Delete the dry-run copy after the GO run passes.
+
 ## Start rule (plan 04)
 
 Start only on KAS-supervisor-Sofia's GO, sent after step 5's audit. Before touching anything, check that no `gpu_queue.py`, `describe_course.py`, `verify_facts.py` or `embed.py` process runs, that `C:\KAS-Corpus\learning\gpu.lock` is absent, and that nothing has `kas.db` open (rename `kas.db` to itself as a test). If any check fails, stop and tell the supervisor.
@@ -41,6 +45,7 @@ Start only on KAS-supervisor-Sofia's GO, sent after step 5's audit. Before touch
 
 ## Scope
 
+- `kas-rename.ps1` (new, plan 04 prep), DCS4 `D:\KAS-Workename-dryrun\**` (new, scratch)
 - `kas/browse.py` (new), `tests/test_browse.py` (new), `docs/USING-KAS.md` (new: a short "Browse a corpus" section only)
 - `kas/config.py` (CORPUS_ROOT default), `kas/store_dcs4.py`, `tests/test_store_dcs4.py`, `kas-switchover-note5.ps1`, `kas-switchover-check-dcs4.ps1`, any other `kas/*.py` or `tests/*.py` line that holds the literal old path (path literal only)
 - `PLAN.md` (Where things live, steps 6/6b Status; via the `doc-versions` skill), `.claude/run-watch.json` (path strings only)
@@ -71,5 +76,5 @@ none
 
 | Version | Date (local) | By | What changed |
 | --- | --- | --- | --- |
-| v02 | 2026-11-30 23:52 | Claude (KAS-supervisor-Sofia) | Plan 04: rename learning → Smart-Leiloes (folder, kas.db paths, code) and videos to D: with a junction (PLAN v05 steps 6, 6b). 12-01 00:25: plan 05 read-only corpus browser on 127.0.0.1:7790 (kas.db only), before plan 04; 00:35: mode=ro never immutable, connection per request, no long read transactions; 00:45: Infonova index added (CLAUDE.md v06) |
+| v02 | 2026-11-30 23:52 | Claude (KAS-supervisor-Sofia) | Plan 04: rename learning → Smart-Leiloes (folder, kas.db paths, code) and videos to D: with a junction (PLAN v05 steps 6, 6b). 12-01 00:25: plan 05 read-only corpus browser on 127.0.0.1:7790 (kas.db only), before plan 04; 00:35: mode=ro never immutable, connection per request, no long read transactions; 00:45: Infonova index added (CLAUDE.md v06); 01:00: plan 04 dry-run prep |
 | v01 | 2026-11-30 | Claude (KAS-supervisor-Sofia) | Plans 01–03: DCS4 prep, secrets per host, switchover |
