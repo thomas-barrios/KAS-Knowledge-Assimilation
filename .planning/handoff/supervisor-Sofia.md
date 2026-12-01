@@ -7,6 +7,8 @@ Brief: `.planning/prompts/supervisor-Sofia-brief.md`. Keep the start light: read
 
 - Step 5 GPU 03 running detached (queue PID 18564, Ollama PID 26208, 1 slot since 14:54). 15:17: 16 lessons undescribed. First 1-slot verify 3.4 s/fact (was 6.4), 32b 100 % GPU. `END.json` not there at 15:30.
 
+15:40 resume after relayout: queue 18564 alive, last describe 10/10, 0 failed, verify running; one Monitor armed on END.json / queue death. Usage watch (7d 80 %): start nothing large.
+
 ## Next
 
 1. `Test-Path C:\KAS-Corpus\learning\END.json`; if missing, check the tail of `gpu-queue.log` there (queue alive?) and arm one event Monitor on it.
