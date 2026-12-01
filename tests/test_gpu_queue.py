@@ -58,6 +58,24 @@ def test_hold_lock_survives_stop_exit_and_is_taken_over_by_own_lane():
         G.LOCK.unlink(missing_ok=True)
 
 
+
+def test_crashed_queue_lock_is_a_hold_while_gpu_hold_exists_else_stale():
+    dead = {"lane": G.LANE, "pid": 999999, "started": "x"}          # crash: no release(), no hold flag
+    try:
+        G.HOLD.write_text("hold", encoding="utf-8")
+        G.LOCK.write_text(json.dumps(dead), encoding="utf-8")
+        assert G.lock_holder() == dead and G.LOCK.exists()           # kept: gpu.hold exists
+        G.wait_lock_free(poll=0)
+        assert G.acquire() and json.loads(G.LOCK.read_text(encoding="utf-8"))["pid"] == os.getpid()
+        G.LOCK.write_text(json.dumps({**dead, "lane": "verify-Vera"}), encoding="utf-8")
+        assert G.lock_holder() is None and not G.LOCK.exists()       # another lane's dead lock: stale as before
+        G.HOLD.unlink()
+        G.LOCK.write_text(json.dumps(dead), encoding="utf-8")
+        assert G.lock_holder() is None and not G.LOCK.exists()       # no gpu.hold: our dead lock is stale
+    finally:
+        G.HOLD.unlink(missing_ok=True)
+        G.LOCK.unlink(missing_ok=True)
+
 def test_foreign_plain_text_lock_is_stale_and_replaced_in_one_acquire():
     G.LOCK.write_text("KAS-owner-Anny hold 2026-12-01 13:36 pause for Ollama 1-slot restart", encoding="utf-8")
     try:

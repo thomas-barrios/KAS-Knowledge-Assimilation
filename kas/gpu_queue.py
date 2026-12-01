@@ -104,7 +104,11 @@ def lock_holder(lock=None):
 
 
 def own_hold(d):
-    return isinstance(d, dict) and d.get("lane") == LANE and d.get("hold") is True
+    """Our hold lock: written as hold:true by release() under gpu.hold, or our lock left by a crashed queue (dead pid)
+    while gpu.hold exists. Either way not stale, and our next run takes it over. Other lanes' locks never count."""
+    if not (isinstance(d, dict) and d.get("lane") == LANE):
+        return False
+    return d.get("hold") is True or (HOLD.exists() and not pid_alive(d.get("pid")))
 
 
 def _write_lock(lock, d):
