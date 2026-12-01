@@ -8,7 +8,7 @@ Budget: step 5: 14 of 24 pts (7d 34 → 48 %)
 | gpu-Gaia | running | 03 GPU on DCS4 (queue PID 17852 since 22:48, 925a279), then 04 end chain (auto) | 925a279 22:40 | 23:35 | [h](../handoff/gpu-Gaia.md) | pytest 60/60 · 21/21 verdicts equal | — |
 | migrate-Maya | idle (done, next: step 6 rename) | 03 switchover done | 96c704c 19:06 | 19:06 | [h](../handoff/migrate-Maya.md) | DCS4 check 4/5 + accepted wal/shm exception | — |
 | monitor-Nina | running | usage watch every 15 min (last tick ok, 5h 7 %, 7d 53 %; next 21:55) | 9f19795 19:52 | 23:31 | [h](../handoff/monitor-Nina.md) | — | — |
-| owner-Anny | running (session was-wolf-ai-setup-b6 since 23:28) | user's window; dashboard cron :07/:37 | — | 23:22 | [h](../handoff/owner-Anny.md) | — | — |
+| owner-Anny | running (KAS-owner-Anny, ex was-wolf-ai-setup-b6, since 23:28) | user's window; dashboard cron :07/:37 | — | 23:22 | [h](../handoff/owner-Anny.md) | — | — |
 | Vera, Cora, Dana, Lara, Mila, Clara | done | — | — | — | — | tester passes in the log | wake only for the final audit if needed |
 
 ## Timeline (for the Gantt)
