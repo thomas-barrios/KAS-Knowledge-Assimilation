@@ -1,14 +1,14 @@
-# Run status: KAS step 5 · updated 2026-11-30 21:32 · supervisor KAS-supervisor-Sofia
+# Run status: KAS step 5 · updated 2026-11-30 21:44 · supervisor KAS-supervisor-Sofia
 State: running (on DCS4; Note5 retired from the run)
 Last: PROGRESS queue restarted 21:31:05 PID 32228 with fix c47fdf4 (describe/judge only the --limit slice; end chain held unless undescribed=0, pytest 59/59) · 30 of 242 done, undescribed=212, unverified=0 · 3.9 min per lesson → GPU end 12-01 ~11:30, end chain ~12:00, step 5 done ~13:00–14:00
 Budget: step 5: 14 of 24 pts (7d 34 → 48 %)
 
 | Lane | State | Plan / step | Last commit | Heartbeat | Handoff | Gate | Blocker → who, next step |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| gpu-Gaia | running | 03 GPU on DCS4, then 04 end chain (auto) | c47fdf4 20:58 | 19:11 | [h](../handoff/gpu-Gaia.md) | pytest 57/57 | — → reports the rate after the first verify |
-| migrate-Maya | idle (done) | 03 switchover done | 96c704c 19:06 | 19:06 | [h](../handoff/migrate-Maya.md) | DCS4 check 4/5 + accepted wal/shm exception | — |
-| monitor-Nina | running | usage watch every 15 min | b1324f2 18:04 | 19:12 | [h](../handoff/monitor-Nina.md) | — | — |
-| owner-Anny | running | user's window | — | 19:18 | [h](../handoff/owner-Anny.md) | — | — |
+| gpu-Gaia | running | 03 GPU on DCS4 (queue PID 32228 since 21:31, fix c47fdf4), then 04 end chain (auto) | c47fdf4 20:58 | 21:39 | [h](../handoff/gpu-Gaia.md) | pytest 59/59 | — |
+| migrate-Maya | idle (done, next: step 6 rename) | 03 switchover done | 96c704c 19:06 | 19:06 | [h](../handoff/migrate-Maya.md) | DCS4 check 4/5 + accepted wal/shm exception | — |
+| monitor-Nina | running | usage watch every 15 min (last tick asked 21:44) | 9f19795 19:52 | 19:52 | [h](../handoff/monitor-Nina.md) | — | — |
+| owner-Anny | running | user's window; dashboard cron :07/:37 + board-answers watch | — | 21:40 | [h](../handoff/owner-Anny.md) | — | — |
 | Vera, Cora, Dana, Lara, Mila, Clara | done | — | — | — | — | tester passes in the log | wake only for the final audit if needed |
 
 ## Timeline (for the Gantt)
