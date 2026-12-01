@@ -1,7 +1,7 @@
 # Handoff: supervisor-Sofia
 
 Updated: 2026-12-01 02:15 (resumed 02:21) · state: running on DCS4. Step 5 GPU queue (Gaia, 4 Ollama slots) ~2 min per lesson, GPU end ~05:30, step 5 done ~06:30–07:30 → GO Maya plan 04 (dry run done 1948aa1: kas-rename.ps1, 2,995 kas.db rows; regenerate paths.patch incl. kas.py LIVE guard; stop both browsers first). Step 7: plan 01 fe2f0e6 + plan 02 a5fb61e done; plan 03 brief after the queue ends (design 923b682; the shared lock moves in plan 03). Browser 7790/7791 running · last commit: see git log
-Now: watching the long lessons; 56 left, GPU free ~20:00–02:00
+Now: watching the lessons; 36 left, GPU free ~16:00–20:00
 Brief: `.planning/prompts/step5-supervisor.md` (board `.planning/prompts/SUPERVISOR-STATUS.md`, log `.planning/prompts/supervisor-Sofia-log.md`)
 
 ## Progress
