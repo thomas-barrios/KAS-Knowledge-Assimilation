@@ -1,7 +1,7 @@
 # Handoff: owner-Anny
 
 Updated: 2026-11-30 23:40 · state: LIVE again (user: "you is KAS owner, coordinate with SPOC") in session KAS-owner-Anny (renamed from was-wolf-ai-setup-b6) · dashboard cron 8db0bbd8 (:07/:37, heartbeat included)
-Now: owner window live; ALL cross-project notices go only to the hub/SPOC SPOC (hub session name) (user chain: user > hub > owners > supervisors > workers): "KAS GPU free" (~12-01 04:40-05:10) and "Smart Leilões done" (~06:00-07:00); never GTM/ROI directly
+Now: owner live (KAS-owner-Anny); Ollama 1-slot restart dropped by the user ("skip it", 00:3x); queue resumes on 4 slots; browser ready :7790 KAS / :7791 Infonova (0105317); next: "Smart Leilões done" to SPOC ~06:30-07:30
 Brief: role file `~/.claude/agents/owner.md` (no project brief; the owner only reads and forwards)
 
 ## Progress
