@@ -1,6 +1,6 @@
 # Handoff: supervisor-Sofia
 
-Updated: 2026-11-30 19:08 · state: running on DCS4. Switchover DONE (WAS copied kas.db, Maya check pass w/ exception: 0-byte wal + shm from a 19:04 read, hash unchanged; 96c704c). GPU queue PID 20060 since 19:07:11 (Gaia), 242 lessons left, ETA 12-01 ~11:00–12:30. Next: watch gpu-queue.log batch ends; when END.json lands, run the final audit · last commit: see git log
+Updated: 2026-11-30 23:15 · state: running on DCS4. Queue PID 17852 (925a279: ctx 4096 + full-ctx fallback, slice fix c47fdf4), ~1.8 min per lesson, GPU end ~04:40, step 5 done ~06:00–07:00. Then step 6 rename + 6b videos to D: + 7 corpus per project (PLAN v05), all via migrate-Maya (reuse rule) · last commit: see git log
 Brief: `.planning/prompts/step5-supervisor.md` (board `.planning/prompts/SUPERVISOR-STATUS.md`, log `.planning/prompts/supervisor-Sofia-log.md`)
 
 ## Progress
@@ -26,6 +26,10 @@ Brief: `.planning/prompts/step5-supervisor.md` (board `.planning/prompts/SUPERVI
 - Never start a DCS4 queue while Note5's tunnel is up (Note5's gpu.lock is invisible on DCS4)
 
 ## Notes for the next session
+
+- Each check (≤ 30 min, on the monitor expiry): `python .planning/prompts/tools/board_heartbeats.py` (heartbeats from ~/.claude/state/heartbeat/KAS-*.txt + queue log time), commit, push. Re-arm the queue watch (errors, FAIL, RUN, END, 60-min stall).
+- GPU shared with GTM (CLAUDE.md v04): announce KAS GPU end to owner-Anny the moment END.json lands; step 5 done goes to the WAS hub (not ROI).
+- After step 5: OLLAMA_NUM_PARALLEL=1 + flash-attn/KV q8 (Gaia handoff).
 
 - Hard stops: phase budget (24 pts), 401/403 on the fetch. Note5 C: free space can't be seen from DCS4
 - Times from `Get-Date` only
