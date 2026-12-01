@@ -1,13 +1,13 @@
-# Run status: KAS step 5 · updated 2026-12-01 00:59 · supervisor KAS-supervisor-Sofia
+# Run status: KAS step 5 · updated 2026-12-01 02:22 · supervisor KAS-supervisor-Sofia
 State: running (on DCS4; Note5 retired from the run)
 Last: PROGRESS queue PID 17852 since 22:48:15 on 925a279 (ctx 4096 + full-ctx fallback, nothing left unverified) · first fixed batch: 1.8 min per lesson (verify 7.2 s per fact, GPU ~92 %) · ~192 left → GPU end 12-01 ~04:40, end chain ~05:10, step 5 done ~06:00–07:00
 Budget: step 5: 14 of 24 pts (7d 34 → 48 %)
 
 | Lane | State | Plan / step | Last commit | Heartbeat | Handoff | Gate | Blocker → who, next step |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| gpu-Gaia | running | 03 GPU on DCS4 (queue PID 17852 since 22:48, 925a279), then 04 end chain (auto) | 925a279 22:40 | 00:58 | [h](../handoff/gpu-Gaia.md) | pytest 60/60 · 21/21 verdicts equal | — |
+| gpu-Gaia | running | 03 GPU on DCS4 (queue PID 17852 since 22:48, 925a279), then 04 end chain (auto) | 925a279 22:40 | 02:21 | [h](../handoff/gpu-Gaia.md) | pytest 60/60 · 21/21 verdicts equal | — |
 | migrate-Maya | idle (done, next: step 6 rename) | 03 switchover done | 96c704c 19:06 | 19:06 | [h](../handoff/migrate-Maya.md) | DCS4 check 4/5 + accepted wal/shm exception | — |
-| monitor-Nina | running | usage watch every 15 min (last tick ok, 5h 7 %, 7d 53 %; next 21:55) | 9f19795 19:52 | 00:59 | [h](../handoff/monitor-Nina.md) | — | — |
+| monitor-Nina | running | usage watch every 15 min (last tick ok, 5h 7 %, 7d 53 %; next 21:55) | 9f19795 19:52 | 02:22 | [h](../handoff/monitor-Nina.md) | — | — |
 | owner-Anny | running (KAS-owner-Anny, ex was-wolf-ai-setup-b6, since 23:28) | user's window; dashboard cron :07/:37 | — | 23:22 | [h](../handoff/owner-Anny.md) | — | — |
 | Vera, Cora, Dana, Lara, Mila, Clara | done | — | — | — | — | tester passes in the log | wake only for the final audit if needed |
 
