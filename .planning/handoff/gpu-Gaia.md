@@ -1,7 +1,7 @@
 # Handoff: gpu-Gaia
 
 Updated: 2026-12-01 02:23 · state: RUNNING, queue PID 29540, undescribed=126; immersions are long (60-73 facts), ~5 min/lesson; 3 describe JSON truncation fails (num_predict 2500 in describe_course, reported) · last commit: 1ab06d9
-Now: labeling long immersion lessons, 126 left, done ~12:30
+Now: labeling long immersion lessons (queue PID 13772 since 05:23, two-pass verify 738ab3b; redo 497/501 done 05:55), ~116 left
 Brief: `.planning/prompts/gpu-Gaia-brief.md`
 
 ## Progress
