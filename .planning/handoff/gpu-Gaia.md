@@ -1,7 +1,7 @@
 # Handoff: gpu-Gaia
 
 Updated: 2026-12-01 02:23 · state: RUNNING, queue PID 29540, undescribed=126; immersions are long (60-73 facts), ~5 min/lesson; 3 describe JSON truncation fails (num_predict 2500 in describe_course, reported) · last commit: 1ab06d9
-Now (15:00): Ollama restarted to 1 slot 14:54:53 (kas-ollama-restart.ps1, PID 26208, FA on, KV q8_0); queue PID 18564 since 14:54:58 took over our hold lock; gpu.hold exists. Last 4-slot verify: 283 facts in 1803 s = 6.4 s/fact. PENDING: after this batch's verify, `ollama ps` (32b at 100 % GPU?) + s/fact to Sofia. AT END.json: line to Sofia -> `pwsh -NoProfile -File D:\Projects\KAS-Knowledge-Assimilation\kas-ollama-restart.ps1 -Parallel 4` -> check NUM_PARALLEL=4 + up -> delete C:\KAS-Corpus\learning\gpu.hold (lock then frees) -> line to Sofia. Until Fri 16:00 only GPU/CPU jobs (WAS-Decision13); step 7 plan 03 paused; watch event-driven, no polling. KAS-Decision8 = keep 32b
+Now (15:00): Ollama restarted to 1 slot 14:54:53 (kas-ollama-restart.ps1, PID 26208, FA on, KV q8_0); queue PID 18564 since 14:54:58 took over our hold lock; gpu.hold exists. Last 4-slot verify: 283 facts in 1803 s = 6.4 s/fact. DONE 15:19: 1-slot verify 3.4 s/fact (4-slot 6.4), 32b 100 % GPU, sent to Sofia. Watch = Monitor on gpu-queue.log (re-arm after resume). AT END.json: line to Sofia -> `pwsh -NoProfile -File D:\Projects\KAS-Knowledge-Assimilation\kas-ollama-restart.ps1 -Parallel 4` -> check NUM_PARALLEL=4 + up -> delete C:\KAS-Corpus\learning\gpu.hold (lock then frees) -> line to Sofia. Until Fri 16:00 only GPU/CPU jobs (WAS-Decision13); step 7 plan 03 paused; watch event-driven, no polling. KAS-Decision8 = keep 32b
 Brief: `.planning/prompts/gpu-Gaia-brief.md`
 
 ## Progress
