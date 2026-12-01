@@ -2,8 +2,10 @@
 
 ## Status
 
-Updated: 2026-11-30 21:00
-Now: waiting; next: rename folder + move videos ~07:00
+Updated: 2026-11-30 23:53
+Now: waiting for step 5; then rename + move videos ~07:00–10:00
+
+Plans 01–03 done (03 PASS with the wal/shm exception, accepted). Plan 04 brief read (b68e98a); waiting for supervisor-Sofia's GO after the step 5 audit.
 
 **Resumed 2026-11-30; switchover check done 19:06.** WAS copied kas.db from DCS4 over \\NOTE5\C$ (the Note5 script was not used). `kas-switchover-check-dcs4.ps1` exit 1: hash PASS (091C05A5…60EF, 24,596,480 bytes, = Note5), integrity ok, pytest 57 passed, counts 7/7. FAIL no-wal-shm: kas.db-wal (0 B) and -shm (32 KB) created 19:04:17–19:04:54 by another opener (not this lane), kas.db unchanged (hash equal). Left in place and reported to supervisor-Sofia. The check script now also takes -Note5Hash / -Note5Root and checks both wal and shm. One fixture run hung after the integrity step and was killed; cause unknown, and the real run finished in under a minute.
 
@@ -27,12 +29,17 @@ Plan 02 (MG-06) done 2026-11-30 at 52c9179: `SECRETS` = `KAS_SECRETS` if set, el
 
 ## Next
 
-- User: remove the old first clone + venv at DCS4 `C:\KAS` (clean, nothing to carry over), e.g. `ssh dcs4` then Remove-Item on it, recursive. Then `Test-Path C:\KAS` is False and MG-05 is done.
-- Plan 02 (switchover, supervisor): rerun DCS4 pytest once kas.db is there (expect 49).
+Plan 04 (brief v02, b68e98a), only on supervisor-Sofia's GO after the step 5 audit:
+1. Start checks: no gpu_queue/describe_course/verify_facts/embed process, no gpu.lock, kas.db not open (rename to itself).
+2. MG-07: counts before, `Move-Item` learning → Smart-Leiloes, counts after → migrate-counts-rename.csv.
+3. MG-08: `kas.db.pre-rename` backup, then one transaction of `replace()` on items.local_path/repo_path/extra and blobs.repo_path (recount first; check the JSON-escaped form in items.extra); 0 old rows left, integrity ok, 100 sampled paths exist.
+4. MG-09: old path out of kas/, tests/, *.ps1, PLAN.md (doc-versions), CLAUDE.md, .claude/*.json; pytest same count, `gpu_queue.py --status` same numbers, `check_corpus.py counts --strict` exit 0. Report to the supervisor (the queue may restart).
+5. MG-10: D: free ≥ 230 GB (407 GB free at 2026-11-30 23:53), robocopy videos to D:\KAS-Corpus\Smart-Leiloes\media\videos detached, 282/282 SHA-256 = store-verify.csv → videos-verify-d.csv.
+6. MG-11: replace C: media\videos by a junction to D:, 282 mp4 through it, C: free +≥ 195 GB, pytest passes. Evidence: 4 numbers. Report to the supervisor.
 
 ## Blockers
 
-- MG-05 old-clone removal: the local guard refuses it ("Remove-Item on system path ... is blocked"); the user runs it or allows it.
+- (resolved 2026-11-30) MG-05 old-clone removal: the user deleted C:\KAS.
 - Note5 has no pytest installed (tests say "No pytest on Note5"); the Note5 count came from a throwaway venv in the session scratchpad with kas-requirements.txt. Those tests open Note5's kas.db read-only (schema only), as they always do.
 
 ## Switchover checklist (plan 03)
