@@ -1,6 +1,6 @@
 # Handoff: gpu-Gaia
 
-Updated: 2026-11-30 21:32 · state: RUNNING on DCS4 (local mode), queue PID 32228 since 21:31:05 on c47fdf4 (slice fix), undescribed=212 unembedded=2, ETA 12-01 ~11:20-14:00 · last commit: c47fdf4
+Updated: 2026-11-30 22:50 · state: RUNNING on DCS4, queue PID 17852 since 22:48:15 on 925a279 (verify ctx 4096 + 12288 fallback), undescribed=192, 7.2 s/fact, ETA 12-01 ~04:45 + end chain · last commit: 925a279
 Brief: `.planning/prompts/gpu-Gaia-brief.md`
 
 ## Progress
