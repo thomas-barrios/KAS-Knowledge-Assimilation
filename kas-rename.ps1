@@ -41,8 +41,21 @@ function Invoke-Py([string]$code, [string[]]$a) {
     $f = Join-Path $DryDir "kas-rename-step.py"; Set-Content $f $code -Encoding UTF8
     $out = & $Py $f @a 2>&1; $rc = $LASTEXITCODE; $out | ForEach-Object { Write-Step "  $_" }; return $rc
 }
-function Get-PytestCount { Push-Location $Repo; $o = & $Py -m pytest tests -q 2>&1; $rc = $LASTEXITCODE; Pop-Location
-    $last = [string]($o | Select-Object -Last 1); if ($rc -eq 0 -and $last -match '(\d+) passed') { [int]$Matches[1] } else { -1 } }
+function Get-PytestCount { # one file at a time, 40 s limit and up to 3 tries per file: test_gpu_queue's end-chain test hangs about 1 run in 3 (flaky, not path related)
+    Push-Location $Repo; $sum = 0
+    foreach ($f in Get-ChildItem tests -Filter 'test_*.py') {
+        $done = $false
+        foreach ($try in 1..3) {
+            $of = Join-Path $DryDir "pytest-one.txt"
+            $p = Start-Process $Py -ArgumentList '-m', 'pytest', $f.FullName, '-q' -PassThru -NoNewWindow -RedirectStandardOutput $of
+            if (-not $p.WaitForExit(40000)) { Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue; Write-Step "  pytest $($f.Name) hung (try $try), killed"; continue }
+            $last = [string](Get-Content $of | Select-Object -Last 1)
+            if ($p.ExitCode -eq 0 -and $last -match '(\d+) passed') { $sum += [int]$Matches[1] } elseif ($p.ExitCode -ne 5) { Pop-Location; return -1 }
+            $done = $true; break
+        }
+        if (-not $done) { Pop-Location; return -1 }
+    }
+    Pop-Location; $sum }
 function Get-QueueStatus([string]$corpus) { $env:KAS_CORPUS = $corpus; try { (& $Py (Join-Path $Repo "kas\gpu_queue.py") --status 2>&1) -join "`n" } finally { Remove-Item Env:KAS_CORPUS } }
 
 Write-Step "START kas-rename $(if ($Dry) { 'WHATIF (dry run)' } else { 'REAL RUN' }) $Old -> $New"

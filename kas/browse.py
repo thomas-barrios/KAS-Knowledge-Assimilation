@@ -1,6 +1,6 @@
 """Read-only corpus browser: one small web page over a kas.db, stdlib only.
 
-  python kas/browse.py --db C:\\KAS-Corpus\\learning\\kas.db [--port 7790]
+  python kas/browse.py --db C:\\KAS-Corpus\\Smart-Leiloes\\kas.db [--port 7790]
 
 Serves http://127.0.0.1:<port>/ (loopback only). The DB is opened per request with `file:<path>?mode=ro` plus
 `PRAGMA query_only=1` and closed at the end of the request (short reads only, so the queue's WAL
