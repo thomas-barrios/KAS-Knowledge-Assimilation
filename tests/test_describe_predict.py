@@ -38,3 +38,17 @@ def test_env_override():
     finally:
         del os.environ["KAS_DESCRIBE_NUM_PREDICT"]
         importlib.reload(D)
+
+
+def test_giant_line_split_on_words_keeps_stamp_and_short_lines_unchanged():
+    words = [f"palavra{i:05d}" for i in range(3600)]          # ~46k chars in one diarized turn
+    giant = (75, "[01:15] [SPEAKER_02] " + " ".join(words))
+    short = [(10, "[00:10] linha curta"), (20, "[00:20] outra linha")]
+    ps = D.parts(short + [giant] + short)
+    pieces = [line for p in ps for s, line in p if s == 75]
+    assert len(pieces) >= 4 and all(len(x) + 1 <= D.MAX_INPUT for x in pieces)
+    assert all(x.startswith("[01:15] ") for x in pieces)
+    body = " ".join(x[len("[01:15] "):] for x in pieces)
+    assert body == giant[1][len("[01:15] "):]                 # cut only at spaces: nothing lost, no word split
+    assert all(sum(len(line) + 1 for _, line in p) <= D.MAX_INPUT for p in ps)
+    assert D.split_long(short) == short                       # normal lines pass byte-identical

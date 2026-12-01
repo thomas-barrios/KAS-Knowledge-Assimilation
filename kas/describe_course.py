@@ -128,10 +128,39 @@ def last_stamp(text):
     return max((s for s, _ in lines), default=0)
 
 
-def parts(lines, size=MAX_INPUT):
-    """Split on line boundaries at `size` characters."""
-    res, cur, n = [], [], 0
+def split_long(lines, size=MAX_INPUT):
+    """Lines longer than `size` (one diarized speaker turn can be 38k chars, item:497) cut on word boundaries into
+    pieces of <= size characters; each piece keeps the line's [mm:ss] stamp. Shorter lines pass unchanged."""
+    out = []
     for s, line in lines:
+        if len(line) + 1 <= size:
+            out.append((s, line))
+            continue
+        m = STAMP.match(line)
+        prefix, body = (line[:m.end()], line[m.end():]) if m else ("", line)
+        room = max(1, size - len(prefix) - 1)
+        cur = ""
+        for w in body.split(" "):
+            while len(w) > room:  # a single "word" longer than a piece: hard cut
+                if cur:
+                    out.append((s, prefix + cur))
+                    cur = ""
+                out.append((s, prefix + w[:room]))
+                w = w[room:]
+            if cur and len(cur) + 1 + len(w) > room:
+                out.append((s, prefix + cur))
+                cur = w
+            else:
+                cur = f"{cur} {w}" if cur else w
+        if cur:
+            out.append((s, prefix + cur))
+    return out
+
+
+def parts(lines, size=MAX_INPUT):
+    """Split on line boundaries at `size` characters (giant lines cut first, see split_long)."""
+    res, cur, n = [], [], 0
+    for s, line in split_long(lines):  # giant lines only (> MAX_INPUT); packing at size as before
         if cur and n + len(line) + 1 > size:
             res.append(cur)
             cur, n = [], 0
