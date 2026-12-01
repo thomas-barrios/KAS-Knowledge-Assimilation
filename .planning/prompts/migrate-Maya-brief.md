@@ -1,4 +1,4 @@
-# migrate-Maya brief: plan 04, rename the corpus to Smart-Leiloes and move its videos to D:
+# migrate-Maya brief: plan 05 (now) a read-only corpus browser; plan 04 (on GO ~07:00) rename the corpus to Smart-Leiloes and move its videos to D:
 
 Lane: migrate-Maya · supervisor: KAS-supervisor-Sofia · start: HEAD at GO
 Phase budget: 4 pts
@@ -9,12 +9,17 @@ Model: sonnet. CPU and disk only: no GPU, no Ollama, no paid API. The user's wor
 
 The Smart Leilões corpus lives at `C:\KAS-Corpus\Smart-Leiloes` instead of `C:\KAS-Corpus\learning`, and every path that names it (code, tests, scripts, docs and the absolute paths stored in `kas.db`) points to the new name. The 282 videos then move to `D:\KAS-Corpus\Smart-Leiloes\media\videos`, with a junction left at the C: location, and the C: copy is deleted only after a full hash check.
 
-## Start rule
+## Plan 05 now: corpus browser (user, 2026-12-01 via owner: "create a very simple and rudimentar UI for navigating into the index and corpus")
+
+Start now; it must be done before the plan 04 GO (~07:00). If it isn't, stop it, write the state in the handoff, and plan 04 goes first. One stdlib-only file `kas/browse.py` (no pip installs): `python kas/browse.py --db <path> [--port 7790]` serves one page on `127.0.0.1` only. It opens the DB with `file:<path>?mode=ro` (never immutable: the GPU queue writes kas.db now) and discovers tables: full-text search over FTS5 tables, filters on columns named like source/date/sender/client when they exist, an item page (text, metadata, file path), a people list when a people/persons table exists, and paging. Plain HTML, no JS framework. Only kas.db: never open `C:\KAS-Corpus\Infonova\**` or any other project's files.
+
+## Start rule (plan 04)
 
 Start only on KAS-supervisor-Sofia's GO, sent after step 5's audit. Before touching anything, check that no `gpu_queue.py`, `describe_course.py`, `verify_facts.py` or `embed.py` process runs, that `C:\KAS-Corpus\learning\gpu.lock` is absent, and that nothing has `kas.db` open (rename `kas.db` to itself as a test). If any check fails, stop and tell the supervisor.
 
 ## Done when
 
+- MG-12 browser: `python kas/browse.py --db C:\KAS-Corpus\learning\kas.db` serves `http://127.0.0.1:7790/`; a search for `desocupação` returns ≥ 1 hit in < 2 s (time printed); one item page shows its text and `local_path`; kas.db's size and mtime before and after a 5-minute test are equal apart from the queue's own writes (and browse.py contains no INSERT/UPDATE/DELETE/CREATE, grep = 0); `tests/test_browse.py` (temp DB with an FTS5 table, no network beyond 127.0.0.1) passes and full pytest passes; left running detached (`Start-Process`, log `C:\KAS-Corpus\learningrowse.log`) with its PID in the handoff
 - MG-07 rename: `Test-Path C:\KAS-Corpus\learning` is False and `C:\KAS-Corpus\Smart-Leiloes` holds the same file count and bytes per top folder as before (counts before/after in `migrate-counts-rename.csv`)
 - MG-08 db paths: in a backup-first transaction, every `C:\KAS-Corpus\learning\` prefix in `items.local_path`, `items.repo_path`, `items.extra` and `blobs.repo_path` becomes `C:\KAS-Corpus\Smart-Leiloes\` (before: 880 + 880 + 281 + 954 rows, recount at start); after: 0 rows contain `KAS-Corpus\learning`, `PRAGMA integrity_check` = ok, and 100 sampled `local_path` values `Test-Path` True. The backup `kas.db.pre-rename` stays next to kas.db
 - MG-09 code: `C:\KAS-Corpus\learning` (any slash form) appears in 0 files under `kas/`, `tests/`, `*.ps1`, `PLAN.md`, `CLAUDE.md`, `.claude/*.json` (grep, `__pycache__` excluded); `python -m pytest tests -q` passes with the same count as before (60 at the time of writing); `kas/gpu_queue.py --status` prints the same numbers as before the move; `kas/check_corpus.py counts --strict` exits 0
@@ -36,6 +41,7 @@ Start only on KAS-supervisor-Sofia's GO, sent after step 5's audit. Before touch
 
 ## Scope
 
+- `kas/browse.py` (new), `tests/test_browse.py` (new), `docs/USING-KAS.md` (new: a short "Browse a corpus" section only)
 - `kas/config.py` (CORPUS_ROOT default), `kas/store_dcs4.py`, `tests/test_store_dcs4.py`, `kas-switchover-note5.ps1`, `kas-switchover-check-dcs4.ps1`, any other `kas/*.py` or `tests/*.py` line that holds the literal old path (path literal only)
 - `PLAN.md` (Where things live, steps 6/6b Status; via the `doc-versions` skill), `.claude/run-watch.json` (path strings only)
 - DCS4 (not git): `C:\KAS-Corpus\learning` → `C:\KAS-Corpus\Smart-Leiloes` (move), `kas.db` path rewrite, `D:\KAS-Corpus\Smart-Leiloes\**` (new), the C: `media\videos` folder (replace by a junction after MG-10)
@@ -43,6 +49,7 @@ Start only on KAS-supervisor-Sofia's GO, sent after step 5's audit. Before touch
 
 ## Plans
 
+- 05 corpus browser (MG-12) [size: small], now, ~1.5–2 h; report to the supervisor with the URL, the MG-12 numbers and the commit
 - 04 rename + db paths + code (MG-07, MG-08, MG-09) [size: small], then videos to D: (MG-10, MG-11) [size: small, long copy]. Report to the supervisor after MG-09 (the queue may restart from then on) and again at the end.
 
 ## Decided before launch
@@ -64,5 +71,5 @@ none
 
 | Version | Date (local) | By | What changed |
 | --- | --- | --- | --- |
-| v02 | 2026-11-30 23:52 | Claude (KAS-supervisor-Sofia) | Plan 04: rename learning → Smart-Leiloes (folder, kas.db paths, code) and videos to D: with a junction (PLAN v05 steps 6, 6b) |
+| v02 | 2026-11-30 23:52 | Claude (KAS-supervisor-Sofia) | Plan 04: rename learning → Smart-Leiloes (folder, kas.db paths, code) and videos to D: with a junction (PLAN v05 steps 6, 6b). 12-01 00:25: plan 05 read-only corpus browser on 127.0.0.1:7790 (kas.db only), before plan 04 |
 | v01 | 2026-11-30 | Claude (KAS-supervisor-Sofia) | Plans 01–03: DCS4 prep, secrets per host, switchover |
