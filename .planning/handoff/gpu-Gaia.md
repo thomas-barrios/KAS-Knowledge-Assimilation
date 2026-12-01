@@ -28,6 +28,14 @@ Brief: `.planning/prompts/gpu-Gaia-brief.md`
   - Tests: temp folder with 6 files (incl. 1 dup, 1 docx, 1 noise exe), 3 .eml + 1 .mbox of 2 mails, then re-run with 5 new files -> counts exact; never C:\KAS-Corpus\learning
   - Open for the brief: pdf text reader choice; whether attachments count as items or blobs only; mailbox label default (file stem)
 - Step 7 plan 02: DONE. kas/importer.py (files + .eml/.mbox, SHA-256 repo copy, dup_of, text: plain/office xml/pdftotext, media registered, attachments = items linked by extra.msg, incremental new/changed/same), kas.py import command, tests/test_importer.py 3 passed, full pytest 71, USING-KAS 'Import files and mail'. Next: plan 03 (media, describe prompt hook, GPU path) on supervisor GO
+- Step 7 plan 03 DESIGN (note only; code only after step 5's queue has ended, since it touches describe_course.py/gpu_queue.py):
+  1. Describe module per project kind: course corpora (lesson transcripts) keep describe_course.py; generic corpora (files, mail, attachments from plan 02) use describe.py (items + messages, already generic). `kas.py describe` picks by project.json `kind` (course|generic, default generic)
+  2. Prompt hook: project.json `describe_prompt` = file name in the corpus folder. describe.py/describe_course.py get one small change: env KAS_DESCRIBE_PROMPT (set by kas.py) replaces the default SYSTEM text when present; absent = today's prompt, so Smart-Leiloes output is unchanged (test: same SYSTEM with no env)
+  3. Media: `kas.py media` = audio extract (ffmpeg, as lessons.py does) for items kind=media -> media/<sha16>.opus, then the GPU stages below; keyframes optional (off by default for non-course)
+  4. gpu_queue takes `--project P` (default = the current corpus): it sets KAS_CORPUS/KAS_DB the same way as kas.py and runs its normal loop (transcribe -> describe -> verify -> embed) on that corpus; LOG stays per corpus (P/gpu-queue.log), but LOCK becomes the one machine-wide file C:\KAS-Corpus\gpu.lock (today each corpus would get its own), holder JSON gets `project`
+  5. One heavy job at a time across projects: every GPU batch of every project takes that single lock; KAS-first rule from CLAUDE.md = a non-KAS project's queue starts only when no KAS queue is running (check lock holder project + a KAS queue PID file), else waits. Overlap check for Done when (d): grep the lock log, no two holders' intervals overlap
+  6. GTM end to end, from USING-KAS alone: `kas.py --project GTM-test init` -> `import <folder>` -> `kas.py --project GTM-test queue` (= gpu_queue --project GTM-test --run, detached via Start-Process, log in its corpus) -> `status` until described=embedded=items -> `query "<text>"`. Ask KAS owner before the first GPU run (shared 4090)
+  7. Migration: Smart-Leiloes' own lock path moves to the shared one at the rename (step 6, Maya) so there is one lock file; tests for --project env, the shared lock path and the prompt hook with/without env
 
 ## Blockers
 
