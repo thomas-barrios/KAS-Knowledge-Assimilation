@@ -1,6 +1,7 @@
 # Handoff: owner-Anny
 
 Updated: 2026-11-30 18:59 · state: running (resumed by the user after the 18:03 stop) · dashboard cron 8754c316 (:07/:37)
+Now: keeping you posted; nothing needs you tonight
 Brief: role file `~/.claude/agents/owner.md` (no project brief; the owner only reads and forwards)
 
 ## Progress
