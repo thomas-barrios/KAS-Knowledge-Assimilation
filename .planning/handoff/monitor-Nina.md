@@ -1,13 +1,13 @@
 # Handoff: monitor-Nina
 
-Updated: 2026-12-01 14:25 · state: **running** on DCS4 (ScheduleWakeup tick; the machine's only monitor) · last commit: see git log for this file
-Now: watching usage every 30 min (to Fri 16:00), all ok
+Updated: 2026-12-01 15:05 · state: **running** on DCS4 (ScheduleWakeup tick; the machine's only monitor) · last commit: see git log for this file
+Now: 30-min ticks + usage-watch, all ok, pace ok
 
 Brief: `.planning/prompts/monitor-Nina-brief.md` · role: `~/.claude/agents/monitor.md` · parent: KAS-supervisor-Sofia
 
 ## Status
 
-Usage watch running on DCS4 as a ScheduleWakeup loop. Last tick 2026-12-01 14:19: level **ok** (5h 20 %, next 5h reset 17:20; 7d 75 %, resets 2026-12-04 16:00). Paused list: empty. Next tick 14:35.
+Usage watch running on DCS4: ScheduleWakeup loop (1800 s) plus background `usage-watch.js --last ok --pace ok --big GTM-w3-Joana,KAS-owner-Anny,KAS-gpu-Gaia` (restarted 14:59 per new monitor.md). Last tick 2026-12-01 14:59: level **ok** (5h 38 %, reset 17:19; 7d 78 %, resets 2026-12-04 15:59); pace ok (2 of 4.9 pts). Paused list: empty. Next tick 15:30.
 
 ## Done
 
@@ -18,7 +18,7 @@ Usage watch running on DCS4 as a ScheduleWakeup loop. Last tick 2026-12-01 14:19
 
 ## Next
 
-1. Keep ticking. Tick = `node ~/.claude/hooks/usage-check.js --fresh --json` in the foreground (check its `at` is current; exit ≠ 0 is normal at warn), act per the rules below, overwrite the heartbeat file with `<YYYY-MM-DD HH:MM> <level> 5h <x>% 7d <y>%`, then `ScheduleWakeup` with the same tick prompt.
+1. Keep ticking. Tick = `usage-check.js --fresh --json` + `pace-check.js --json` (check `at` is current), act per `~/.claude/agents/monitor.md` with the thresholds below, nudge newBig KAS sessions (others via KAS-owner-Anny), send KAS-owner-Anny one line per tick with KAS context sizes (flag > 100k; pace-check only lists > 150k, no models), overwrite the heartbeat, restart usage-watch in background if it exited, then `ScheduleWakeup` 1800 s.
 2. After a /compact or restart: check `ListAgents` shows no other live monitor, then tick with last level = ok.
 
 ## Blockers
