@@ -9,6 +9,8 @@ Brief: `.planning/prompts/supervisor-Sofia-brief.md`. Keep the start light: read
 
 15:40 resume after relayout: queue 18564 alive, last describe 10/10, 0 failed, verify running; one Monitor armed on END.json / queue death. Usage watch (7d 80 %): start nothing large.
 
+15:50 CLOSED on the user's order via SPOC ("close them all"); no monitor or wakeup left. Queue 18564 and Ollama 26208 still running (verify since 15:36), no END.json. gpu-Gaia stays open for Next 2 only; KAS-owner-Anny is closing too, so "KAS GPU free" goes to SPOC directly and Next 3 waits for the next supervisor start.
+
 ## Next
 
 1. `Test-Path C:\KAS-Corpus\learning\END.json`; if missing, check the tail of `gpu-queue.log` there (queue alive?) and arm one event Monitor on it.
