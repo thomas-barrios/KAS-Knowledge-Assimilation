@@ -1,7 +1,7 @@
 # Handoff: gpu-Gaia
 
-Updated: 2026-11-30 22:50 · state: RUNNING on DCS4, queue PID 17852 since 22:48:15 on 925a279 (verify ctx 4096 + 12288 fallback), undescribed=192, 7.2 s/fact, ETA 12-01 ~04:45 + end chain · last commit: 925a279
-Now: labeling + checking lessons, 162 left, done ~05:30
+Updated: 2026-12-01 00:16 · state: RUNNING on DCS4, queue PID 29540 since 00:14:53, undescribed=152, ~2 min/lesson · Ollama NUM_PARALLEL=1 restart DENIED by Claude Code permission check (not run; user must allow or run it) · last commit: 28e5c63
+Now: labeling + checking lessons, 152 left, done ~05:30
 Brief: `.planning/prompts/gpu-Gaia-brief.md`
 
 ## Progress
@@ -38,3 +38,4 @@ Brief: `.planning/prompts/gpu-Gaia-brief.md`
 - Verify ctx (5513343 + fallback): 32b at num_ctx 4096, groups <= 6000 chars, output <= 1000; over/full calls go to the unmodified verify_facts.ask (12288), counted ctx_over/ctx_full in the GPU END verify line. The end chain's verify-all takes the same path
 - Before any STOP: one line to the supervisor first
 - Ollama on DCS4 (read-only record, 2026-12-01 ~00:00): manual `ollama.exe serve` PID 13916 since 11-29 09:43, parent 18528 gone (no tray app, no scheduled task). Env from the USER environment (none machine-wide): OLLAMA_NUM_PARALLEL=4, OLLAMA_FLASH_ATTENTION=1, OLLAMA_KV_CACHE_TYPE=q8_0, OLLAMA_KEEP_ALIVE=-1. These are GTM's settings; the brief's Must-not forbids restarting or reconfiguring them, so the NUM_PARALLEL=1 restart (supervisor GO 'b', relayed) is held for the user's direct word or a brief/CLAUDE.md change
+- 2026-12-01 00:14 Ollama restart (exception CLAUDE.md v05) denied by the Claude Code permission check before running; nothing changed. Script ready: scratchpad ollama_restart.ps1 (stop ollama + llama-server, USER NUM_PARALLEL=1, restart serve hidden, log gpu-ollama-serve.log, rollback to 4). Never retry around the denial; only the user can run it (`! pwsh -File ...`) or allow it
