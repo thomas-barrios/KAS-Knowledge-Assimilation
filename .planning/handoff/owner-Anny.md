@@ -1,7 +1,7 @@
 # Handoff: owner-Anny
 
-Updated: 2026-11-30 23:22 · state: CLOSED by the user · dashboard cron deleted
-Now: owner window closed; the run continues
+Updated: 2026-11-30 23:28 · state: LIVE again (user: "you is KAS owner") in session was-wolf-ai-setup-53 · dashboard cron fc6c8f6f (:07/:37, heartbeat included)
+Now: owner window live; watching step 5 GPU (end ~12-01 04:40) to relay to GTM-board-Anny and the WAS hub
 Brief: role file `~/.claude/agents/owner.md` (no project brief; the owner only reads and forwards)
 
 ## Progress
