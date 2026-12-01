@@ -1050,7 +1050,7 @@ def run(once=False, idle_exit_min=120, stages=STAGES, redo_refs=(), end=True):
                 job = ("end", None)  # nothing left to describe/embed: run the end chain under the lock, then exit
             if not job:
                 empty_since = empty_since or time.time()
-                if once or time.time() - empty_since > idle_exit_min * 60:
+                if once or time.time() - empty_since >= idle_exit_min * 60:
                     log("RUN no work left: exit")
                     return
                 time.sleep(300)
