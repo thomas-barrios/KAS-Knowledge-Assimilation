@@ -29,7 +29,7 @@ Brief: `.planning/prompts/step5-supervisor.md` (board `.planning/prompts/SUPERVI
 ## Notes for the next session
 
 - Each check (≤ 30 min, on the monitor expiry): `python .planning/prompts/tools/board_heartbeats.py` (heartbeats from ~/.claude/state/heartbeat/KAS-*.txt + queue log time), commit, push. Re-arm the queue watch (errors, FAIL, RUN, END, 60-min stall).
-- owner-Anny was closed by the user at 23:2x. Send directly to the WAS hub (was-wolf-ai-setup-5f or -72): (1) KAS GPU end the moment END.json lands (GTM-board-Anny holds GTM until then); (2) step 5 / Smart Leilões done.
+- owner-Anny was closed by the user at 23:2x. Send directly to the WAS hub (was-wolf-ai-setup-c5): (1) KAS GPU end the moment END.json lands (GTM-board-Anny holds GTM until then); (2) step 5 / Smart Leilões done.
 - After step 5: OLLAMA_NUM_PARALLEL=1 + flash-attn/KV q8 (Gaia handoff).
 
 - Hard stops: phase budget (24 pts), 401/403 on the fetch. Note5 C: free space can't be seen from DCS4
