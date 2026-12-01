@@ -14,6 +14,7 @@ Ollama: OLLAMA_HOST (e.g. an ssh tunnel to DCS4, http://127.0.0.1:11435). Never 
 import argparse
 import hashlib
 import json
+import os
 import re
 import statistics
 import sys
@@ -31,6 +32,10 @@ MODULES = (362, 371)
 MAX_INPUT = 14000
 MAX_PARALLEL = 2
 KEEP_ALIVE = "5m"
+# Output cap per part (gpu-Gaia 2026-12-01): chat_json's default 2500 cut long immersion parts mid-JSON
+# ("Unterminated string", item:433/466/469). Measured on all 15 parts of item:433: max output 3408, max prompt 6877,
+# max prompt + output 8913 tokens (+15 % = 10250 <= num_ctx 12288; 14b stays 100 % GPU).
+NUM_PREDICT = int(os.environ.get("KAS_DESCRIBE_NUM_PREDICT", "5000"))
 CATEGORIES = ["concepts", "legal_refs", "procedures", "checklists", "figures", "risks", "examples"]
 STAMP = re.compile(r"^\[(\d+):(\d\d)(?:[^\]]*)\]\s*")
 
@@ -157,7 +162,7 @@ def sha(text):
 def label_part(title, part, model):
     stamps = sorted({s for s, _ in part})
     user = f"Aula: {title}\n\nTranscrição:\n" + "\n".join(l for _, l in part) + "\n\nExtraia o JSON pedido."
-    out, res = chat_json(model, SYSTEM, user, SCHEMA, num_ctx=12288, keep_alive=KEEP_ALIVE)
+    out, res = chat_json(model, SYSTEM, user, SCHEMA, num_ctx=12288, num_predict=NUM_PREDICT, keep_alive=KEEP_ALIVE)
     facts, bad = {c: [] for c in CATEGORIES}, {"t": 0, "quote": 0}
     for c in CATEGORIES:
         for f in (out.get("facts") or {}).get(c) or []:
