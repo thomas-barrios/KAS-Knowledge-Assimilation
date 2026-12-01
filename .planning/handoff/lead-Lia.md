@@ -7,7 +7,7 @@ Updated: 2026-12-01 16:10 · brief: `.planning/prompts/lead-Lia-brief.md` · sta
 - All old KAS sessions offline, gpu-Gaia included. No SPOC: report to the user.
 
 ## Next
-1. Wait for the user on KAS-Decision9-lead-ends-gpu-run (see status board). Without a yes, do not restart Ollama or delete gpu.hold.
+1. KAS-Decision9-lead-ends-gpu-run: a (user, typed in this session 2026-12-01): after END.json the lead runs `kas-ollama-restart.ps1 -Parallel 4`, checks slots = 4 and Ollama up, then deletes gpu.hold. Only that.
 2. END.json: end commands in `gpu-Gaia.md` ("Next: GPU end steps"); queue dead without END.json: same file.
 3. Tester subagent: step 5 Done when (`supervisor-Sofia.md` Next 3); then PLAN step 5 `done <date> <sha>`.
 4. Step 6, 6b: `supervisor-Sofia.md` Next 4 (plan 04). Step 7 plan 03: `gpu-Gaia.md`, paused until Fri 16:00.
