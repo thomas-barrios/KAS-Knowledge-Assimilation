@@ -94,6 +94,8 @@ def lock_holder(lock=None):
         return None
     except (json.JSONDecodeError, OSError):
         d = {}
+    if own_hold(d):
+        return d  # our hold lock (gpu.hold): never stale, even after our pid exited
     if not pid_alive(d.get("pid")):
         log(f"LOCK stale (holder {d.get('lane')} pid {d.get('pid')} dead): deleted")
         lock.unlink(missing_ok=True)
@@ -101,9 +103,24 @@ def lock_holder(lock=None):
     return d
 
 
+def own_hold(d):
+    return isinstance(d, dict) and d.get("lane") == LANE and d.get("hold") is True
+
+
+def _write_lock(lock, d):
+    tmp = lock.with_name(lock.name + f".{os.getpid()}.tmp")
+    tmp.write_text(json.dumps(d), encoding="utf-8")
+    os.replace(tmp, lock)  # atomic: the lock file never disappears in between
+
+
 def acquire(lock=None):
     lock = lock or LOCK
-    if lock_holder(lock):
+    h = lock_holder(lock)
+    if h and own_hold(h):  # our own hold lock (left by a STOP exit while gpu.hold exists): take it over in place
+        _write_lock(lock, {"lane": LANE, "pid": os.getpid(), "started": time.strftime("%Y-%m-%dT%H:%M:%S%z")})
+        log(f"LOCK own hold (pid {h.get('pid')}) taken over by pid {os.getpid()}")
+        return True
+    if h:
         return False
     try:
         fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
@@ -121,12 +138,17 @@ def release(lock=None):
     except (FileNotFoundError, json.JSONDecodeError):
         return
     if d.get("lane") == LANE and d.get("pid") == os.getpid():
+        if HOLD.exists() and lock == LOCK:  # gpu.hold: the GPU stays KAS's (GTM fires on "no gpu.lock")
+            if not d.get("hold"):
+                _write_lock(lock, {"lane": LANE, "pid": os.getpid(), "hold": True, "since": time.strftime(
+                    "%Y-%m-%dT%H:%M:%S%z"), "reason": f"{HOLD.name}: waiting for Ollama back to 4 slots"})
+            return
         lock.unlink(missing_ok=True)
 
 
 def wait_lock_free(poll=POLL_S):
     said = None
-    while (h := lock_holder()) is not None:
+    while (h := lock_holder()) is not None and not own_hold(h):
         if said != (h.get("lane"), h.get("pid")):
             log(f"WAIT lock held by {h.get('lane')} pid {h.get('pid')}")
             said = (h.get("lane"), h.get("pid"))

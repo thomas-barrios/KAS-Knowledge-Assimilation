@@ -31,6 +31,41 @@ def test_lock_exclusive_and_release():
     assert not lock.exists()
 
 
+
+def test_hold_lock_survives_stop_exit_and_is_taken_over_by_own_lane():
+    try:
+        G.HOLD.write_text("waiting for Ollama back to 4 slots", encoding="utf-8")
+        assert G.acquire()
+        G.release()                                       # e.g. the STOP exit while gpu.hold exists
+        d = json.loads(G.LOCK.read_text(encoding="utf-8"))
+        assert d["lane"] == G.LANE and d["hold"] is True and d["reason"] and d["pid"] == os.getpid()
+        d["pid"] = 999999                                  # the queue process has exited
+        G.LOCK.write_text(json.dumps(d), encoding="utf-8")
+        assert G.lock_holder()["hold"] is True and G.LOCK.exists()   # dead pid + hold: not stale
+        G.wait_lock_free(poll=0)                           # our own hold never blocks us
+        other = TMP / "other.lock"
+        other.write_text(json.dumps({"lane": "verify-Vera", "pid": 999999, "hold": True}), encoding="utf-8")
+        assert G.lock_holder(other) is None and not other.exists()    # hold only counts for our lane
+        assert G.acquire()                                 # the restarted queue takes it over in place
+        d = json.loads(G.LOCK.read_text(encoding="utf-8"))
+        assert d["pid"] == os.getpid() and "hold" not in d
+        assert "taken over" in G.LOG.read_text(encoding="utf-8")
+        G.HOLD.unlink()
+        G.release()                                        # no hold file: the lock goes as before
+        assert not G.LOCK.exists()
+    finally:
+        G.HOLD.unlink(missing_ok=True)
+        G.LOCK.unlink(missing_ok=True)
+
+
+def test_foreign_plain_text_lock_is_stale_and_replaced_in_one_acquire():
+    G.LOCK.write_text("KAS-owner-Anny hold 2026-12-01 13:36 pause for Ollama 1-slot restart", encoding="utf-8")
+    try:
+        assert G.acquire() and json.loads(G.LOCK.read_text(encoding="utf-8"))["pid"] == os.getpid()
+    finally:
+        G.release()
+    assert not G.LOCK.exists()
+
 def test_lock_held_by_other_live_lane_is_kept():
     lock = TMP / "b.lock"
     lock.write_text(json.dumps({"lane": "label-Lara", "pid": os.getppid(), "started": "x"}))
