@@ -1,11 +1,11 @@
-# Run status: KAS step 5 · updated 2026-11-30 22:35 · supervisor KAS-supervisor-Sofia
+# Run status: KAS step 5 · updated 2026-11-30 22:50 · supervisor KAS-supervisor-Sofia
 State: running (on DCS4; Note5 retired from the run)
-Last: PROGRESS speed fix 5513343 (32b verify at ctx 4096, groups ≤ 6000 chars; 21/21 same verdicts; 19.4 → 6.0 s per fact, GPU 92 %) · queue restarted 22:29:53 PID 8428 · undescribed=202, unverified 0 · ~1.75 min per lesson → GPU end 12-01 ~04:30, end chain ~05:00, step 5 done ~06:00–07:00 (confirm after first full batch)
+Last: PROGRESS queue PID 17852 since 22:48:15 on 925a279 (ctx 4096 + full-ctx fallback, nothing left unverified) · first fixed batch: 1.8 min per lesson (verify 7.2 s per fact, GPU ~92 %) · ~192 left → GPU end 12-01 ~04:40, end chain ~05:10, step 5 done ~06:00–07:00
 Budget: step 5: 14 of 24 pts (7d 34 → 48 %)
 
 | Lane | State | Plan / step | Last commit | Heartbeat | Handoff | Gate | Blocker → who, next step |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| gpu-Gaia | running | 03 GPU on DCS4 (queue PID 8428 since 22:29, speed fix 5513343), then 04 end chain (auto) | 5513343 22:28 | 22:30 | [h](../handoff/gpu-Gaia.md) | 21/21 verdicts equal at ctx 4096 | — |
+| gpu-Gaia | running | 03 GPU on DCS4 (queue PID 17852 since 22:48, 925a279), then 04 end chain (auto) | 925a279 22:40 | 22:48 | [h](../handoff/gpu-Gaia.md) | pytest 60/60 · 21/21 verdicts equal | — |
 | migrate-Maya | idle (done, next: step 6 rename) | 03 switchover done | 96c704c 19:06 | 19:06 | [h](../handoff/migrate-Maya.md) | DCS4 check 4/5 + accepted wal/shm exception | — |
 | monitor-Nina | running | usage watch every 15 min (last tick ok, 5h 7 %, 7d 53 %; next 21:55) | 9f19795 19:52 | 21:39 | [h](../handoff/monitor-Nina.md) | — | — |
 | owner-Anny | running | user's window; dashboard cron :07/:37 + board-answers watch | — | 21:40 | [h](../handoff/owner-Anny.md) | — | — |
@@ -27,7 +27,7 @@ Budget: step 5: 14 of 24 pts (7d 34 → 48 %)
 | Step 5 GPU 01 transcribe | Gaia | 11-29 12:00 | 11-30 15:16 | done 282/282 |
 | Step 5 GPU 02 diarize immersions | Gaia | 11-29 14:06 | 11-30 15:50 | done |
 | Step 5 GPU 03 on Note5 (describe 14b + 32b check + guard + embed) | Gaia | 11-30 15:50 | 11-30 18:08 (stopped by user) | 28 described, kas.db copied to DCS4 |
-| Step 5 GPU 03 on DCS4 (rest: 242 lessons) + end chain | Gaia | 11-30 19:07 | est. 12-01 ~04:30 (~1.75 min per lesson after the ctx fix, 22:29) | running PID 8428 |
+| Step 5 GPU 03 on DCS4 (rest: 242 lessons) + end chain | Gaia | 11-30 19:07 | est. 12-01 ~04:30 (~1.75 min per lesson after the ctx fix, 22:29) | running PID 17852 |
 | Step 5 check_corpus.py counts + cite | Cora | 11-29 11:29 | 11-29 11:40 | done |
 | End chain (verify --all, guard-only --all, re-embed, counts --strict, cite, query --check → END.json) | Gaia queue (auto) | after GPU 03 | +~30 min | queued |
 | Step 5 final audit (counts --strict, 10 citations, S4B-03 query rerun) | Sofia + Tania | after END.json | est. 12-01 06:00–07:00 | queued |
