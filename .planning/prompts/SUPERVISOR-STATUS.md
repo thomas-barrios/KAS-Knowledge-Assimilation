@@ -1,6 +1,6 @@
-# Run status: KAS step 5 · updated 2026-12-01 02:22 · supervisor KAS-supervisor-Sofia
+# Run status: KAS step 5 · updated 2026-12-01 02:23 · supervisor KAS-supervisor-Sofia
 State: running (on DCS4; Note5 retired from the run)
-Last: PROGRESS queue PID 17852 since 22:48:15 on 925a279 (ctx 4096 + full-ctx fallback, nothing left unverified) · first fixed batch: 1.8 min per lesson (verify 7.2 s per fact, GPU ~92 %) · ~192 left → GPU end 12-01 ~04:40, end chain ~05:10, step 5 done ~06:00–07:00
+Last: PROGRESS 02:25 · queue in the long immersion/bonus lessons (60–73 facts each) → ~5 min per lesson · 126 left → GPU free ~12:30–13:30, step 5 done ~14:00–15:00 · 4 long lessons failed describe (output cut at 2,500 tokens): Gaia fixing, they will be retried
 Budget: step 5: 14 of 24 pts (7d 34 → 48 %)
 
 | Lane | State | Plan / step | Last commit | Heartbeat | Handoff | Gate | Blocker → who, next step |
@@ -27,10 +27,10 @@ Budget: step 5: 14 of 24 pts (7d 34 → 48 %)
 | Step 5 GPU 01 transcribe | Gaia | 11-29 12:00 | 11-30 15:16 | done 282/282 |
 | Step 5 GPU 02 diarize immersions | Gaia | 11-29 14:06 | 11-30 15:50 | done |
 | Step 5 GPU 03 on Note5 (describe 14b + 32b check + guard + embed) | Gaia | 11-30 15:50 | 11-30 18:08 (stopped by user) | 28 described, kas.db copied to DCS4 |
-| Step 5 GPU 03 on DCS4 (rest: 242 lessons) + end chain | Gaia | 11-30 19:07 | est. 12-01 ~04:30 (~1.75 min per lesson after the ctx fix, 22:29) | running PID 17852 |
+| Step 5 GPU 03 on DCS4 (rest: 242 lessons) + end chain | Gaia | 11-30 19:07 | est. 12-01 ~12:30–13:30 (long immersion lessons, ~5 min each) | running PID 17852 |
 | Step 5 check_corpus.py counts + cite | Cora | 11-29 11:29 | 11-29 11:40 | done |
 | End chain (verify --all, guard-only --all, re-embed, counts --strict, cite, query --check → END.json) | Gaia queue (auto) | after GPU 03 | +~30 min | queued |
-| Step 5 final audit (counts --strict, 10 citations, S4B-03 query rerun) | Sofia + Tania | after END.json | est. 12-01 06:00–07:00 | queued |
+| Step 5 final audit (counts --strict, 10 citations, S4B-03 query rerun) | Sofia + Tania | after END.json | est. 12-01 14:00–15:00 | queued |
 | DCS4 prep (code, venv, corpus copy) | Maya | 11-30 16:41 | 11-30 17:03 | done 0ee4407 (counts 7/7) |
 | SECRETS path per host | Maya plan 02 | 11-30 17:04 | 11-30 17:05 | done 52c9179 |
 | DCS4 switchover (kas.db copy + check) | WAS + Maya plan 03 | 11-30 19:03 | 11-30 19:06 | done 96c704c (hash = Note5, integrity ok, pytest 57, counts 7/7) |
