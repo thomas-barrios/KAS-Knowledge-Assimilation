@@ -30,6 +30,8 @@ LANE = "gpu-Gaia"
 LOCK = CORPUS_ROOT / "gpu.lock"
 LOG = CORPUS_ROOT / "gpu-queue.log"
 STOP = CORPUS_ROOT / "gpu-queue.STOP"
+HOLD = CORPUS_ROOT / "gpu.hold"  # after END.json the queue keeps gpu.lock while this file exists (Ollama 1-slot run)
+HOLD_POLL_S, HOLD_LOG_S = 30, 600
 SKIP_MODULES = {362, 371}  # label-Lara's
 SLUG_ORDER = ["modulos-mentoria-dza", "imersao-turma39-mentoriadza", "imersao-turma38-mentoriadza", "modulos-bonus"]
 DIAR_SLUGS = {"imersao-turma38-mentoriadza", "imersao-turma39-mentoriadza"}
@@ -882,6 +884,22 @@ def run_end(db=None, capture=None, verify=None, reembed=None, end_path=None):
     return res
 
 
+def hold_lock(sleep=time.sleep):
+    """After the end chain: keep gpu.lock (caller holds it) while HOLD exists, checked every HOLD_POLL_S, so GTM
+    cannot load models before Ollama is back to 4 slots. Logs on entry, every HOLD_LOG_S, and on release."""
+    if not HOLD.exists():
+        return 0
+    t0 = last = time.time()
+    log(f"HOLD: waiting for 4-slot restore ({HOLD} exists; gpu.lock kept)")
+    while HOLD.exists():
+        sleep(HOLD_POLL_S)
+        if time.time() - last >= HOLD_LOG_S:
+            last = time.time()
+            log(f"HOLD: waiting for 4-slot restore ({time.time() - t0:.0f}s)")
+    log(f"HOLD released after {time.time() - t0:.0f}s: freeing gpu.lock")
+    return time.time() - t0
+
+
 def end_locked():
     """--end: take the lock (no gate: DCS4's GPU is KAS's alone), run the chain, free the lock."""
     u, e = end_guard()
@@ -892,7 +910,9 @@ def end_locked():
     while not acquire():
         wait_lock_free()
     try:
-        return 0 if run_end()["ok"] else 1
+        ok = run_end()["ok"]
+        hold_lock()
+        return 0 if ok else 1
     finally:
         release()
         stop_tunnel()
@@ -1025,6 +1045,7 @@ def run(once=False, idle_exit_min=120, stages=STAGES, redo_refs=(), end=True):
                 job = next_job(failed, stages) or job  # the manifest may have grown during the gate
                 if job[0] == "end" and not redo_refs:
                     run_end()
+                    hold_lock()  # gpu.hold: keep the lock until Ollama is back to 4 slots
                     return
                 if redo_refs and job[0] in ("describe", "embed", "end"):  # transcribe/diarize drained: redo first, once
                     log(f"REDO {' '.join(redo_refs)} exit {redo_locked(list(redo_refs))}")

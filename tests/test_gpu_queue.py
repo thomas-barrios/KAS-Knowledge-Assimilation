@@ -13,6 +13,7 @@ TMP = Path(tempfile.mkdtemp(prefix="kas-gq-"))
 G.LOG = TMP / "gpu-queue.log"
 G.END = TMP / "END.json"  # never the corpus END.json
 G.LOCK = TMP / "gpu.lock"  # never the corpus gpu.lock
+G.HOLD = TMP / "gpu.hold"  # never the corpus gpu.hold
 
 
 def row(lid, slug="modulos-mentoria-dza", mod=400, dur=600, sha=None):
@@ -476,6 +477,43 @@ def test_run_runs_end_chain_once_under_own_lock_then_exits():
         for k, v in saved.items():
             setattr(G, k, v)
 
+
+
+def test_end_chain_keeps_lock_while_gpu_hold_exists():
+    names = ["idle_gate", "next_job", "end_ready", "run_end", "disk_free_gb", "stop_tunnel", "STOP", "do_job",
+             "end_guard", "hold_lock"]
+    saved = {k: getattr(G, k) for k in names}
+    seen, polls = [], []
+    real_hold = G.hold_lock
+
+    def sleep(s):  # the hold file goes away on the 3rd poll; the lock must be ours on every poll
+        polls.append((s, G.lock_holder()))
+        if len(polls) == 3:
+            G.HOLD.unlink()
+    try:
+        G.idle_gate = lambda **kw: True
+        G.next_job = lambda failed, stages: None
+        G.end_ready = lambda stages: True
+        G.run_end = lambda: seen.append("end")
+        G.do_job = lambda *a: seen.append("job")
+        G.end_guard = lambda: (0, 0)
+        G.disk_free_gb = lambda: 999
+        G.stop_tunnel = lambda: None
+        G.STOP = TMP / "no-such.STOP"
+        G.hold_lock = lambda: real_hold(sleep=sleep)
+        G.HOLD.write_text("waiting for Ollama back to 4 slots", encoding="utf-8")
+        G.run(idle_exit_min=0)
+        assert seen == ["end"] and len(polls) == 3 and all(s == G.HOLD_POLL_S for s, _ in polls)
+        assert all(h and h["lane"] == G.LANE and h["pid"] == os.getpid() for _, h in polls)
+        assert not G.HOLD.exists() and not G.LOCK.exists()       # released only after the hold went away
+        log = G.LOG.read_text(encoding="utf-8")
+        assert "HOLD: waiting for 4-slot restore" in log and "HOLD released" in log
+        assert real_hold(sleep=lambda s: polls.append("x")) == 0 and polls[-1] != "x"   # no hold file: no wait
+    finally:
+        for k, v in saved.items():
+            setattr(G, k, v)
+        if G.HOLD.exists():
+            G.HOLD.unlink()
 
 def test_describe_slice_and_failures_only_inside_the_limit_slice():
     """60 ready modules, --limit 10 reaches only the first: only slice modules go to describe and are judged."""
