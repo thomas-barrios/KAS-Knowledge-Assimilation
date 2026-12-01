@@ -35,6 +35,7 @@ Plan 04 (brief v02, b68e98a), only on supervisor-Sofia's GO after the step 5 aud
 3. MG-08: `kas.db.pre-rename` backup, then one transaction of `replace()` on items.local_path/repo_path/extra and blobs.repo_path (recount first; check the JSON-escaped form in items.extra); 0 old rows left, integrity ok, 100 sampled paths exist.
 4. MG-09: old path out of kas/, tests/, *.ps1, PLAN.md (doc-versions), CLAUDE.md, .claude/*.json; pytest same count, `gpu_queue.py --status` same numbers, `check_corpus.py counts --strict` exit 0. Report to the supervisor (the queue may restart).
 5. MG-10: D: free ≥ 230 GB (407 GB free at 2026-11-30 23:53), robocopy videos to D:\KAS-Corpus\Smart-Leiloes\media\videos detached, 282/282 SHA-256 = store-verify.csv → videos-verify-d.csv.
+Answers from supervisor-Sofia (2026-11-30 23:58): (1) count every path form in kas.db (single \, \\, /), rewrite each to the same form, 0 left per form; (2) do NOT edit CLAUDE.md (no old path there; edits need the user's own word), only report a hit; (3) sample 100 local_path right after MG-08 and again after MG-11.
 6. MG-11: replace C: media\videos by a junction to D:, 282 mp4 through it, C: free +≥ 195 GB, pytest passes. Evidence: 4 numbers. Report to the supervisor.
 
 ## Blockers
