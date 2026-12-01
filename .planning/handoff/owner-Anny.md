@@ -14,6 +14,6 @@ Start light: read this file and the top of `.planning/prompts/SUPERVISOR-STATUS.
 ## Next
 
 1. Hourly cron (7 * * * *, session-only, re-create): overwrite `~/.claude/state/heartbeat/KAS-owner-Anny.txt`; update dashboard https://claude.ai/artifact/UPoSbwK6omGwDHsYFoWYb5 with ArtifactData only (`data/kas/status/now`, `counts/*`, `tasks/t01..t18`; never set t07–t09 blocked).
-2. GPU end steps: the new **gpu-Gaia** checks END.json, runs `kas-ollama-restart.ps1 -Parallel 4`, then deletes `gpu.hold` (CLAUDE.md v07). Start gpu-Gaia (via Sofia) early: GTM waits until this is done.
+2. GPU end steps: the new **gpu-Gaia** checks END.json, runs `pwsh -NoProfile -File D:\Projects\KAS-Knowledge-Assimilation\kas-ollama-restart.ps1 -Parallel 4`, then deletes `C:\KAS-Corpus\learning\gpu.hold` (CLAUDE.md v07). Stopped 15:31 on the user's order "stop work close all sessions but you". Start gpu-Gaia (via Sofia) early: GTM waits until this is done.
 3. owner-Anny then sends SPOC "KAS GPU free" (only after 4 slots and gpu.hold gone) and "Smart Leilões done", once each (ROI waits on the second).
 4. Step 7 stays paused; 1 worker (over pace). Routing: SPOC only.
