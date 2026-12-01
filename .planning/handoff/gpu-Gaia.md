@@ -1,7 +1,7 @@
 # Handoff: gpu-Gaia
 
-Updated: 2026-12-01 00:59 · state: RUNNING on DCS4, queue PID 29540 (4-slot Ollama), undescribed=142 · step 7 plans 01-02 done (fe2f0e6, a5fb61e), plan 03 design 923b682 waits for queue end · last commit: c4f7ddc
-Now: labeling + checking lessons, 142 left, done ~05:30
+Updated: 2026-12-01 02:23 · state: RUNNING, queue PID 29540, undescribed=126; immersions are long (60-73 facts), ~5 min/lesson; 3 describe JSON truncation fails (num_predict 2500 in describe_course, reported) · last commit: 1ab06d9
+Now: labeling long immersion lessons, 126 left, done ~12:30
 Brief: `.planning/prompts/gpu-Gaia-brief.md`
 
 ## Progress
