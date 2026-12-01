@@ -1,6 +1,6 @@
 # Run status: KAS step 5 · updated 2026-12-01 13:45 · supervisor KAS-supervisor-Sofia
 State: running (on DCS4; Note5 retired from the run)
-Last: PROGRESS 13:46 · queue restarted 13:45 on 4 Ollama slots (the 1-slot restart was not run; GPU idle 13:13–13:45) · lock-hold fixes 8bf350a + a0328cc (a planned stop or crash keeps the GPU for KAS while gpu.hold exists) · lessons left: see the status line · KAS-Decision5-ollama-1-slot: the restart is offered again at the next batch boundary
+Last: PROGRESS 13:46 · queue restarted 13:45 on 4 Ollama slots (the 1-slot restart was not run; GPU idle 13:13–13:45) · lock-hold fixes 8bf350a + a0328cc (a planned stop or crash keeps the GPU for KAS while gpu.hold exists) · 56 lessons left, ~6–16 min each on these long modules → GPU free roughly 20:00–02:00 · KAS-Decision5-ollama-1-slot: the restart is offered again at the next batch boundary
 Budget: step 5: 14 of 24 pts (7d 34 → 48 %)
 
 | Lane | State | Plan / step | Last commit | Heartbeat | Handoff | Gate | Blocker → who, next step |
