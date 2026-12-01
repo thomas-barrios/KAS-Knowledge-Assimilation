@@ -1,11 +1,11 @@
-# Run status: KAS step 5 · updated 2026-12-01 14:35 · supervisor KAS-supervisor-Sofia
+# Run status: KAS step 5 · updated 2026-12-01 14:54 · supervisor KAS-supervisor-Sofia
 State: running (on DCS4; Note5 retired from the run)
 Last: PROGRESS 14:15 · 36 lessons left (56 at 13:46; course lessons ~2 min each, bonus lessons 6–16 min) → GPU free ~16:00–20:00, step 5 done ~1 h after · queue on 4 slots, lock hold working at each batch boundary · KAS-Decision5-ollama-1-slot: offered again only if the user is present at a boundary
 Budget: step 5: 14 of 24 pts (7d 34 → 48 %)
 
 | Lane | State | Plan / step | Last commit | Heartbeat | Handoff | Gate | Blocker → who, next step |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| gpu-Gaia | running | 03 GPU on DCS4 (queue PID 17852 since 22:48, 925a279), then 04 end chain (auto) | 925a279 22:40 | 14:30 | [h](../handoff/gpu-Gaia.md) | pytest 60/60 · 21/21 verdicts equal | — |
+| gpu-Gaia | running | 03 GPU on DCS4 (queue PID 17852 since 22:48, 925a279), then 04 end chain (auto) | 925a279 22:40 | 14:53 | [h](../handoff/gpu-Gaia.md) | pytest 60/60 · 21/21 verdicts equal | — |
 | migrate-Maya | idle (done, next: step 6 rename) | 03 switchover done | 96c704c 19:06 | 19:06 | [h](../handoff/migrate-Maya.md) | DCS4 check 4/5 + accepted wal/shm exception | — |
 | monitor-Nina | running | usage watch every 15 min (last tick ok, 5h 7 %, 7d 53 %; next 21:55) | 9f19795 19:52 | 14:19 | [h](../handoff/monitor-Nina.md) | — | — |
 | owner-Anny | running (KAS-owner-Anny, ex was-wolf-ai-setup-b6, since 23:28) | user's window; dashboard cron :07/:37 | — | 14:20 | [h](../handoff/owner-Anny.md) | — | — |
@@ -38,7 +38,10 @@ Budget: step 5: 14 of 24 pts (7d 34 → 48 %)
 
 ## Needs the user
 
-- [KAS-Action6-ollama-back-to-4-slots]: when step 5's GPU work ends (END.json), run in KAS-gpu-Gaia's window `! pwsh -NoProfile -File D:\Projects\KAS-Knowledge-Assimilation\kas-ollama-restart.ps1 -Parallel 4` (Gaia and the supervisor will tell you the moment it's due); GTM needs 4 slots before its next run, and KAS holds the GPU lock until then
+- [KAS-Action6-ollama-back-to-4-slots]: nothing for the user since 14:20 (KAS-Decision7-allow-ollama-restart: a, CLAUDE.md v07): gpu-Gaia runs `kas-ollama-restart.ps1 -Parallel 4` herself when step 5's GPU work ends (END.json), then deletes gpu.hold so GTM's run starts
+
+- Decided 14:5x (user via SPOC, KAS-Decision8-fact-check-model: a): keep qwen3:32b + guard, no model switch; 100 % GPU comes from the 1-slot restart (the 32b is already the ~20 GB quant, 25 GB only because of 4 KV slots).
+- Decided 14:20 (user, direct in Gaia's session, KAS-Decision7-allow-ollama-restart: a): Gaia restarts Ollama to 1 slot at the next batch boundary and back to 4 before releasing the GPU.
 
 - Decided 10:4x (user, KAS-Decision5-ollama-1-slot: a): Ollama 1 slot for the rest of step 5; the queue stops at a batch boundary, you run the restart with -Parallel 1 (lines sent when due); gpu.hold keeps the GPU for KAS until 4 slots are back.
 
