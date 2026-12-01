@@ -36,7 +36,7 @@ Model: sonnet. CPU only, no GPU, no Ollama, no paid API. The user's words, 2026-
 
 ## Plans
 
-- 02 importer: files + mail + incremental (this brief) [size: medium], while the step 5 queue runs on its own; the queue comes first: stop step 7 work at once for any queue event
+- 02 importer: files + mail + incremental (this brief) [size: large], while the step 5 queue runs on its own; the queue comes first: stop step 7 work at once for any queue event
 
 ## Decided before launch
 
