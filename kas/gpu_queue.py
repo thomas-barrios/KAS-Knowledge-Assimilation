@@ -617,6 +617,59 @@ def ask_ctx(VF, title, group, model, chat_json=None, fallback=None):
     return out
 
 
+PASS2_STATS = {"deferred": 0, "lessons": 0, "calls": 0, "answered": 0, "load_s": 0.0, "secs": 0.0}
+
+
+def two_pass_verify(VF, con, refs, chat_json=None):
+    """Pass 1 at VERIFY_CTX: a group that does not fit (CTX over) or fills the context (CTX full) is deferred, not
+    sent at 12288 one by one (each one reloaded the 32b twice); its facts stay check=unverified. Pass 2: ONLY the
+    facts deferred in pass 1, at 12288 with VF.ask's settings, back to back (one model load). Facts judged at 4096
+    are never asked again, and facts left unverified for any other reason get no new call."""
+    import common
+    deferred = set()  # (lesson title, block without its "### id:" line): ids shift when pass 1 drops facts
+
+    def body(b):
+        return b.split("\n", 1)[1] if "\n" in b else b
+
+    def defer(title, group, model):
+        deferred.update((title, body(b)) for _, b in group)
+        return {"checks": []}
+
+    def chat1(title, group, model):
+        return ask_ctx(VF, title, group, CHECK_MODEL, chat_json=chat_json, fallback=defer)
+    st = VF.verify_refs(con, refs, model=DESCRIBE_MODEL, parallel=1, chat=chat1)
+    if not deferred:
+        return st
+    titles = {t for t, _ in deferred}
+    refs2 = [r for r in refs if VF.lesson(con, r)[0] in titles]
+    PASS2_STATS.update(deferred=len(deferred), lessons=len(refs2))
+    log(f"VERIFY pass 2: {len(deferred)} deferred facts of {len(refs2)} lessons at 12288")
+
+    def chat2(title, group, model):
+        sub = [(fid, b) for fid, b in group if (title, body(b)) in deferred]
+        if not sub:
+            return {"checks": []}  # not deferred: no call, the fact keeps what pass 1 left
+        user = f"Aula: {title}\n\n" + "\n".join(b for _, b in sub) + "\n\nDevolva o JSON com um item por id."
+        out, res = (chat_json or common.chat_json)(CHECK_MODEL, VF.SYSTEM, user, VF.SCHEMA, num_ctx=12288,
+                                                   temperature=0, num_predict=6000, keep_alive=VF.KEEP_ALIVE)
+        PASS2_STATS["calls"] += 1
+        PASS2_STATS["load_s"] += (res or {}).get("load_duration", 0) / 1e9
+        return out
+    t0 = time.time()
+    st2 = VF.verify_refs(con, refs2, model=DESCRIBE_MODEL, parallel=1, chat=chat2)
+    PASS2_STATS["secs"] = time.time() - t0
+    answered = st2["verified"] - st2["unverified"]
+    PASS2_STATS["answered"] = answered
+    st = dict(st)
+    st["dropped"] += st2["dropped"]
+    st["kept"] -= st2["dropped"] - st2.get("guarded", 0)
+    st["unverified"] -= answered
+    st["changed"] = list(st["changed"]) + [r for r in st2["changed"] if r not in st["changed"]]
+    log(f"VERIFY pass 2 done in {PASS2_STATS['secs']:.0f}s: calls={PASS2_STATS['calls']} answered={answered} "
+        f"dropped={st2['dropped']} load_s={PASS2_STATS['load_s']:.0f}")
+    return st
+
+
 def run_verify(mods=(), db=None, verify=None, reembed=None, refs=None):
     """verify_facts.verify_refs on every described lesson of these modules (it skips facts already
     check=supported, so only this batch's new facts and any left by a crash get checked), check model 32b.
@@ -638,8 +691,7 @@ def run_verify(mods=(), db=None, verify=None, reembed=None, refs=None):
         small_ctx(VF)
 
         def verify(con, refs):
-            return VF.verify_refs(con, refs, model=DESCRIBE_MODEL, parallel=1,
-                                  chat=lambda title, group, model: ask_ctx(VF, title, group, CHECK_MODEL))
+            return two_pass_verify(VF, con, refs)
     log(f"GPU START verify {len(refs)} described lessons of modules {mods} check={CHECK_MODEL} lock={LANE} pid={os.getpid()}")
     t0 = time.time()
     con = sqlite3.connect(db or DB_PATH, timeout=60)
@@ -656,8 +708,10 @@ def run_verify(mods=(), db=None, verify=None, reembed=None, refs=None):
         f"dropped={st.get('dropped')} unverified={st.get('unverified')} changed={len(st['changed'])} "
         f"unverified_total={unverified_facts(db)} ctx={VERIFY_CTX} calls={CTX_STATS['calls']} "
         f"max_tokens={CTX_STATS['max_total']} load_s={CTX_STATS['load_s']:.0f} ctx_over={CTX_STATS['over']} "
-        f"ctx_full={CTX_STATS['full']}")
+        f"ctx_full={CTX_STATS['full']} deferred={PASS2_STATS['deferred']} pass2_calls={PASS2_STATS['calls']} "
+        f"pass2_s={PASS2_STATS['secs']:.0f} pass2_load_s={PASS2_STATS['load_s']:.0f}")
     CTX_STATS.update(calls=0, max_total=0, load_s=0.0, over=0, full=0)
+    PASS2_STATS.update(deferred=0, lessons=0, calls=0, answered=0, load_s=0.0, secs=0.0)
     if st["changed"]:
         (reembed or reembed_facts)(st["changed"])
     return st

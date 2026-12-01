@@ -584,6 +584,63 @@ def test_run_holds_end_chain_while_undescribed_and_exits_nonzero():
         for k, v in saved.items():
             setattr(G, k, v)
 
+
+def test_two_pass_verify_defers_only_over_ctx_facts_to_one_12288_pass():
+    """2 facts whose +-60 s window holds a giant diarized line (over 4096) + 2 normal ones: pass 1 asks the normal
+    ones at 4096 (one answered supported, one left without a verdict); pass 2 asks exactly the 2 deferred facts at
+    12288, back to back after every 4096 call; the normal facts are never asked again and keep their verdicts."""
+    import re
+    import verify_facts as VF
+    saved = {k: getattr(VF, k) for k in ("LOG", "DROPPED", "groups")}
+    VF.LOG, VF.DROPPED = TMP / "verify-run.log", TMP / "verify-dropped.jsonl"
+    db = TMP / "twopass.db"
+    con = _course_db(db)
+    extra = json.dumps({"lesson": {"id": 2800, "title": "Aula longa", "module": {"id": 1008}}})
+    con.execute("INSERT INTO items (id, source_key, path, kind, extra) VALUES (497, 'curseduca:learning', "
+                "'transcripts/y.txt', 'transcript', ?)", (extra,))
+    giant = "[05:00] [SPEAKER_02] " + " ".join(f"palavra{i:05d}" for i in range(1400))  # ~18k chars, one line
+    text = "\n".join(["[00:10] o arrematante paga a comissao do leiloeiro", "[00:20] o edital traz a matricula",
+                      giant, "[05:30] fim da fala"])
+    con.execute("INSERT INTO content (ref, text, lang, ocr) VALUES ('item:497', ?, 'pt', 0)", (text,))
+    facts = [{"text": "normal-A", "quote": "paga a comissao do leiloeiro", "t": "00:10"},
+             {"text": "normal-B", "quote": "o edital traz a matricula", "t": "00:20"},
+             {"text": "over-1", "quote": "palavra00001 palavra00002 palavra00003", "t": "05:00"},
+             {"text": "over-2", "quote": "palavra00010 palavra00011 palavra00012", "t": "05:10"}]
+    con.execute("INSERT INTO describe (ref, dossier, model) VALUES ('item:497', ?, 'qwen3:14b')",
+                (json.dumps({"concepts": facts}),))
+    con.commit()
+    calls = []
+    verdict = {"normal-A": "supported", "over-1": "supported", "over-2": "not_stated"}  # normal-B: no verdict
+
+    def fake(model, system, user, schema, **kw):
+        names = re.findall(r"^fato: (.+)$", user, re.M)
+        ids = re.findall(r"^### id: (F\d+)$", user, re.M)
+        calls.append((kw["num_ctx"], model, names))
+        checks = [{"id": i, "transcricao_diz": "x", "verdict": verdict[n], "reason": "r"}
+                  for i, n in zip(ids, names) if n in verdict]
+        return {"checks": checks}, {"prompt_eval_count": 1000, "eval_count": 100, "load_duration": 1e9}
+    try:
+        G.small_ctx(VF)
+        st = G.two_pass_verify(VF, con, ["item:497"], chat_json=fake)
+        ctxs = [c[0] for c in calls]
+        assert ctxs == [G.VERIFY_CTX] * ctxs.count(G.VERIFY_CTX) + [12288, 12288], calls  # 4096 first, then pass 2
+        assert sorted(n for c in calls if c[0] == 12288 for n in c[2]) == ["over-1", "over-2"]
+        assert all(len(c[2]) == 1 for c in calls if c[0] == 12288)
+        asked = [n for c in calls for n in c[2]]
+        assert asked.count("normal-A") == 1 and asked.count("normal-B") == 1   # never re-asked in pass 2
+        assert all(c[1] == G.CHECK_MODEL for c in calls)
+        d = json.loads(con.execute("SELECT dossier FROM describe WHERE ref='item:497'").fetchone()[0])
+        got = {f["text"]: f.get("check") for f in d["concepts"]}
+        assert got == {"normal-A": "supported", "normal-B": "unverified", "over-1": "supported"}, got
+        assert st["dropped"] == 1 and st["unverified"] == 1 and st["changed"] == ["item:497"], st
+        assert G.PASS2_STATS["deferred"] == 2 and G.PASS2_STATS["calls"] == 2 and G.PASS2_STATS["answered"] == 2
+    finally:
+        for k, v in saved.items():
+            setattr(VF, k, v)
+        G.PASS2_STATS.update(deferred=0, lessons=0, calls=0, answered=0, load_s=0.0, secs=0.0)
+        con.close()
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for t in tests:
