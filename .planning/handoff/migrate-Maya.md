@@ -2,8 +2,10 @@
 
 ## Status
 
-Updated: 2026-11-30 23:53
-Now: waiting for step 5; then rename + move videos ~07:00–10:00
+Updated: 2026-12-01 00:26
+Now: corpus browser running; waiting for step 5, then rename ~07:00
+
+**Plan 05 (MG-12) 2026-12-01 00:30: corpus browser, commit 0105317.** Running detached: http://127.0.0.1:7790/ (kas.db, PID 12272, log C:\KAS-Corpus\learning\browse.log) and http://127.0.0.1:7791/ (Infonova index, read-only per CLAUDE.md v06, PID 30804, log browse-infonova.log). Search `desocupação` 25 hits, query 0.009 s (page 0.016 s); Infonova `Barbosa` 25 hits, page 0.82 s; item page shows text + local_path (item:535, 12,954 chars). 5-min test (177 requests, 00:26–00:31): kas.db size 37,732,352 and mtime 00:22:40 unchanged; kas.db-wal 107,152 → 131,872 B (the queue's writes; browse.py is query_only). grep insert/update/delete/create/immutable in browse.py = 0. tests/test_browse.py 3 passed (0 open connections after 20 requests); full pytest 63 passed. One full run took 301 s once (not reproduced: 1.67 s after, browse tests 0.56 s). **Stop both PIDs before plan 04's rename** (their logs are in the corpus folder), then restart them on the new path.
 
 Plans 01–03 done (03 PASS with the wal/shm exception, accepted). Plan 04 brief read (b68e98a); waiting for supervisor-Sofia's GO after the step 5 audit.
 
