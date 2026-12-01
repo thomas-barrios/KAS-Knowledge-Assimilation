@@ -1,13 +1,13 @@
-# Run status: KAS step 5 · updated 2026-12-01 02:23 · supervisor KAS-supervisor-Sofia
+# Run status: KAS step 5 · updated 2026-12-01 04:15 · supervisor KAS-supervisor-Sofia
 State: running (on DCS4; Note5 retired from the run)
-Last: PROGRESS 02:25 · queue in the long immersion/bonus lessons (60–73 facts each) → ~5 min per lesson · 126 left → GPU free ~12:30–13:30, step 5 done ~14:00–15:00 · 4 long lessons failed describe (output cut at 2,500 tokens): Gaia fixing, they will be retried
+Last: PROGRESS 04:15 · 116 lessons left (immersion/bonus lessons: 60–150 facts each, ~6–8 min per lesson) → GPU free ~16:00–19:00, step 5 done ~17:00–20:00 · describe fixes in (7fc74fa output cap, 09eb3de long-line split); planned short stop now to redo items 497 + 501 with the fix, then the queue resumes
 Budget: step 5: 14 of 24 pts (7d 34 → 48 %)
 
 | Lane | State | Plan / step | Last commit | Heartbeat | Handoff | Gate | Blocker → who, next step |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| gpu-Gaia | running | 03 GPU on DCS4 (queue PID 17852 since 22:48, 925a279), then 04 end chain (auto) | 925a279 22:40 | 02:21 | [h](../handoff/gpu-Gaia.md) | pytest 60/60 · 21/21 verdicts equal | — |
+| gpu-Gaia | running | 03 GPU on DCS4 (queue PID 17852 since 22:48, 925a279), then 04 end chain (auto) | 925a279 22:40 | 04:13 | [h](../handoff/gpu-Gaia.md) | pytest 60/60 · 21/21 verdicts equal | — |
 | migrate-Maya | idle (done, next: step 6 rename) | 03 switchover done | 96c704c 19:06 | 19:06 | [h](../handoff/migrate-Maya.md) | DCS4 check 4/5 + accepted wal/shm exception | — |
-| monitor-Nina | running | usage watch every 15 min (last tick ok, 5h 7 %, 7d 53 %; next 21:55) | 9f19795 19:52 | 02:22 | [h](../handoff/monitor-Nina.md) | — | — |
+| monitor-Nina | running | usage watch every 15 min (last tick ok, 5h 7 %, 7d 53 %; next 21:55) | 9f19795 19:52 | 04:12 | [h](../handoff/monitor-Nina.md) | — | — |
 | owner-Anny | running (KAS-owner-Anny, ex was-wolf-ai-setup-b6, since 23:28) | user's window; dashboard cron :07/:37 | — | 23:22 | [h](../handoff/owner-Anny.md) | — | — |
 | Vera, Cora, Dana, Lara, Mila, Clara | done | — | — | — | — | tester passes in the log | wake only for the final audit if needed |
 
@@ -27,10 +27,10 @@ Budget: step 5: 14 of 24 pts (7d 34 → 48 %)
 | Step 5 GPU 01 transcribe | Gaia | 11-29 12:00 | 11-30 15:16 | done 282/282 |
 | Step 5 GPU 02 diarize immersions | Gaia | 11-29 14:06 | 11-30 15:50 | done |
 | Step 5 GPU 03 on Note5 (describe 14b + 32b check + guard + embed) | Gaia | 11-30 15:50 | 11-30 18:08 (stopped by user) | 28 described, kas.db copied to DCS4 |
-| Step 5 GPU 03 on DCS4 (rest: 242 lessons) + end chain | Gaia | 11-30 19:07 | est. 12-01 ~12:30–13:30 (long immersion lessons, ~5 min each) | running PID 17852 |
+| Step 5 GPU 03 on DCS4 (rest: 242 lessons) + end chain | Gaia | 11-30 19:07 | est. 12-01 ~16:00–19:00 (long immersion lessons, ~6–8 min each) | running PID 17852 |
 | Step 5 check_corpus.py counts + cite | Cora | 11-29 11:29 | 11-29 11:40 | done |
 | End chain (verify --all, guard-only --all, re-embed, counts --strict, cite, query --check → END.json) | Gaia queue (auto) | after GPU 03 | +~30 min | queued |
-| Step 5 final audit (counts --strict, 10 citations, S4B-03 query rerun) | Sofia + Tania | after END.json | est. 12-01 14:00–15:00 | queued |
+| Step 5 final audit (counts --strict, 10 citations, S4B-03 query rerun) | Sofia + Tania | after END.json | est. 12-01 17:00–20:00 | queued |
 | DCS4 prep (code, venv, corpus copy) | Maya | 11-30 16:41 | 11-30 17:03 | done 0ee4407 (counts 7/7) |
 | SECRETS path per host | Maya plan 02 | 11-30 17:04 | 11-30 17:05 | done 52c9179 |
 | DCS4 switchover (kas.db copy + check) | WAS + Maya plan 03 | 11-30 19:03 | 11-30 19:06 | done 96c704c (hash = Note5, integrity ok, pytest 57, counts 7/7) |
