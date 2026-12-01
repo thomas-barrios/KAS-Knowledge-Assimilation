@@ -1037,5 +1037,1029 @@
   "start": "2026-11-29T14:03:50.054Z",
   "summary": "",
   "mtime": 1795961032616.8264
+ },
+ "2ef19018-1e61-493a-b172-b9cb86e88193": {
+  "file": "2026-11-30-17-50-08---00-KAS-owner-Anny.md",
+  "comps": [
+   {
+    "kind": "task",
+    "key": "b3j4ndqoc",
+    "depth": 1,
+    "short": "b3j4ndqoc",
+    "file": "2026-11-30-17-50-08---19-45-38-task-b3j4ndqoc.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b48yiz416",
+    "depth": 1,
+    "short": "b48yiz416",
+    "file": "2026-11-30-17-50-08---19-55-20-task-b48yiz416.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bn9tctyj3",
+    "depth": 1,
+    "short": "bn9tctyj3",
+    "file": "2026-11-30-17-50-08---20-25-25-task-bn9tctyj3.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b725t7gpo",
+    "depth": 1,
+    "short": "b725t7gpo",
+    "file": "2026-11-30-17-50-08---20-55-28-task-b725t7gpo.txt"
+   },
+   {
+    "kind": "task",
+    "key": "blknwqp47",
+    "depth": 1,
+    "short": "blknwqp47",
+    "file": "2026-11-30-17-50-08---21-25-30-task-blknwqp47.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b8rhd1a9p",
+    "depth": 1,
+    "short": "b8rhd1a9p",
+    "file": "2026-11-30-17-50-08---21-55-33-task-b8rhd1a9p.txt"
+   }
+  ],
+  "title": "KAS-owner-Anny",
+  "start": "2026-11-30T20:50:08.822Z",
+  "summary": "I've closed this session as you asked.",
+  "mtime": 1796091858371.7815
+ },
+ "453d7765-49c2-44c6-bdcf-e406fef06013": {
+  "file": "2026-11-30-17-50-02---00-KAS-migrate-Maya.md",
+  "comps": [
+   {
+    "kind": "task",
+    "key": "b8w1fzvz2",
+    "depth": 1,
+    "short": "b8w1fzvz2",
+    "file": "2026-11-30-17-50-02---17-58-59-task-b8w1fzvz2.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bdiow4fai",
+    "depth": 1,
+    "short": "bdiow4fai",
+    "file": "2026-11-30-17-50-02---18-00-01-task-bdiow4fai.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bmaul9xum",
+    "depth": 1,
+    "short": "bmaul9xum",
+    "file": "2026-11-30-17-50-02---18-58-58-task-bmaul9xum.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bicohb5l4",
+    "depth": 1,
+    "short": "bicohb5l4",
+    "file": "2026-11-30-17-50-02---19-06-19-task-bicohb5l4.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bzxpletyi",
+    "depth": 1,
+    "short": "bzxpletyi",
+    "file": "2026-11-30-17-50-02---24-24-45-task-bzxpletyi.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b829n3irj",
+    "depth": 1,
+    "short": "b829n3irj",
+    "file": "2026-11-30-17-50-02---24-25-42-task-b829n3irj.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b0v25c79q",
+    "depth": 1,
+    "short": "b0v25c79q",
+    "file": "2026-11-30-17-50-02---34-51-41-task-b0v25c79q.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b3u7t3eql",
+    "depth": 1,
+    "short": "b3u7t3eql",
+    "file": "2026-11-30-17-50-02---34-51-41-task-b3u7t3eql.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bhcdyxuuk",
+    "depth": 1,
+    "short": "bhcdyxuuk",
+    "file": "2026-11-30-17-50-02---34-51-41-task-bhcdyxuuk.txt"
+   }
+  ],
+  "title": "KAS-migrate-Maya",
+  "start": "2026-11-30T20:50:02.917Z",
+  "summary": "This session is closed for pace, and you can type /exit here.",
+  "mtime": 1796148973727.1672
+ },
+ "1086a0ee-8eb6-4f34-9cae-23b67798503e": {
+  "file": "2026-11-30-17-50-26---00-KAS-monitor-Nina.md",
+  "comps": [
+   {
+    "kind": "task",
+    "key": "bhwvua2nz",
+    "depth": 1,
+    "short": "bhwvua2nz",
+    "file": "2026-11-30-17-50-26---38-59-44-task-bhwvua2nz.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bfsy0q38f",
+    "depth": 1,
+    "short": "bfsy0q38f",
+    "file": "2026-11-30-17-50-26---39-14-56-task-bfsy0q38f.txt"
+   }
+  ],
+  "title": "KAS-monitor-Nina",
+  "start": "2026-11-30T20:50:26.650Z",
+  "summary": "At 15:14 the 7-day budget went over pace: the pace check says today has used 12 points against 5.9 allowed so far.",
+  "mtime": 1796148973834.9492
+ },
+ "7811db7c-409f-4846-8531-5cc82e6a7e3f": {
+  "file": "2026-11-30-17-50-29---00-KAS-gpu-Gaia.md",
+  "comps": [
+   {
+    "kind": "task",
+    "key": "bw7e1pppt",
+    "depth": 1,
+    "short": "bw7e1pppt",
+    "file": "2026-11-30-17-50-29---17-56-01-task-bw7e1pppt.txt"
+   },
+   {
+    "kind": "task",
+    "key": "be3dty71x",
+    "depth": 1,
+    "short": "be3dty71x",
+    "file": "2026-11-30-17-50-29---17-57-13-task-be3dty71x.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b5ofi7d1v",
+    "depth": 1,
+    "short": "b5ofi7d1v",
+    "file": "2026-11-30-17-50-29---18-59-11-task-b5ofi7d1v.txt"
+   },
+   {
+    "kind": "task",
+    "key": "blcro3fws",
+    "depth": 1,
+    "short": "blcro3fws",
+    "file": "2026-11-30-17-50-29---18-59-11-task-blcro3fws.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bo8c4trw5",
+    "depth": 1,
+    "short": "bo8c4trw5",
+    "file": "2026-11-30-17-50-29---19-08-00-task-bo8c4trw5.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bu448j729",
+    "depth": 1,
+    "short": "bu448j729",
+    "file": "2026-11-30-17-50-29---19-38-08-task-bu448j729.txt"
+   },
+   {
+    "kind": "task",
+    "key": "buwvgiaus",
+    "depth": 1,
+    "short": "buwvgiaus",
+    "file": "2026-11-30-17-50-29---20-05-10-task-buwvgiaus.txt"
+   },
+   {
+    "kind": "task",
+    "key": "brwejepls",
+    "depth": 1,
+    "short": "brwejepls",
+    "file": "2026-11-30-17-50-29---20-35-14-task-brwejepls.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b0npstkio",
+    "depth": 1,
+    "short": "b0npstkio",
+    "file": "2026-11-30-17-50-29---20-47-06-task-b0npstkio.txt"
+   },
+   {
+    "kind": "task",
+    "key": "birkl39f8",
+    "depth": 1,
+    "short": "birkl39f8",
+    "file": "2026-11-30-17-50-29---20-48-55-task-birkl39f8.txt"
+   },
+   {
+    "kind": "task",
+    "key": "biabhcc9p",
+    "depth": 1,
+    "short": "biabhcc9p",
+    "file": "2026-11-30-17-50-29---21-31-39-task-biabhcc9p.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b3yy59enq",
+    "depth": 1,
+    "short": "b3yy59enq",
+    "file": "2026-11-30-17-50-29---22-01-46-task-b3yy59enq.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bvrhrq09u",
+    "depth": 1,
+    "short": "bvrhrq09u",
+    "file": "2026-11-30-17-50-29---22-08-50-task-bvrhrq09u.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b5xw3zopc",
+    "depth": 1,
+    "short": "b5xw3zopc",
+    "file": "2026-11-30-17-50-29---22-29-09-task-b5xw3zopc.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bcuqzob1d",
+    "depth": 1,
+    "short": "bcuqzob1d",
+    "file": "2026-11-30-17-50-29---22-29-09-task-bcuqzob1d.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bz02o5ysq",
+    "depth": 1,
+    "short": "bz02o5ysq",
+    "file": "2026-11-30-17-50-29---22-30-19-task-bz02o5ysq.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bxf52sbsc",
+    "depth": 1,
+    "short": "bxf52sbsc",
+    "file": "2026-11-30-17-50-29---22-33-34-task-bxf52sbsc.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bpqyoylqp",
+    "depth": 1,
+    "short": "bpqyoylqp",
+    "file": "2026-11-30-17-50-29---22-48-50-task-bpqyoylqp.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bgpfciowg",
+    "depth": 1,
+    "short": "bgpfciowg",
+    "file": "2026-11-30-17-50-29---23-18-36-task-bgpfciowg.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b1u5ghayr",
+    "depth": 1,
+    "short": "b1u5ghayr",
+    "file": "2026-11-30-17-50-29---24-00-16-task-b1u5ghayr.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bp1wghcnz",
+    "depth": 1,
+    "short": "bp1wghcnz",
+    "file": "2026-11-30-17-50-29---24-15-25-task-bp1wghcnz.txt"
+   },
+   {
+    "kind": "task",
+    "key": "boijwxlq4",
+    "depth": 1,
+    "short": "boijwxlq4",
+    "file": "2026-11-30-17-50-29---24-17-40-task-boijwxlq4.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b9yizri3c",
+    "depth": 1,
+    "short": "b9yizri3c",
+    "file": "2026-11-30-17-50-29---24-35-03-task-b9yizri3c.txt"
+   },
+   {
+    "kind": "task",
+    "key": "brrnspg6a",
+    "depth": 1,
+    "short": "brrnspg6a",
+    "file": "2026-11-30-17-50-29---24-35-03-task-brrnspg6a.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bi9aeedmw",
+    "depth": 1,
+    "short": "bi9aeedmw",
+    "file": "2026-11-30-17-50-29---24-39-52-task-bi9aeedmw.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b8imcduvq",
+    "depth": 1,
+    "short": "b8imcduvq",
+    "file": "2026-11-30-17-50-29---26-22-42-task-b8imcduvq.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bmmnjckqn",
+    "depth": 1,
+    "short": "bmmnjckqn",
+    "file": "2026-11-30-17-50-29---26-23-26-task-bmmnjckqn.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bq6uj5d6f",
+    "depth": 1,
+    "short": "bq6uj5d6f",
+    "file": "2026-11-30-17-50-29---26-57-03-task-bq6uj5d6f.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b0mnxaw82",
+    "depth": 1,
+    "short": "b0mnxaw82",
+    "file": "2026-11-30-17-50-29---26-57-28-task-b0mnxaw82.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bkigt1ws3",
+    "depth": 1,
+    "short": "bkigt1ws3",
+    "file": "2026-11-30-17-50-29---27-00-50-task-bkigt1ws3.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bm08xfw2e",
+    "depth": 1,
+    "short": "bm08xfw2e",
+    "file": "2026-11-30-17-50-29---27-04-17-task-bm08xfw2e.txt"
+   },
+   {
+    "kind": "task",
+    "key": "br16z1k3v",
+    "depth": 1,
+    "short": "br16z1k3v",
+    "file": "2026-11-30-17-50-29---27-28-30-task-br16z1k3v.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b7r2viz1b",
+    "depth": 1,
+    "short": "b7r2viz1b",
+    "file": "2026-11-30-17-50-29---29-22-59-task-b7r2viz1b.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b2uqakcuc",
+    "depth": 1,
+    "short": "b2uqakcuc",
+    "file": "2026-11-30-17-50-29---29-23-24-task-b2uqakcuc.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b6el8xmmd",
+    "depth": 1,
+    "short": "b6el8xmmd",
+    "file": "2026-11-30-17-50-29---34-52-34-task-b6el8xmmd.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bq4l2tm55",
+    "depth": 1,
+    "short": "bq4l2tm55",
+    "file": "2026-11-30-17-50-29---37-13-22-task-bq4l2tm55.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bad3swnwf",
+    "depth": 1,
+    "short": "bad3swnwf",
+    "file": "2026-11-30-17-50-29---37-13-29-task-bad3swnwf.txt"
+   },
+   {
+    "kind": "task",
+    "key": "buztici7c",
+    "depth": 1,
+    "short": "buztici7c",
+    "file": "2026-11-30-17-50-29---37-45-17-task-buztici7c.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bzcl84lp4",
+    "depth": 1,
+    "short": "bzcl84lp4",
+    "file": "2026-11-30-17-50-29---38-21-06-task-bzcl84lp4.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bw5uqn6e0",
+    "depth": 1,
+    "short": "bw5uqn6e0",
+    "file": "2026-11-30-17-50-29---38-54-44-task-bw5uqn6e0.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b8q8i5exh",
+    "depth": 1,
+    "short": "b8q8i5exh",
+    "file": "2026-11-30-17-50-29---38-54-55-task-b8q8i5exh.txt"
+   }
+  ],
+  "title": "KAS-gpu-Gaia",
+  "start": "2026-11-30T20:50:29.719Z",
+  "summary": "I told Sofia my handoff is current at c8c8cb9; nothing has changed since then, and I haven't touched the queue.",
+  "mtime": 1796148973736.9336
+ },
+ "7a792ac3-4cf5-410f-905f-c91ae635e862": {
+  "file": "2026-11-30-17-50-22---00-KAS-supervisor-Sofia.md",
+  "comps": [
+   {
+    "kind": "task",
+    "key": "bu7z9fmh9",
+    "depth": 1,
+    "short": "bu7z9fmh9",
+    "file": "2026-11-30-17-50-22---17-50-51-task-bu7z9fmh9.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bp835k7h1",
+    "depth": 1,
+    "short": "bp835k7h1",
+    "file": "2026-11-30-17-50-22---17-56-12-task-bp835k7h1.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bv66tsjad",
+    "depth": 1,
+    "short": "bv66tsjad",
+    "file": "2026-11-30-17-50-22---17-57-40-task-bv66tsjad.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bgw8kqrqe",
+    "depth": 1,
+    "short": "bgw8kqrqe",
+    "file": "2026-11-30-17-50-22---17-58-28-task-bgw8kqrqe.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bchn74s7b",
+    "depth": 1,
+    "short": "bchn74s7b",
+    "file": "2026-11-30-17-50-22---18-04-11-task-bchn74s7b.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b8e9n41n4",
+    "depth": 1,
+    "short": "b8e9n41n4",
+    "file": "2026-11-30-17-50-22---19-08-13-task-b8e9n41n4.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bh5fwd1v1",
+    "depth": 1,
+    "short": "bh5fwd1v1",
+    "file": "2026-11-30-17-50-22---19-38-19-task-bh5fwd1v1.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bn6wqhrd9",
+    "depth": 1,
+    "short": "bn6wqhrd9",
+    "file": "2026-11-30-17-50-22---20-08-22-task-bn6wqhrd9.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b1ds0m3vn",
+    "depth": 1,
+    "short": "b1ds0m3vn",
+    "file": "2026-11-30-17-50-22---20-38-28-task-b1ds0m3vn.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b1mlu1w06",
+    "depth": 1,
+    "short": "b1mlu1w06",
+    "file": "2026-11-30-17-50-22---20-51-04-task-b1mlu1w06.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b02hmkehj",
+    "depth": 1,
+    "short": "b02hmkehj",
+    "file": "2026-11-30-17-50-22---20-55-32-task-b02hmkehj.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bfircilob",
+    "depth": 1,
+    "short": "bfircilob",
+    "file": "2026-11-30-17-50-22---21-08-34-task-bfircilob.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bwok7go66",
+    "depth": 1,
+    "short": "bwok7go66",
+    "file": "2026-11-30-17-50-22---21-38-39-task-bwok7go66.txt"
+   },
+   {
+    "kind": "task",
+    "key": "but5x31y5",
+    "depth": 1,
+    "short": "but5x31y5",
+    "file": "2026-11-30-17-50-22---22-08-44-task-but5x31y5.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bjmoxmors",
+    "depth": 1,
+    "short": "bjmoxmors",
+    "file": "2026-11-30-17-50-22---22-22-40-task-bjmoxmors.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bas5zvljt",
+    "depth": 1,
+    "short": "bas5zvljt",
+    "file": "2026-11-30-17-50-22---22-38-48-task-bas5zvljt.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bm3rze8rs",
+    "depth": 1,
+    "short": "bm3rze8rs",
+    "file": "2026-11-30-17-50-22---23-08-53-task-bm3rze8rs.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bkxdka4g9",
+    "depth": 1,
+    "short": "bkxdka4g9",
+    "file": "2026-11-30-17-50-22---23-38-59-task-bkxdka4g9.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b1mxcodf1",
+    "depth": 1,
+    "short": "b1mxcodf1",
+    "file": "2026-11-30-17-50-22---24-09-05-task-b1mxcodf1.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b4tazxtyr",
+    "depth": 1,
+    "short": "b4tazxtyr",
+    "file": "2026-11-30-17-50-22---24-17-37-task-b4tazxtyr.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b2b9xg2dj",
+    "depth": 1,
+    "short": "b2b9xg2dj",
+    "file": "2026-11-30-17-50-22---24-34-58-task-b2b9xg2dj.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bczifmhgs",
+    "depth": 1,
+    "short": "bczifmhgs",
+    "file": "2026-11-30-17-50-22---25-02-18-task-bczifmhgs.txt"
+   },
+   {
+    "kind": "task",
+    "key": "beepywjxw",
+    "depth": 1,
+    "short": "beepywjxw",
+    "file": "2026-11-30-17-50-22---25-32-22-task-beepywjxw.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b7vobexdz",
+    "depth": 1,
+    "short": "b7vobexdz",
+    "file": "2026-11-30-17-50-22---26-02-26-task-b7vobexdz.txt"
+   },
+   {
+    "kind": "task",
+    "key": "belxtzwb8",
+    "depth": 1,
+    "short": "belxtzwb8",
+    "file": "2026-11-30-17-50-22---26-22-36-task-belxtzwb8.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bfl6z5yy0",
+    "depth": 1,
+    "short": "bfl6z5yy0",
+    "file": "2026-11-30-17-50-22---26-52-42-task-bfl6z5yy0.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bjgattadv",
+    "depth": 1,
+    "short": "bjgattadv",
+    "file": "2026-11-30-17-50-22---26-57-17-task-bjgattadv.txt"
+   },
+   {
+    "kind": "task",
+    "key": "byc1d55tp",
+    "depth": 1,
+    "short": "byc1d55tp",
+    "file": "2026-11-30-17-50-22---27-27-21-task-byc1d55tp.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bund595r6",
+    "depth": 1,
+    "short": "bund595r6",
+    "file": "2026-11-30-17-50-22---27-57-26-task-bund595r6.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b0wm2ok25",
+    "depth": 1,
+    "short": "b0wm2ok25",
+    "file": "2026-11-30-17-50-22---28-27-33-task-b0wm2ok25.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bfphomsot",
+    "depth": 1,
+    "short": "bfphomsot",
+    "file": "2026-11-30-17-50-22---28-57-44-task-bfphomsot.txt"
+   },
+   {
+    "kind": "task",
+    "key": "brxdjy21h",
+    "depth": 1,
+    "short": "brxdjy21h",
+    "file": "2026-11-30-17-50-22---29-27-50-task-brxdjy21h.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bj0a3rx3q",
+    "depth": 1,
+    "short": "bj0a3rx3q",
+    "file": "2026-11-30-17-50-22---29-57-56-task-bj0a3rx3q.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bceyfanr8",
+    "depth": 1,
+    "short": "bceyfanr8",
+    "file": "2026-11-30-17-50-22---30-28-04-task-bceyfanr8.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b4jxlh5bc",
+    "depth": 1,
+    "short": "b4jxlh5bc",
+    "file": "2026-11-30-17-50-22---30-58-12-task-b4jxlh5bc.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bzipcxnq5",
+    "depth": 1,
+    "short": "bzipcxnq5",
+    "file": "2026-11-30-17-50-22---31-28-22-task-bzipcxnq5.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b1vojbxht",
+    "depth": 1,
+    "short": "b1vojbxht",
+    "file": "2026-11-30-17-50-22---31-58-29-task-b1vojbxht.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bogkk2msm",
+    "depth": 1,
+    "short": "bogkk2msm",
+    "file": "2026-11-30-17-50-22---32-28-36-task-bogkk2msm.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b3vyv9lu7",
+    "depth": 1,
+    "short": "b3vyv9lu7",
+    "file": "2026-11-30-17-50-22---32-58-43-task-b3vyv9lu7.txt"
+   },
+   {
+    "kind": "task",
+    "key": "br2t6ixc9",
+    "depth": 1,
+    "short": "br2t6ixc9",
+    "file": "2026-11-30-17-50-22---33-28-51-task-br2t6ixc9.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bixgvkvqf",
+    "depth": 1,
+    "short": "bixgvkvqf",
+    "file": "2026-11-30-17-50-22---33-58-58-task-bixgvkvqf.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bglrsie32",
+    "depth": 1,
+    "short": "bglrsie32",
+    "file": "2026-11-30-17-50-22---34-29-04-task-bglrsie32.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bb0v5hpkb",
+    "depth": 1,
+    "short": "bb0v5hpkb",
+    "file": "2026-11-30-17-50-22---34-51-43-task-bb0v5hpkb.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b80v700h8",
+    "depth": 1,
+    "short": "b80v700h8",
+    "file": "2026-11-30-17-50-22---34-59-10-task-b80v700h8.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bikwzglzj",
+    "depth": 1,
+    "short": "bikwzglzj",
+    "file": "2026-11-30-17-50-22---35-21-47-task-bikwzglzj.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b0shxg26a",
+    "depth": 1,
+    "short": "b0shxg26a",
+    "file": "2026-11-30-17-50-22---35-29-19-task-b0shxg26a.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b14wbolvd",
+    "depth": 1,
+    "short": "b14wbolvd",
+    "file": "2026-11-30-17-50-22---35-51-50-task-b14wbolvd.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bhm7ofld6",
+    "depth": 1,
+    "short": "bhm7ofld6",
+    "file": "2026-11-30-17-50-22---35-59-28-task-bhm7ofld6.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bna5csdfx",
+    "depth": 1,
+    "short": "bna5csdfx",
+    "file": "2026-11-30-17-50-22---36-21-52-task-bna5csdfx.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b1wa6qav8",
+    "depth": 1,
+    "short": "b1wa6qav8",
+    "file": "2026-11-30-17-50-22---36-29-42-task-b1wa6qav8.txt"
+   },
+   {
+    "kind": "task",
+    "key": "byt9ithzs",
+    "depth": 1,
+    "short": "byt9ithzs",
+    "file": "2026-11-30-17-50-22---36-51-56-task-byt9ithzs.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bs93ki1f5",
+    "depth": 1,
+    "short": "bs93ki1f5",
+    "file": "2026-11-30-17-50-22---36-59-51-task-bs93ki1f5.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b0v6dmxsw",
+    "depth": 1,
+    "short": "b0v6dmxsw",
+    "file": "2026-11-30-17-50-22---37-13-20-task-b0v6dmxsw.txt"
+   },
+   {
+    "kind": "task",
+    "key": "ba0w2h8cm",
+    "depth": 1,
+    "short": "ba0w2h8cm",
+    "file": "2026-11-30-17-50-22---37-43-26-task-ba0w2h8cm.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bpyayd3g8",
+    "depth": 1,
+    "short": "bpyayd3g8",
+    "file": "2026-11-30-17-50-22---38-13-36-task-bpyayd3g8.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bysijzhcf",
+    "depth": 1,
+    "short": "bysijzhcf",
+    "file": "2026-11-30-17-50-22---38-35-17-task-bysijzhcf.txt"
+   },
+   {
+    "kind": "task",
+    "key": "b3ye11h39",
+    "depth": 1,
+    "short": "b3ye11h39",
+    "file": "2026-11-30-17-50-22---38-43-45-task-b3ye11h39.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bpbi491ah",
+    "depth": 1,
+    "short": "bpbi491ah",
+    "file": "2026-11-30-17-50-22---39-13-50-task-bpbi491ah.txt"
+   }
+  ],
+  "title": "KAS-supervisor-Sofia",
+  "start": "2026-11-30T20:50:22.506Z",
+  "summary": "I've restarted the GPU queue watch for another 30 minutes.",
+  "mtime": 1796148973738.9385
+ },
+ "147329d6-b5a3-4d4c-adeb-a06abd68ca85": {
+  "file": "2026-12-01-15-17-34---00-KAS-gpu-Gaia.md",
+  "comps": [
+   {
+    "kind": "task",
+    "key": "b2bwbyzyn",
+    "depth": 1,
+    "short": "b2bwbyzyn",
+    "file": "2026-12-01-15-17-34---15-17-48-task-b2bwbyzyn.txt"
+   }
+  ],
+  "title": "KAS-gpu-Gaia",
+  "start": "2026-12-01T18:17:34.004Z",
+  "summary": "Saved and pushed the restart handoff (93f8441) and sent KAS-supervisor-Sofia \"safe to close\"; the GPU queue keeps running detached.",
+  "mtime": 1796149876550.87
+ },
+ "2f623ccf-40f3-4797-ba9b-34b1efd86a4a": {
+  "file": "2026-12-01-15-17-32---00-KAS-owner-Anny.md",
+  "comps": [],
+  "title": "KAS-owner-Anny",
+  "start": "2026-12-01T18:17:32.071Z",
+  "summary": "Replied \"KAS safe\" to WAS-owner-Anny; the windows can be closed, but don't reboot the machine.",
+  "mtime": 1796149943132.0752
+ },
+ "5de76acb-0956-498e-8b2a-c2637ac4f0d2": {
+  "file": "2026-12-01-15-17-32---00-KAS-supervisor-Sofia.md",
+  "comps": [
+   {
+    "kind": "task",
+    "key": "b4ww7dplt",
+    "depth": 1,
+    "short": "b4ww7dplt",
+    "file": "2026-12-01-15-17-32---15-17-47-task-b4ww7dplt.txt"
+   }
+  ],
+  "title": "KAS-supervisor-Sofia",
+  "start": "2026-12-01T18:17:32.995Z",
+  "summary": "Stopping now: my work is saved and pushed (2dabfa8), my queue watch is already stopped, and the detached GPU run keeps going.",
+  "mtime": 1796149893147.9978
+ },
+ "08b0466f-4be4-44ca-a3c5-47f815d944b4": {
+  "file": "2026-12-01-15-38-31---00-ok.md",
+  "comps": [],
+  "title": "ok",
+  "start": "2026-12-01T18:38:31.302Z",
+  "summary": "Nothing is pending from my side; tell me the next task when you're ready.",
+  "mtime": 1796150313017.3389
+ },
+ "3b9c5235-01c7-4164-b755-229f7e346da4": {
+  "file": "2026-12-01-15-47-42---00-KAS-supervisor-Sofia.md",
+  "comps": [
+   {
+    "kind": "task",
+    "key": "baoz3b0ub",
+    "depth": 1,
+    "short": "baoz3b0ub",
+    "file": "2026-12-01-15-47-42---15-47-42-task-baoz3b0ub.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bmkhk6480",
+    "depth": 1,
+    "short": "bmkhk6480",
+    "file": "2026-12-01-15-47-42---15-47-54-task-bmkhk6480.txt"
+   }
+  ],
+  "title": "KAS-supervisor-Sofia",
+  "start": "2026-12-01T18:47:42.942Z",
+  "summary": "KAS-supervisor-Sofia is closed: the handoff is committed and pushed (97fa6d0), the monitor is stopped, and no wakeups are set.",
+  "mtime": 1796151040259.1443
+ },
+ "748c4163-6be0-40d9-b5f0-f8fa5b8f7ac7": {
+  "file": "2026-12-01-15-47-42---00-KAS-owner-Anny.md",
+  "comps": [],
+  "title": "KAS-owner-Anny",
+  "start": "2026-12-01T18:47:42.078Z",
+  "summary": "My context is nearly full (79%), so I'm stopping here: type /exit in this window, and in KAS-supervisor-Sofia once it confirms to SPOC.",
+  "mtime": 1796151037577.982
+ },
+ "c1119972-edac-4644-845e-078a5a7bd60b": {
+  "file": "2026-12-01-15-47-43---00-KAS-gpu-Gaia.md",
+  "comps": [
+   {
+    "kind": "task",
+    "key": "bnydku8yj",
+    "depth": 1,
+    "short": "bnydku8yj",
+    "file": "2026-12-01-15-47-43---15-47-56-task-bnydku8yj.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bqaqep3rr",
+    "depth": 1,
+    "short": "bqaqep3rr",
+    "file": "2026-12-01-15-47-43---15-50-21-task-bqaqep3rr.txt"
+   }
+  ],
+  "title": "KAS-gpu-Gaia",
+  "start": "2026-12-01T18:47:43.789Z",
+  "summary": "Noted: Sofia's end steps match my committed handoff (999c092).",
+  "mtime": 1796151039746.3564
+ },
+ "9cc438af-dfb6-40a7-80f9-fd80463ae8f0": {
+  "file": "2026-12-01-16-08-27---00-KAS-lead-Lia.md",
+  "comps": [
+   {
+    "kind": "task",
+    "key": "bjstrq16c",
+    "depth": 1,
+    "short": "bjstrq16c",
+    "file": "2026-12-01-16-08-27---16-09-07-task-bjstrq16c.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bkzbsuacv",
+    "depth": 1,
+    "short": "bkzbsuacv",
+    "file": "2026-12-01-16-08-27---16-30-17-task-bkzbsuacv.txt"
+   },
+   {
+    "kind": "agent",
+    "key": "a6f8b99b9e03ad655",
+    "depth": 1,
+    "short": "tester",
+    "file": "2026-12-01-16-08-27---16-47-24-agent-tester.md"
+   },
+   {
+    "kind": "task",
+    "key": "bps5g4jih",
+    "depth": 1,
+    "short": "bps5g4jih",
+    "file": "2026-12-01-16-08-27---16-49-58-task-bps5g4jih.txt"
+   },
+   {
+    "kind": "agent",
+    "key": "ac6808d38449a5b49",
+    "depth": 1,
+    "short": "general-purpose",
+    "file": "2026-12-01-16-08-27---16-50-47-agent-general-purpose.md"
+   },
+   {
+    "kind": "task",
+    "key": "b2zff9hs4",
+    "depth": 1,
+    "short": "b2zff9hs4",
+    "file": "2026-12-01-16-08-27---16-51-52-task-b2zff9hs4.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bdytq1yde",
+    "depth": 1,
+    "short": "bdytq1yde",
+    "file": "2026-12-01-16-08-27---16-56-09-task-bdytq1yde.txt"
+   },
+   {
+    "kind": "task",
+    "key": "bv2n85ldx",
+    "depth": 1,
+    "short": "bv2n85ldx",
+    "file": "2026-12-01-16-08-27---16-56-17-task-bv2n85ldx.txt"
+   }
+  ],
+  "title": "KAS-lead-Lia",
+  "start": "2026-12-01T19:08:27.497Z",
+  "summary": "That notice is the earlier restart job (the one from 16:28), not the new one.",
+  "mtime": 1796154990809.3142
  }
 }

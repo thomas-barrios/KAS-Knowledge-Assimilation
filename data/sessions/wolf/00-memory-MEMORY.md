@@ -1,1 +1,1 @@
-- [Project location & approach](project-location-note5.md) — repo on Note5; runs first on DCS4 with copied GTM tooling; generalize incrementally
+- [No bare codes for the user](no-bare-codes-for-user.md) — items to the user always carry a name after the code

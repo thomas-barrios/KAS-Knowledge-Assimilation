@@ -5,7 +5,7 @@
 A small read-only web page over any KAS SQLite index (stdlib only, loopback only):
 
 ```
-.venv\Scripts\python.exe kas\browse.py --db C:\KAS-Corpus\learning\kas.db --port 7790
+.venv\Scripts\python.exe kas\browse.py --db C:\KAS-Corpus\Smart-Leiloes\kas.db --port 7790
 .venv\Scripts\python.exe kas\browse.py --db C:\KAS-Corpus\Infonova\_index\infonova-index.db --port 7791
 ```
 
@@ -18,7 +18,7 @@ Then open http://127.0.0.1:7790/ (or :7791). Pages:
 
 Safety: the DB is opened with `mode=ro` and `query_only`, one connection per request, closed right after, and every query has a time cap. So the writers (the GPU queue for kas.db, GTM for the Infonova index) are never blocked and their WAL checkpoints are never held. The browser writes nothing.
 
-On DCS4 both run detached (`Start-Process`) and log to `C:\KAS-Corpus\learning\browse*.log`. Stop them (`Stop-Process -Id <pid>`) before moving or renaming the corpus folder.
+On DCS4 both run detached (`Start-Process`) and log to `C:\KAS-Corpus\Smart-Leiloes\browse*.log`. Stop them (`Stop-Process -Id <pid>`) before moving or renaming the corpus folder.
 
 ## Start a corpus
 
