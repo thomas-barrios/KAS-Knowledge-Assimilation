@@ -26,6 +26,7 @@ Brief: role file `~/.claude/agents/owner.md` (no project brief; the owner only r
 - 21:35 user: generalize KAS tooling (self-serve corpus for any project) = step 6, forwarded to Sofia; send the hub the firm ETA once PLAN.md step 6 is updated. GPU queue restarted 21:31 PID 32228, ETA 12-01 11:20-14:00 (GTM told).
 - Step 6b (9784a91): videos C: -> D:\KAS-Corpus\Smart-Leiloes\mediaideos + junction, ETA 12-01 17:00-18:00 (hub told).
 - Offline Remote Control rows (Note5 KAS-*) are stale listings, no sessions exist (user, 30 Nov): never raise them again.
+- Heartbeat: one line to C:\Users\Wolf\.claude\state\heartbeat\KAS-owner-Anny.txt on every cron tick (cron de6fb07d; re-create on resume with the heartbeat step).
 - Dashboard: t14 note/end, t15 moved to 12-01 12:30-14:00, t18 switchover done.
 
 ## Notes for the next session
