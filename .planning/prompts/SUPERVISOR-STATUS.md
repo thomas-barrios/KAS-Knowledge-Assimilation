@@ -38,9 +38,9 @@ Budget: step 5: 14 of 24 pts (7d 34 → 48 %)
 
 ## Needs the user
 
-- [KAS-D3] Run the 32b fact check fully on the GPU? It needs GTM's Ollama on DCS4 restarted with OLLAMA_NUM_PARALLEL=1 (now 4, in the DCS4 user env). CLAUDE.md makes that Ollama read-only for KAS, so say it directly in KAS-gpu-Gaia's or KAS-supervisor-Sofia's session, and allow a CLAUDE.md change
-  - leave it (default): ~2 min per lesson, GPU free ~05:30, no change to GTM's server
-  - restart Ollama now with 1 slot: ~1.3 min per lesson, GPU free ~04:00; also changes GTM's setting (GTM should agree)
+none
+
+- Decided 23:58 (user, direct, KAS-D3): "(b) Restart now": Ollama restarted once with 1 slot so the 32b check runs fully on the GPU (CLAUDE.md v05, a1d28e3); gpu-Gaia does it at a batch boundary.
 
 - Decided (user, KAS-D2): rename C:\KAS-Corpus\learning → C:\KAS-Corpus\Smart-Leiloes right after the step 5 audit (default timing): migrate-Maya plan 04, ~30 min, no GPU pause; est. 12-01 afternoon.
 - Decided 21:34 (user (a) + 'generalize so any project assimilates and manages its own corpus'): PLAN v05 step 7 'Corpus per project (self-serve)' (0f7f2a2), Done when in numbers there. 3 plans: 01 entry kas.py --project + per-project config, Smart-Leiloes unchanged; 02 import adapters (files, e-mail) + incremental; 03 how-to + a GTM session builds a test corpus. Starts after step 6; est. done 12-02 evening.
