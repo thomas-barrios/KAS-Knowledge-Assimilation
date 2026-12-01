@@ -22,7 +22,8 @@ Brief: role file `~/.claude/agents/owner.md` (no project brief; the owner only r
 - None. 19:07 switchover DONE (kas.db copied from Note5 by WAS, Maya 96c704c); step 5 GPU queue on DCS4 PID 20060, 242 lessons left, GPU ETA 12-01 ~11:00-12:30, then audit (board a247594). Note5 copy script withdrawn; never ask the user to run it.
 - Optional for the user: Note5 cleanup (stale gpu.lock, gpu-queue.STOP, C:\KAS-Corpus\KAS-final staging); delete C:\KAS on DCS4; close old KAS-owner-Anny on Note5 (ref d1e147).
 - GPU shared with GTM (user rule, KAS GPU 03 first): GTM-board-Anny acked the hold (passed to GTM-Supervisor2-Sofia). WHEN Sofia announces the KAS GPU end, tell GTM-board-Anny at once. CLAUDE.md v02 ("GPU KAS's alone") conflicts; asked the user whether to update it.
-- 20:20 user decisions via WAS hub (was-wolf-ai-setup-34), forwarded to Sofia: (a) other projects (GTM first) can run KAS tooling for their own corpus; (b) rename C:\KAS-Corpus\learning -> Smart-Leiloes (timed around the GPU queue). CLAUDE.md GPU-shared edit: NOT done, waits for the user's direct word here. WHEN Smart Leiloes assimilation is done: tell ROI-owner-Anny (ROI holds run 02).
+- 20:20 user decisions via WAS hub (was-wolf-ai-setup-34), forwarded to Sofia: (a) other projects (GTM first) can run KAS tooling for their own corpus; (b) rename C:\KAS-Corpus\learning -> Smart-Leiloes (timed around the GPU queue). CLAUDE.md GPU-shared edit: NOT done, waits for the user's direct word here. WHEN Smart Leiloes assimilation (step 5) is done: tell the WAS hub (was-wolf-ai-setup-34), NOT ROI (ROI sessions closing).
+- 21:35 user: generalize KAS tooling (self-serve corpus for any project) = step 6, forwarded to Sofia; send the hub the firm ETA once PLAN.md step 6 is updated. GPU queue restarted 21:31 PID 32228, ETA 12-01 11:20-14:00 (GTM told).
 - Dashboard: t14 note/end, t15 moved to 12-01 12:30-14:00, t18 switchover done.
 
 ## Notes for the next session
