@@ -36,6 +36,7 @@ Brief: `.planning/prompts/gpu-Gaia-brief.md`
   5. One heavy job at a time across projects: every GPU batch of every project takes that single lock; KAS-first rule from CLAUDE.md = a non-KAS project's queue starts only when no KAS queue is running (check lock holder project + a KAS queue PID file), else waits. Overlap check for Done when (d): grep the lock log, no two holders' intervals overlap
   6. GTM end to end, from USING-KAS alone: `kas.py --project GTM-test init` -> `import <folder>` -> `kas.py --project GTM-test queue` (= gpu_queue --project GTM-test --run, detached via Start-Process, log in its corpus) -> `status` until described=embedded=items -> `query "<text>"`. Ask KAS owner before the first GPU run (shared 4090)
   7. Migration: Smart-Leiloes' own lock path moves to the shared one at the rename (step 6, Maya) so there is one lock file; tests for --project env, the shared lock path and the prompt hook with/without env
+  DECIDED (supervisor 00:5x): the shared lock moves in plan 03 itself (not at the rename): plan 03 owns lock path + holder `project` + KAS-first, tested together. Brief after step 5's queue ends; until then queue watch only
 
 ## Blockers
 
