@@ -1,14 +1,14 @@
-# Run status: KAS step 5 · updated 2026-12-01 09:58 · supervisor KAS-supervisor-Sofia
+# Run status: KAS step 5 · updated 2026-12-01 10:29 · supervisor KAS-supervisor-Sofia
 State: running (on DCS4; Note5 retired from the run)
 Last: PROGRESS 10:30 · 66 lessons left · last batch (bonus modules 935–946, long lessons) took 2 h for 10 (describe 25 min + verify 91 min, 640 facts) · pass 2 cleared all 65 deferred facts, 0 unverified · GPU free ~17:00–21:00 if the rest is as long, ~13:00–15:00 if not; step 5 done ~1 h after
 Budget: step 5: 14 of 24 pts (7d 34 → 48 %)
 
 | Lane | State | Plan / step | Last commit | Heartbeat | Handoff | Gate | Blocker → who, next step |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| gpu-Gaia | running | 03 GPU on DCS4 (queue PID 17852 since 22:48, 925a279), then 04 end chain (auto) | 925a279 22:40 | 09:52 | [h](../handoff/gpu-Gaia.md) | pytest 60/60 · 21/21 verdicts equal | — |
+| gpu-Gaia | running | 03 GPU on DCS4 (queue PID 17852 since 22:48, 925a279), then 04 end chain (auto) | 925a279 22:40 | 10:28 | [h](../handoff/gpu-Gaia.md) | pytest 60/60 · 21/21 verdicts equal | — |
 | migrate-Maya | idle (done, next: step 6 rename) | 03 switchover done | 96c704c 19:06 | 19:06 | [h](../handoff/migrate-Maya.md) | DCS4 check 4/5 + accepted wal/shm exception | — |
-| monitor-Nina | running | usage watch every 15 min (last tick ok, 5h 7 %, 7d 53 %; next 21:55) | 9f19795 19:52 | 09:47 | [h](../handoff/monitor-Nina.md) | — | — |
-| owner-Anny | running (KAS-owner-Anny, ex was-wolf-ai-setup-b6, since 23:28) | user's window; dashboard cron :07/:37 | — | 09:50 | [h](../handoff/owner-Anny.md) | — | — |
+| monitor-Nina | running | usage watch every 15 min (last tick ok, 5h 7 %, 7d 53 %; next 21:55) | 9f19795 19:52 | 10:19 | [h](../handoff/monitor-Nina.md) | — | — |
+| owner-Anny | running (KAS-owner-Anny, ex was-wolf-ai-setup-b6, since 23:28) | user's window; dashboard cron :07/:37 | — | 10:20 | [h](../handoff/owner-Anny.md) | — | — |
 | Vera, Cora, Dana, Lara, Mila, Clara | done | — | — | — | — | tester passes in the log | wake only for the final audit if needed |
 
 ## Timeline (for the Gantt)
