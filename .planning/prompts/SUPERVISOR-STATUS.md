@@ -41,7 +41,7 @@ Budget: step 5: 14 of 24 pts (7d 34 → 48 %)
 none
 
 - Decided (user, KAS-D2): rename C:\KAS-Corpus\learning → C:\KAS-Corpus\Smart-Leiloes right after the step 5 audit (default timing): migrate-Maya plan 04, ~30 min, no GPU pause; est. 12-01 afternoon.
-- Decided 20:15 (user (a), plan): other projects (GTM first) run the KAS tooling to build and update their own corpus. Plan: PLAN step 6 "Corpus per project" after step 5: one folder per project under C:\KAS-Corpus\<Project> chosen by KAS_CORPUS (config already supports it), one entry script + a how-to for another project's session, gpu.lock shared on DCS4. Done when a second, small corpus is built end to end from a non-KAS session using only the how-to. Brief drafted by the supervisor after the step 5 audit; one lane; est. 12-01 evening. The CLAUDE.md part waits for the user's direct word (owner-Anny asked).
+- Decided 21:34 (user (a) + 'generalize so any project assimilates and manages its own corpus'): PLAN v05 step 7 'Corpus per project (self-serve)' (0f7f2a2), Done when in numbers there. 3 plans: 01 entry kas.py --project + per-project config, Smart-Leiloes unchanged; 02 import adapters (files, e-mail) + incremental; 03 how-to + a GTM session builds a test corpus. Starts after step 6; est. done 12-02 evening.
 - FYI: ROI holds its run 02 until KAS finishes Smart Leilões (step 5 done); owner-Anny tells ROI-owner-Anny then.
 
 - Closed 19:47 [KAS-A1]: on Note5, the stale gpu.lock, gpu-queue.STOP and C:\KAS-Corpus\KAS-final (a copy of the DCS4 kas.db, same sha) removed by the supervisor on the user's "do it"; Note5's own kas.db kept.
