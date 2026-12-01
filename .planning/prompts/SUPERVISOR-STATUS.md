@@ -1,4 +1,4 @@
-# Run status: KAS step 5 · updated 2026-12-01 06:27 · supervisor KAS-supervisor-Sofia
+# Run status: KAS step 5 · updated 2026-12-01 06:28 · supervisor KAS-supervisor-Sofia
 State: running (on DCS4; Note5 retired from the run)
 Last: PROGRESS 06:28 · fixes in (output cap, long-line split, two-pass verify) · last batch 3.2 min per lesson (describe 353 s + verify 1573 s for 10) · ~106 left → GPU free ~12:00–13:00, step 5 done ~13:00–14:00 · redo of 497/501 done (t-drops 18→0, 25→10)
 Budget: step 5: 14 of 24 pts (7d 34 → 48 %)
