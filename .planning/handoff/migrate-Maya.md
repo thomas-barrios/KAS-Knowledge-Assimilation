@@ -2,8 +2,10 @@
 
 ## Status
 
-Updated: 2026-12-01 02:22
-Now: waiting; rename likely ~09:00–10:00 (step 5 running late)
+Updated: 2026-12-01 10:53
+Now: waiting for the rename GO; hold check added
+
+**2026-12-01 10:53, Sofia's additions for plan 04:** (1) kas-ollama-restart.ps1 line 5 logs to `C:\KAS-Corpus\learning\gpu-ollama-serve.log`: the regenerated paths.patch must cover it (the -WhatIf grep now shows 7 hits, 6 in the current patch). (2) The rename waits until `gpu.hold` (gpu-Gaia) is gone: kas-rename.ps1 preflight now checks `no-gpu.hold` (stops a real run). -WhatIf 10:51: exit 0, pytest 75 passed, MG-08 PASS on the copy, patch --check OK; queue, browsers and gpu.lock still present.
 
 **Plan 04 prep (dry run) 2026-12-01 00:40, nothing live changed.** Files in D:\KAS-Work\rename-dryrun: migrate-counts-rename-pre.csv (7 rows: _note5-final 3, heartbeat 2, lessons 282, media 23,206 files / 218.6 GB, raw 291, repo 954, root files 63), kas.db (backup-API copy, 0.09 s), mg08.sql, paths.patch (5 lines in config.py, gpu_queue.py, browse.py, check-dcs4.ps1; `git apply --check` OK, not applied), kas-rename-whatif.log. MG-08 on the copy: before items.local_path 880 + items.repo_path 880 (single \), items.extra 281 (JSON \\), blobs.repo_path 954; 0 forward-slash rows; content/embed text 0. 2,995 rows rewritten, 0 left in every form, integrity ok, extra still valid JSON. `kas-rename.ps1 -WhatIf`: exit 0 in 4 s; the preflight shows that the queue (gpu.lock present) and the browsers are still running, which would stop a real run. Open: (a) the Note5-side paths (store_dcs4.NOTE5_CORPUS, test_store_dcs4, kas-switchover-note5.ps1, -Note5Root) name Note5's corpus, which keeps its name, so they are on the allow-list, not patched; (b) the new, not-yet-committed tests/test_kas_cli.py (another lane) has `KAS-Corpus\\learning`: regenerate paths.patch at the GO; (c) PLAN.md is a manual edit via doc-versions after the script. Supervisor-Sofia's answers (2026-12-01 ~00:45): (a) OK, MG-09 = 0 hits outside the Note5 allow-list: `kas/store_dcs4.py` NOTE5_CORPUS, `tests/test_store_dcs4.py`, `kas-switchover-note5.ps1`, the -Note5Root comment in `kas-switchover-check-dcs4.ps1`, plus PLAN.md (edited by hand); (b) kas.py + test_kas_cli.py committed (fe2f0e6). paths.patch regenerated at 00:46: 6 lines incl. test_kas_cli LIVE -> `KAS-Corpus\\Smart-Leiloes` (test_kas_cli 5 passed with it), `git apply --check` OK, reverted; check it again at the GO; (c) OK. At the GO: stop both browser PIDs first; Sofia confirms that the queue has exited.
 

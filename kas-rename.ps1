@@ -51,6 +51,7 @@ Write-Step "START kas-rename $(if ($Dry) { 'WHATIF (dry run)' } else { 'REAL RUN
 $q = @(Get-CimInstance Win32_Process -Filter "Name like 'python%'" | Where-Object { $_.CommandLine -match 'gpu_queue\.py|describe_course\.py|verify_facts\.py|embed\.py|browse\.py' })
 Assert-Check ($q.Count -eq 0) "no-queue-or-browser" "$($q.Count) python process(es): $(($q | ForEach-Object { "$($_.ProcessId)" }) -join ',')" -Soft
 Assert-Check (-not (Test-Path (Join-Path $Old "gpu.lock"))) "no-gpu.lock" (Join-Path $Old "gpu.lock") -Soft
+Assert-Check (-not (Test-Path (Join-Path $Old "gpu.hold"))) "no-gpu.hold" (Join-Path $Old "gpu.hold") -Soft
 Assert-Check ((Test-Path $Old) -and -not (Test-Path $New)) "paths" "old exists, new absent"
 $db = Join-Path $Old "kas.db"
 if (-not $Dry) {
