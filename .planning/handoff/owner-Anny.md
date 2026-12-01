@@ -1,7 +1,7 @@
 # Handoff: owner-Anny
 
-Updated: 2026-11-30 23:40 · state: LIVE again (user: "you is KAS owner, coordinate with SPOC") in session was-wolf-ai-setup-b6 · dashboard cron 266872ba (:07/:37, heartbeat included)
-Now: owner window live; cron 2nd id below; ALL cross-project notices go only to the hub/SPOC was-wolf-ai-setup-9a (user chain: user > hub > owners > supervisors > workers): "KAS GPU free" (~12-01 04:40-05:10) and "Smart Leilões done" (~06:00-07:00); never GTM/ROI directly
+Updated: 2026-11-30 23:40 · state: LIVE again (user: "you is KAS owner, coordinate with SPOC") in session KAS-owner-Anny (renamed from was-wolf-ai-setup-b6) · dashboard cron 0f? see Now (:07/:37, heartbeat included)
+Now: owner window live; cron 2nd id below; ALL cross-project notices go only to the hub/SPOC SPOC (hub session name) (user chain: user > hub > owners > supervisors > workers): "KAS GPU free" (~12-01 04:40-05:10) and "Smart Leilões done" (~06:00-07:00); never GTM/ROI directly
 Brief: role file `~/.claude/agents/owner.md` (no project brief; the owner only reads and forwards)
 
 ## Progress
