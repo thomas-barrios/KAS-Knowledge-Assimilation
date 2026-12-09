@@ -2143,7 +2143,23 @@
   ],
   "title": "KAS-lead-Lia",
   "start": "2026-12-01T19:08:27.497Z",
-  "summary": "I can't update that sheet.",
-  "mtime": 1796158747049.1584
+  "summary": "Status: KAS steps 5, 6 and 6b are done, and the flaky-test fix is committed and pushed (dc07411). kas.db.pre-rename is deleted.",
+  "mtime": 1796159678549.152
+ },
+ "9bdcef2c-2d8b-4b5f-9bb9-8e1341f0d01b": {
+  "file": "2026-12-09-12-13-57---00-Claude-in-Chrome-browser-automation.md",
+  "comps": [],
+  "title": "Claude in Chrome browser automation",
+  "start": "2026-12-09T15:13:57.898Z",
+  "summary": "I committed and pushed everything to main, and the working tree is clean.",
+  "mtime": 1796829258950.0542
+ },
+ "99d54064-4962-488c-8b88-84e225fd945f": {
+  "file": "2026-12-09-12-19-35---00-Project-README.md.md",
+  "comps": [],
+  "title": "Project README.md",
+  "start": "2026-12-09T15:19:35.599Z",
+  "summary": "I wrote README.md at the repo root.",
+  "mtime": 1796829592389.6946
  }
 }
