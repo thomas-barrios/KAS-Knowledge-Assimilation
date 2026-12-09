@@ -1,0 +1,40 @@
+SLF  D:\Projects\SLF-Apex
+  SLF-auto-Alma                -
+  SLF-supervisor-Sofia         -
+  SLF-owner-Anny               -
+  SLF-monitor-Nina             -
+  SLF-tester-Tania             -
+SFL  D:\Projects\SLF-Apex
+  SFL-auto-Alma                -
+  SFL-supervisor-Sofia         -
+  SFL-owner-Anny               -
+  SFL-monitor-Nina             -
+  SFL-tester-Tania             -
+SPOC  D:\Projects\WAS-Wolf-AI-Setup\hub
+  SPOC-asst-Ada                -
+  SPOC-watch-Iris              -
+WAS  D:\Projects\WAS-Wolf-AI-Setup
+  WAS-owner-Anny               -
+  WAS-supervisor-Sofia         -
+  WAS-w1-Bia                   -
+  WAS-w2-Carla                 -
+  WAS-w3-Diana                 -
+  WAS-w4-Elena                 -
+  WAS-asst-Fiona               -
+ROI  D:\Projects\ROI-Investments
+  ROI-supervisor-Sofia         -
+  ROI-owner-Anny               -
+  ROI-monitor-Nina             -
+  ROI-tester-Tania             -
+  ROI-cc-Clara                 -
+  ROI-migrate-Marta            -
+GTM  D:\Projects\GTM-Strategy-Execution
+  GTM-owner-Anny               -
+  GTM-supervisor-Sofia         -
+  GTM-41-Diana                 -
+  GTM-cc-Clara                 -
+  GTM-ce-Elisa                 -
+  GTM-39-Nina                  -
+  GTM-3a-Alice                 -
+  GTM-71-Tereza                -
+  GTM-bb-Bianca                -

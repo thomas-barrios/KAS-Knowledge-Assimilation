@@ -1,0 +1,5 @@
+2026-12-01 14:54:17 GPU END verify in 1803s: verified=283 kept=271 dropped=20 unverified=0 changed=6 unverified_total=0 ctx=4096 calls=140 max_tokens=3008 load_s=21 ctx_over=0 ctx_full=0 deferred=0 pass2_calls=0 pass2_s=0 pass2_load_s=0
+2026-12-01 14:54:30 STOP file present: exit
+2026-12-01 14:54:58 RUN start pid=18564 stages=transcribe,diarize,describe,embed
+
+[killed]

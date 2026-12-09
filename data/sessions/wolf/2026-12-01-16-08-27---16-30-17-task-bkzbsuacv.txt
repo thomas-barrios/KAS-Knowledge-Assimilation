@@ -1,0 +1,9 @@
+before: 16:28:17 version=0.40.18 user NUM_PARALLEL=1
+stopped: up=False
+started: 16:28:22 pid=7100 version=0.40.18 user NUM_PARALLEL=4
+OLLAMA_FLASH_ATTENTION:true OLLAMA_KV_CACHE_TYPE:q8_0 OLLAMA_NUM_PARALLEL:4
+slots: 4
+OLLAMA DOWN
+queue alive: False
+
+[exited with code 0]

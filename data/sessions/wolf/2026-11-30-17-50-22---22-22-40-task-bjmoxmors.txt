@@ -1,0 +1,4 @@
+2026-11-30 22:29:53 GATE DCS4 GPU idle 1/1
+2026-11-30 22:29:53 GPU START describe describe_course.py --modules 364,365 --limit 10 --parallel 1 --no-gpu-wait lock=gpu-Gaia pid=8428
+
+[exited with code 0]

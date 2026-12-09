@@ -1,0 +1,8 @@
+17:03:17 +  0,0s START kas-rename REAL RUN C:\KAS-Corpus\learning -> C:\KAS-Corpus\Smart-Leiloes
+17:03:17 +  0,1s CHECK no-queue-or-browser PASS: 0 python process(es): 
+17:03:17 +  0,1s CHECK no-gpu.lock PASS: C:\KAS-Corpus\learning\gpu.lock
+17:03:17 +  0,1s CHECK no-gpu.hold PASS: C:\KAS-Corpus\learning\gpu.hold
+17:03:17 +  0,1s CHECK paths PASS: old exists, new absent
+17:03:17 +  0,1s CHECK kas.db-not-open PASS: rename to itself
+
+[exited with code 255]

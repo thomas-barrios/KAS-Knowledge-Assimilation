@@ -1,0 +1,3 @@
+2026-12-01 00:38:45 CTX over: 1 facts, est 3660 tokens * 1.25 > 4096: verify_facts.ask (12288)
+
+[exited with code 0]

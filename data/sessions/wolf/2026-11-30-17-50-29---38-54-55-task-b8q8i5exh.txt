@@ -1,0 +1,4 @@
+launcher=31136 at 14:54:58
+2026-12-01 14:54:58 LOCK own hold (pid 22756) taken over by pid 18564
+2026-12-01 14:54:58 GATE DCS4 GPU idle 1/1
+2026-12-01 14:54:58 GPU START describe describe_course.py --modules 503,504,505,506,508,757 --limit 10 --parallel 1 --no-gpu-wait lock=gpu-Gaia pid=18564

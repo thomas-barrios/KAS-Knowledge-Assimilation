@@ -1,0 +1,6 @@
+2026-11-30 22:35:26 GPU END describe exit 0 in 333s: described 10, failed 0, dropped_t=0 dropped_quote=45
+2026-11-30 22:48:02 GPU END verify in 756s: verified=105 kept=103 dropped=10 unverified=0 changed=5 unverified_total=0 ctx=4096 calls=50 max_tokens=2749 load_s=21
+2026-11-30 22:48:07 GPU END embed-redo exit 0 in 5s: embedded 8, failed 0
+2026-11-30 22:48:12 STOP file present: exit
+
+[exited with code 0]

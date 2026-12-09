@@ -1,0 +1,6 @@
+item:433 146 facts, dropped 0 (t outside lesson) + 65 (quote not in transcript +-60 s), 297s
+item:466 83 facts, dropped 2 (t outside lesson) + 42 (quote not in transcript +-60 s), 223s
+item:469 55 facts, dropped 0 (t outside lesson) + 12 (quote not in transcript +-60 s), 147s
+described 10, failed 0, dropped_t=50 dropped_quote=277
+
+[exited with code 0]

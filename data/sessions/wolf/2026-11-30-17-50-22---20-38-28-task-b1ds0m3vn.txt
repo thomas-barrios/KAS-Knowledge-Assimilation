@@ -1,0 +1,5 @@
+2026-11-30 20:44:21 GPU END verify in 2091s: verified=110 kept=108 dropped=13 unverified=0 changed=5 unverified_total=0
+2026-11-30 20:44:27 GPU END embed-redo exit 0 in 6s: embedded 9, failed 0
+2026-11-30 20:47:58 GPU END describe exit 0 in 206s: described 10, failed 0, dropped_t=0 dropped_quote=29
+
+[killed]

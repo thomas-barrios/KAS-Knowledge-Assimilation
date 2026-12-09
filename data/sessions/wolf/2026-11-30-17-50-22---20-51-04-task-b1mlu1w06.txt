@@ -1,0 +1,18 @@
+c47fdf4 fix(step5): gpu_queue describes and judges only the --limit slice; end chain held unless undescribed=0 and unembedded=0 (exit 2)
+ kas/gpu_queue.py        |   44 +-
+ tests/test_gpu_queue.py | 1035 +++++++++++++++++++++++++----------------------
+ 2 files changed, 592 insertions(+), 487 deletions(-)
+-def test_lock_exclusive_and_release():
+-    assert G.acquire(lock)
+-    assert not G.acquire(lock)  # held by this live pid
+-    assert G.lock_holder(lock)["lane"] == G.LANE
+-    assert not lock.exists()
+-def test_lock_held_by_other_live_lane_is_kept():
+-    assert not G.acquire(lock)
+-    assert lock.exists()
+-def test_stale_lock_deleted_and_logged():
+-    assert G.lock_holder(lock) is None and not lock.exists()
+...........................................................              [100%]
+59 passed in 300.59s (0:05:00)
+
+[exited with code 0]

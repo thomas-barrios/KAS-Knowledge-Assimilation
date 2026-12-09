@@ -1,0 +1,15 @@
+05:55:53
+2026-12-01 05:23:02 GPU START describe-redo describe_course.py --all --refs item:497,item:501 --redo --parallel 1 --no-gpu-wait lock=gpu-Gaia pid=13772
+2026-12-01 05:28:40 GPU END describe-redo exit 0 in 338s: described 2, failed 0, dropped_t=10 dropped_quote=36
+2026-12-01 05:28:40 GPU START verify 2 described lessons of modules () check=qwen3:32b lock=gpu-Gaia pid=13772
+2026-12-01 05:38:53 VERIFY pass 2: 29 deferred facts of 2 lessons at 12288
+2026-12-01 05:55:22 VERIFY pass 2 done in 989s: calls=29 answered=29 dropped=0 load_s=20
+2026-12-01 05:55:22 GPU END verify in 1601s: verified=117 kept=114 dropped=11 unverified=0 changed=2 unverified_total=0 ctx=4096 calls=45 max_tokens=2946 load_s=20 ctx_over=29 ctx_full=0 deferred=29 pass2_calls=29 pass2_s=989 pass2_load_s=20
+2026-12-01 05:55:22 REEMBED dropped 115 facts: embed rows for item:497 item:501; embed --course --modules [1014]
+2026-12-01 05:55:22 GPU START embed-redo embed.py --course --modules 1014 --keep-alive 30m lock=gpu-Gaia pid=13772
+2026-12-01 05:55:27 GPU END embed-redo exit 0 in 5s: embedded 2, failed 0
+2026-12-01 05:55:27 REDO item:497 item:501 exit 0
+2026-12-01 05:55:32 GATE DCS4 GPU idle 1/1
+2026-12-01 05:55:32 GPU START describe describe_course.py --modules 413,414,998 --limit 10 --parallel 1 --no-gpu-wait lock=gpu-Gaia pid=13772
+
+[exited with code 0]

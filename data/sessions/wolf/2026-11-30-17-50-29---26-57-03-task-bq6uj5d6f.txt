@@ -1,0 +1,7 @@
+preflight=True
+
+undescribed=126 unembedded=4 of 270 lessons outside [362, 371] (step 4 done)
+2026-12-01 02:57:04 GATE DCS4 GPU idle 1/1
+2026-12-01 02:57:04 GPU START describe describe_course.py --modules 1008,1010,1012,1014,1017 --limit 10 --parallel 1 --no-gpu-wait lock=gpu-Gaia pid=25384
+{"lane": "gpu-Gaia", "pid": 25384, "started": "2026-12-01T02:57:04-0300"}
+

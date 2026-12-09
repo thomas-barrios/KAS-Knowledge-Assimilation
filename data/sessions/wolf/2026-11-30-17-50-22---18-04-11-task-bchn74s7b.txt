@@ -1,0 +1,4 @@
+<stdin>:4: SyntaxWarning: "\K" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\K"? A raw string is also an option.
+<stdin>:8: SyntaxWarning: "\K" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\K"? A raw string is also an option.
+Created autostash: 1eb4dcc
+Applied autostash.

@@ -1,0 +1,4 @@
+2026-11-30 23:09:02 GPU END verify in 962s: verified=140 kept=133 dropped=19 unverified=0 changed=7 unverified_total=0 ctx=4096 calls=73 max_tokens=2673 load_s=22 ctx_over=0 ctx_full=0
+2026-11-30 23:35:23 GPU END verify in 1167s: verified=163 kept=157 dropped=8 unverified=0 changed=5 unverified_total=0 ctx=4096 calls=79 max_tokens=2738 load_s=23 ctx_over=0 ctx_full=0
+
+[killed]

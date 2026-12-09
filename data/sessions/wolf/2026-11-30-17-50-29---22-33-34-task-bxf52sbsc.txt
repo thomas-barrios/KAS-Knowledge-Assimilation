@@ -1,0 +1,17 @@
+22:33:34
+old pid 8428 exited 22:48:14; HEAD 68f3f50 docs: handoff owner-Anny - Note5 RC rows are stale listings
+
+2026-11-30 22:48:02 [7mGPU [0m[7mEND [0m[7m[0mverify [0m[7m[0min [0m[7m[0m756s: [0m[7m[0mverified=105 [0m[7m[0mkept=103 [0m[7m[0mdropped=10 [0m[7m[0munverified=0 [0m[7m[0mchanged=5 [0m[7m[0munverified_total=0 [0m
+[7m[0mctx=4096 [0m[7m[0mcalls=50 [0m[7m[0mmax_tokens=2749 [0m[7m[0mload_s=21[0m
+2026-11-30 22:48:07 [7mGPU END[0m embed-redo exit 0 in 5s: embedded 8, failed 0
+2026-11-30 22:48:12 [7mSTOP[0m file present: exit
+preflight=True note5_ssh=0
+[7mundescribed[0m=192 unembedded=4 of 270 lessons outside [362, 371] (step 4 done)
+[7munverified[0m_facts=0 (check=unverified; for the final verify_facts.py --all pass)
+2026-11-30 22:48:15 RUN start pid=17852 stages=transcribe,diarize,describe,embed
+2026-11-30 22:48:15 GATE DCS4 GPU idle 1/1
+2026-11-30 22:48:15 GPU START describe describe_course.py --modules 364,365 --limit 10 --parallel 1 --no-gpu-wait lock=gpu-Gaia pid=17852
+{"lane": "gpu-Gaia", "pid": 17852, "started": "2026-11-30T22:48:15-0300"}
+
+
+[exited with code 0]

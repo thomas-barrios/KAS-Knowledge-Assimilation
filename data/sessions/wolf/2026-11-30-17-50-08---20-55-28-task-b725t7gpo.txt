@@ -1,0 +1,4 @@
+[stderr] answers-watch: D:\Projects\KAS-Knowledge-Assimilation\.planning\prompts\USER-ANSWERS.md (from byte 1276)
+MESSAGE to the owner: "cehck stale sessions" — reply in ONE line in .planning/prompts/OWNER-REPLIES.md [2026-11-30 21:15, KAS-Knowledge-Assimilation]
+
+[killed]

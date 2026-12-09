@@ -1,0 +1,7 @@
+n5=0 q=0 hold=True db=True lock=KAS-owner-Anny hold 2026-12-01 13:36 pause for Ollama 1-slot restart; gpu.hold set
+launcher=23728 at 13:45:22
+2026-12-01 13:45:22 RUN start pid=22756 stages=transcribe,diarize,describe,embed
+2026-12-01 13:45:22 LOCK stale (holder None pid None dead): deleted
+2026-12-01 13:45:22 GATE DCS4 GPU idle 1/1
+2026-12-01 13:45:22 GPU START describe describe_course.py --modules 500,502 --limit 10 --parallel 1 --no-gpu-wait lock=gpu-Gaia pid=22756
+{"lane": "gpu-Gaia", "pid": 22756, "started": "2026-12-01T13:45:22-0300"}

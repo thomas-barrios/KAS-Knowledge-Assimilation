@@ -1,0 +1,7 @@
+22:22:36
+2026-11-30 22:22:19 GPU END verify in 2788s: verified=144 kept=141 dropped=13 unverified=0 changed=5 unverified_total=0
+2026-11-30 22:22:19 REEMBED dropped 0 facts: embed rows for item:205 item:217 item:220 item:223 item:202; embed --course --modules [364, 365]
+2026-11-30 22:22:26 GPU END embed-redo exit 0 in 7s: embedded 23, failed 0
+2026-11-30 22:22:31 STOP file present: exit
+
+[exited with code 0]

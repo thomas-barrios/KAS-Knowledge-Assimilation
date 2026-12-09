@@ -1,0 +1,8 @@
+...............................................................          [100%]
+63 passed in 301.59s (0:05:01)
+PIDs 7790=22548 7791=20992
+http://127.0.0.1:7791/ -> Response status code does not indicate success: 400 (Bad Request). wall 0,08 s 
+http://127.0.0.1:7791/search?q=Silva -> 200 wall 4,28 s 25 hits on this page in 0.074 s
+http://127.0.0.1:7791/search?q=Barbosa -> 200 wall 4,25 s 25 hits on this page in 0.015 s
+http://127.0.0.1:7790/ -> 200 wall 0,02 s 
+http://127.0.0.1:7790/search?q=desocupa%C3%A7%C3%A3o -> 200 wall 0,02 s 25 hits on this page in 0.009 s

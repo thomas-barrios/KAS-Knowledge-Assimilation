@@ -1,0 +1,8 @@
+QUEUE EXITED 02:51:12
+2026-12-01 02:50:53 REEMBED dropped 0 facts: embed rows for item:451 item:472 item:454 item:457 item:460 item:463; embed --course --modules [738, 1008, 1009, 1010]
+2026-12-01 02:50:53 GPU START embed-redo embed.py --course --modules 738,1008,1009,1010 --keep-alive 30m lock=gpu-Gaia pid=29540
+2026-12-01 02:51:02 GPU END embed-redo exit 0 in 9s: embedded 10, failed 0
+2026-12-01 02:51:02   describe+verify 631s (10.5 min) per lesson: next describe batch 10
+2026-12-01 02:51:07 STOP file present: exit
+
+[exited with code 0]

@@ -1,0 +1,9 @@
+ollama pid 13916
+user NUM_PARALLEL=4
+preflight=True
+
+undescribed=152 unembedded=10 of 270 lessons outside [362, 371] (step 4 done)
+2026-12-01 00:14:53 GATE DCS4 GPU idle 1/1
+2026-12-01 00:14:54 GPU START describe describe_course.py --modules 365,366,367,368,738,1009 --limit 10 --parallel 1 --no-gpu-wait lock=gpu-Gaia pid=29540
+{"lane": "gpu-Gaia", "pid": 29540, "started": "2026-12-01T00:14:53-0300"}
+

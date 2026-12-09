@@ -1,0 +1,1 @@
+34c02c0 docs: CLAUDE.md v04 - DCS4 GPU shared with GTM, KAS GPU 03 first

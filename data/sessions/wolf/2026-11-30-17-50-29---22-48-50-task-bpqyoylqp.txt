@@ -1,0 +1,8 @@
+QUEUE EXITED 00:15:03
+2026-12-01 00:14:22   describe+verify 136s (2.3 min) per lesson: next describe batch 10
+2026-12-01 00:14:27 STOP file present: exit
+2026-12-01 00:14:53 RUN start pid=29540 stages=transcribe,diarize,describe,embed
+2026-12-01 00:14:53 GATE DCS4 GPU idle 1/1
+2026-12-01 00:14:54 GPU START describe describe_course.py --modules 365,366,367,368,738,1009 --limit 10 --parallel 1 --no-gpu-wait lock=gpu-Gaia pid=29540
+
+[exited with code 0]

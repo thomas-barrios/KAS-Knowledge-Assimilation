@@ -1,0 +1,3 @@
+2026-11-30 21:35:51 GPU END describe exit 0 in 286s: described 10, failed 0, dropped_t=0 dropped_quote=37
+
+[killed]

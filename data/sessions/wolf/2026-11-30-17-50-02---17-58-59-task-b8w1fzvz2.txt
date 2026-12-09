@@ -1,0 +1,2 @@
+kas-switchover-note5.ps1 errors: 0
+kas-switchover-check-dcs4.ps1 errors: 0

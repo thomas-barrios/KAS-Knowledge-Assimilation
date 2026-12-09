@@ -1,0 +1,15 @@
+ccb8f8d docs: board - KAS-D2 decided (rename after audit)
+preflight=True note5_ssh=0
+loaded: bge-m3:latest
+0 %, 2274 MiB
+transcribed=281 of 281
+diarized=37 of 37
+pending_transcribe=0 (outside [362, 371])
+undescribed=212 unembedded=2 of 270 lessons outside [362, 371] (step 4 done)
+unverified_facts=0 (check=unverified; for the final verify_facts.py --all pass)
+lock=free
+launcher=33060
+2026-11-30 21:31:05 RUN start pid=32228 stages=transcribe,diarize,describe,embed
+2026-11-30 21:31:05 GATE DCS4 GPU idle 1/1
+2026-11-30 21:31:05 GPU START describe describe_course.py --modules 364,365 --limit 10 --parallel 1 --no-gpu-wait lock=gpu-Gaia pid=32228
+{"lane": "gpu-Gaia", "pid": 32228, "started": "2026-11-30T21:31:05-0300"}

@@ -1,0 +1,6 @@
+63 passed in 1.55s
+before size=37646336 mtime=00:14:22
+PID 32712
+search 200 wall 0,048 s
+25 hits on this page in 0.007 s
+item item%3A535 200 local_path=C:\KAS-Corpus\learning\media\transcripts\1dcc0ab071dc8b1d.txt text=12954

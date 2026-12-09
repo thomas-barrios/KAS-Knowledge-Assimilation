@@ -1,0 +1,3 @@
+{"was":"ok","at":1796148885698,"h5":{"pct":44,"reset":"2026-12-01T20:20:00.303Z"},"d7":{"pct":78,"reset":"2026-12-04T19:00:00.303Z"},"level":"ok","resumeAt":null,"pace":{"d7":78,"reset":"2026-12-04T19:00:00.303Z","cap":9.3,"usedToday":12,"allowed":5.9,"status":"warn"},"big":[{"name":"WAS-owner-Anny","k":190}],"newBig":[{"name":"WAS-owner-Anny","k":190}]}
+
+[exited with code 0]

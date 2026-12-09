@@ -1,0 +1,4 @@
+2026-12-01 02:57:04 GATE DCS4 GPU idle 1/1
+2026-12-01 02:57:04 GPU START describe describe_course.py --modules 1008,1010,1012,1014,1017 --limit 10 --parallel 1 --no-gpu-wait lock=gpu-
+
+[exited with code 0]

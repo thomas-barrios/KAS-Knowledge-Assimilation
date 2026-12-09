@@ -1,0 +1,4 @@
+2026-11-30 22:22:31 STOP file present: exit
+2026-11-30 22:29:53 RUN start pid=8428 stages=transcribe,diarize,describe,embed
+
+[killed]

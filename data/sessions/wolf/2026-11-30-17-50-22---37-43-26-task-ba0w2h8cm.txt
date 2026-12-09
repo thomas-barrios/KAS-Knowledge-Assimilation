@@ -1,0 +1,8 @@
+2026-12-01 13:45:22 RUN start pid=22756 stages=transcribe,diarize,describe,embed
+2026-12-01 13:45:22 LOCK stale (holder None pid None dead): deleted
+2026-12-01 14:02:08 GPU END verify in 687s: verified=113 kept=113 dropped=3 unverified=0 changed=1 unverified_total=0 ctx=4096 calls=52 max_tokens=2699 load_s=20 ctx_over=0 ctx_full=0 deferred=0 pass2_calls=0 pass2_s=0 pass2_load_s=0
+2026-12-01 14:02:18 LOCK own hold (pid 22756) taken over by pid 22756
+2026-12-01 14:12:56 GPU END verify in 429s: verified=73 kept=73 dropped=3 unverified=0 changed=2 unverified_total=0 ctx=4096 calls=30 max_tokens=2605 load_s=21 ctx_over=0 ctx_full=0 deferred=0 pass2_calls=0 pass2_s=0 pass2_load_s=0
+2026-12-01 14:13:06 LOCK own hold (pid 22756) taken over by pid 22756
+
+[killed]

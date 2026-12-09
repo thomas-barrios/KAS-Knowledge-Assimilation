@@ -1,0 +1,5 @@
+pytest 9.2.0
+before fails=3
+after pass=15
+
+[exited with code 0]

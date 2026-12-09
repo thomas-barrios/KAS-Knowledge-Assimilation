@@ -1,0 +1,5 @@
+ok=282 bad=0
+
+[exited with code 0]
+
+[exited with code 0]

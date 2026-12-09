@@ -1,0 +1,9 @@
+13:13:06
+2026-12-01 11:01:32 GPU END describe exit 0 in 1975s: described 10, failed 0, dropped_t=9 dropped_quote=287
+2026-12-01 13:12:33 GPU END verify in 7861s: verified=903 kept=870 dropped=75 unverified=0 changed=10 unverified_total=0 ctx=4096 calls=507 max_tokens=3279 load_s=22 ctx_over=87 ctx_full=0 deferred=87 pass2_calls=87 pass2_s=2255 pass2_load_s=21
+2026-12-01 13:12:51 GPU END embed-redo exit 0 in 18s: embedded 18, failed 0
+2026-12-01 13:12:56 STOP file present: exit
+ls: cannot access '/c/KAS-Corpus/learning/gpu.lock': No such file or directory
+INFO: No tasks are running which match the specified criteria.
+
+[exited with code 0]

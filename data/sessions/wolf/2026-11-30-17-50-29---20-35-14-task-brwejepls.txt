@@ -1,0 +1,56 @@
+2026-11-30 20:44:21 GPU END verify in 2091s: verified=110 kept=108 dropped=13 unverified=0 changed=5 unverified_total=0
+2026-11-30 20:44:27 GPU END embed-redo exit 0 in 6s: embedded 9, failed 0
+2026-11-30 20:44:27   describe+verify 235s (3.9 min) per lesson: next describe batch 10
+2026-11-30 20:44:27 FAIL describe module 365: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 366: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 367: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 368: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 369: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 370: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 413: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 414: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 415: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 416: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 417: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 418: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 419: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 421: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 422: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 423: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 424: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 425: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 426: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 427: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 429: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 500: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 502: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 503: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 504: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 505: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 506: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 508: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 509: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 510: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 512: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 513: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 514: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 738: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 757: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 935: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 937: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 945: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 946: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 948: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 950: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 952: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 953: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 998: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 1008: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 1009: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 1010: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 1012: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 1014: no progress twice, left for the human
+2026-11-30 20:44:27 FAIL describe module 1017: no progress twice, left for the human
+2026-11-30 20:47:58 GPU END describe exit 0 in 206s: described 10, failed 0, dropped_t=0 dropped_quote=29
+
+[killed]

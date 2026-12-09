@@ -1,0 +1,9 @@
+0
+InvalidOperation: 
+Line |
+   5 |  … tent -match '(\d+) (hits|results|resultados)' | Out-Null; $Matches[0]
+     |                                                              ~~~~~~~~~~~
+     | Cannot index into a null array.
+200
+2
+('ok',)

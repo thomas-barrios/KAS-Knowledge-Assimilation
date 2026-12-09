@@ -1,0 +1,18 @@
+robocopy-finished
+	    New File  		   2.2 g	4906.mp4
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         1         0         1         0         0         0
+   Files :       282       282         0         0         0         0
+   Bytes : 199.681 g 199.681 g         0         0         0         0
+   Times :   0:03:08   0:03:08                       0:00:00   0:00:00
+
+
+   Speed :           1.140.416.419 Bytes/sec.
+   Speed :               65255,152 MegaBytes/min.
+   Ended : ter�a-feira, 1 de dezembro de 2026 17:15:14
+
+
+[exited with code 0]

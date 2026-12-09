@@ -1,0 +1,7 @@
+02:23:26
+02:51:09
+2026-12-01 02:50:53 GPU END verify in 3177s: verified=357 kept=338 dropped=23 unverified=0 changed=6 unverified_total=0 ctx=4096 calls=188 max_tokens=3027 load_s=160 ctx_over=19 ctx_full=0
+2026-12-01 02:51:02 GPU END embed-redo exit 0 in 9s: embedded 10, failed 0
+2026-12-01 02:51:07 STOP file present: exit
+
+[exited with code 0]

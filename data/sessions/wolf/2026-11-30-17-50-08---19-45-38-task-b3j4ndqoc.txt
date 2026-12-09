@@ -1,0 +1,5 @@
+[stderr] answers-watch: D:\Projects\KAS-Knowledge-Assimilation\.planning\prompts\USER-ANSWERS.md (from byte 875)
+ANSWER KAS-A1: do it — q: Optional, any time: on Note5, remove the stale C:\KAS-Corpus\learning\gpu.lock, gpu-queue.STOP and the staging folder C: [2026-11-30 19:45, KAS-Knowledge-Assimilation]
+ANSWER ne50fd8: do it — q: Rule (user, via WAS): DCS4's 4090 is shared with GTM; KAS GPU 03 goes first; KAS announces GPU start/end to KAS-owner-An [2026-11-30 19:46, KAS-Knowledge-Assimilation]
+
+[killed]
