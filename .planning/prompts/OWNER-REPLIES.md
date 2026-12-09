@@ -1,0 +1,1 @@
+- 2026-11-30 21:15 · Live KAS: supervisor-Sofia, gpu-Gaia, monitor-Nina, migrate-Maya (idle, waits for the rename) + me. Stale, all offline Note5 Remote Control leftovers, safe to close: KAS-owner-Anny d1e147, -supervisor-Sofia 33290d, -gpu-Gaia 5c0504, -monitor-Nina f00bb6, -migrate-Maya d0aae6, -verify-Vera 5bbeb5, -store-Dana e6fe4c, 'Kas team' 1ecd7c.
