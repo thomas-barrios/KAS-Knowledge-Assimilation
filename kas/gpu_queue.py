@@ -4,7 +4,7 @@
   python kas/gpu_queue.py --run               loop: next batch -> lock free -> idle gate -> take lock -> batch -> free
   python kas/gpu_queue.py --run --once        one batch, then exit
 
-Rules (gpu-Gaia brief): a DCS4 GPU job starts only when C:\\KAS-Corpus\\ROI-Investimentos\\Smart-Leiloes\\gpu.lock is free and taken
+Rules (gpu-Gaia brief): a DCS4 GPU job starts only when C:\\KAS-Corpus\\ROI-Investments\\Smart-Leiloes\\gpu.lock is free and taken
 exclusively by this process, and after lessons.gpu_util() <= 10 on 5 checks 60 s apart. A batch is at most
 ~10 min of estimated GPU time (transcribe <= 13 h audio / 40 lessons, describe <= 24 lessons, diarize by measured
 speed), so GTM gets the GPU back within ~10 min. Modules 362 and 371 belong to label-Lara.

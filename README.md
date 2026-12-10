@@ -2,7 +2,7 @@
 
 Turns courses, files, e-mail and recordings into a searchable, labeled, citable corpus: one SQLite database (`kas.db`) per project, with transcripts, LLM-extracted facts (`{text, lesson, t}`) and embeddings, so a query returns facts with a source and a timestamp.
 
-First corpus: the SmartLeilões (Smart Academy) auction course, `C:\KAS-Corpus\ROI-Investimentos\Smart-Leiloes` (282 lessons, 199.7 GB of video).
+First corpus: the SmartLeilões (Smart Academy) auction course, `C:\KAS-Corpus\ROI-Investments\Smart-Leiloes` (282 lessons, 199.7 GB of video).
 
 ## How it works
 
@@ -64,5 +64,5 @@ Status and next steps: see [PLAN.md](PLAN.md) (step 7, corpus per project, is op
 
 | Version | Date (local) | By | What changed |
 | --- | --- | --- | --- |
-| v02 | 2026-12-10 16:27 | Claude | Corpus under C:\KAS-Corpus\ROI-Investimentos, no D: junction; company layout
+| v02 | 2026-12-10 16:27 | Claude | Corpus under C:\KAS-Corpus\ROI-Investments, no D: junction; company layout
 | v01 | 2026-12-09 | Claude | New: project README |

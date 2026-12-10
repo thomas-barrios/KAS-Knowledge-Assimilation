@@ -5,7 +5,7 @@
 A small read-only web page over any KAS SQLite index (stdlib only, loopback only):
 
 ```
-.venv\Scripts\python.exe kas\browse.py --db C:\KAS-Corpus\ROI-Investimentos\Smart-Leiloes\kas.db --port 7790
+.venv\Scripts\python.exe kas\browse.py --db C:\KAS-Corpus\ROI-Investments\Smart-Leiloes\kas.db --port 7790
 .venv\Scripts\python.exe kas\browse.py --db C:\KAS-Corpus\Infonova\_index\infonova-index.db --port 7791
 ```
 
@@ -18,7 +18,7 @@ Then open http://127.0.0.1:7790/ (or :7791). Pages:
 
 Safety: the DB is opened with `mode=ro` and `query_only`, one connection per request, closed right after, and every query has a time cap. So the writers (the GPU queue for kas.db, GTM for the Infonova index) are never blocked and their WAL checkpoints are never held. The browser writes nothing.
 
-On DCS4 both run detached (`Start-Process`) and log to `C:\KAS-Corpus\ROI-Investimentos\Smart-Leiloes\browse*.log`. Stop them (`Stop-Process -Id <pid>`) before moving or renaming the corpus folder.
+On DCS4 both run detached (`Start-Process`) and log to `C:\KAS-Corpus\ROI-Investments\Smart-Leiloes\browse*.log`. Stop them (`Stop-Process -Id <pid>`) before moving or renaming the corpus folder.
 
 ## Start a corpus
 
@@ -55,7 +55,7 @@ Not built yet (step 7 plan 03): `media` (audio/video transcription), a per-proje
 
 | Version | Date (local) | By | What changed |
 | --- | --- | --- | --- |
-| v04 | 2026-12-10 16:27 | Claude | Smart-Leiloes path under ROI-Investimentos; company layout (--company) and move_corpus.py |
+| v04 | 2026-12-10 16:27 | Claude | Smart-Leiloes path under ROI-Investments; company layout (--company) and move_corpus.py; 16:30 folder renamed ROI-Investments |
 | v03 | 2026-12-01 17:12 | Claude (KAS migrate lane, step 6) | Corpus path learning -> Smart-Leiloes (browse commands, log path) |
 | v02 | 2026-12-01 00:39 | Claude (gpu-Gaia, step 7 plan 01) | New: Start a corpus (kas/kas.py --project init/status/commands); 00:44 Import files and mail (kas.py import, plan 02) |
 | v01 | 2026-12-01 00:25 | Claude (migrate-Maya, plan 05) | New: Browse a corpus (kas/browse.py) |

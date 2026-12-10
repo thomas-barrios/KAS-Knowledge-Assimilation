@@ -2,12 +2,12 @@
 # migrate-counts.csv). Checks: kas.db SHA256 = Note5's, PRAGMA integrity_check = ok (opened immutable, writes
 # nothing), pytest passes with the expected count, Note5 COUNT lines = DCS4 counts (7 of 7) -> migrate-counts.csv.
 #   pwsh -File D:\Projects\KAS-Knowledge-Assimilation\kas-switchover-check-dcs4.ps1 [-ExpectPassed 57]
-# USB mode: first copy <drive>\KAS-final\* to C:\KAS-Corpus\ROI-Investimentos\Smart-Leiloes\, then run this.
+# USB mode: first copy <drive>\KAS-final\* to C:\KAS-Corpus\ROI-Investments\Smart-Leiloes\, then run this.
 # Without migrate-final.log (kas.db copied another way): pass -Note5Hash <sha256> (or env KAS_NOTE5_SHA256) and
 # -Note5Root \\NOTE5\C$\KAS-Corpus\learning for live Note5 counts; results then go to migrate-check.log.
 # Exit 0 = all PASS.
 param(
-    [string]$Root = "C:\KAS-Corpus\ROI-Investimentos\Smart-Leiloes",
+    [string]$Root = "C:\KAS-Corpus\ROI-Investments\Smart-Leiloes",
     [string]$Repo = "D:\Projects\KAS-Knowledge-Assimilation",
     [int]$ExpectPassed = 57,
     [string]$Note5Hash = $env:KAS_NOTE5_SHA256,

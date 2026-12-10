@@ -2,7 +2,7 @@
 import os
 from pathlib import Path
 
-CORPUS_ROOT = Path(os.environ.get("KAS_CORPUS", r"C:\KAS-Corpus\ROI-Investimentos\Smart-Leiloes"))
+CORPUS_ROOT = Path(os.environ.get("KAS_CORPUS", r"C:\KAS-Corpus\ROI-Investments\Smart-Leiloes"))
 DB_PATH = Path(os.environ.get("KAS_DB", CORPUS_ROOT / "kas.db"))
 RAW = CORPUS_ROOT / "raw"      # staging per source (was GTM D:\Projects\data\<source>)
 MEDIA = CORPUS_ROOT / "media"  # audio, keyframes, transcripts, videos (was GTM D:\Projects\data\youtube)
