@@ -64,5 +64,5 @@ Status and next steps: see [PLAN.md](PLAN.md) (step 7, corpus per project, is op
 
 | Version | Date (local) | By | What changed |
 | --- | --- | --- | --- |
-| v02 | 2026-12-10 16:27 | Claude | Corpus under C:\KAS-Corpus\ROI-Investments, no D: junction; company layout
+| v02 | 2026-12-10 16:27 | Claude | Corpus under C:\KAS-Corpus\ROI-Investments, no D: junction; company layout; 16:30 folder renamed ROI-Investments |
 | v01 | 2026-12-09 | Claude | New: project README |
