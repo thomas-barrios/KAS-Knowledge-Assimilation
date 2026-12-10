@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "kas"))
 import kas as K  # noqa: E402
 
 TMP = Path(tempfile.mkdtemp(prefix="kas-cli-"))
-LIVE = "KAS-Corpus\\Smart-Leiloes"
+LIVE = "ROI-Investimentos\\Smart-Leiloes"
 
 
 def _tables(db):
@@ -86,3 +86,13 @@ def test_bad_project_names_exit_2():
 if __name__ == "__main__":
     import pytest
     sys.exit(pytest.main([__file__, "-q"]))
+
+
+def test_corpus_found_flat_or_under_a_company():
+    root = TMP / "r-company"
+    assert K.main(["--project", "Flat", "--corpus-root", str(root), "init"]) == 0
+    assert K.main(["--project", "Deep", "--company", "Acme", "--corpus-root", str(root), "init"]) == 0
+    assert K.corpus("Flat", root) == root / "Flat"
+    assert K.corpus("Deep", root) == root / "Acme" / "Deep"          # found without --company
+    assert K.corpus("New", root) == root / "New"                      # a new project starts flat
+    assert K.main(["--project", "Deep", "--corpus-root", str(root), "status"]) == 0

@@ -7,7 +7,8 @@
       query      -> describe_course.py query            browse   -> browse.py
       import     -> importer.py <src> [--kind all|files|mail]  (files + .eml/.mbox, incremental)
 
-The corpus is <corpus-root>\\<P> (default root C:\\KAS-Corpus). Every module runs as a subprocess with KAS_CORPUS,
+The corpus is <corpus-root>\\<P> or <corpus-root>\\<company>\\<P> (default root C:\\KAS-Corpus; found either way,
+--company <C> picks or creates the nested one). Every module runs as a subprocess with KAS_CORPUS,
 KAS_DB and INDEX_DB set to that project, so config.py points it at the project's own folder and kas.db; no
 module is changed and corpora are never shared. Not built yet: media and the GPU path (plan 03).
 """
@@ -50,8 +51,19 @@ SCHEMA_PY = (
 )
 
 
-def corpus(project, root):
-    return Path(root) / project
+def corpus(project, root, company=None):
+    """<root>\\<company>\\<project> when company is given; else an existing <root>\\<project> or the one
+    <root>\\<company>\\<project> holding it; else (init of a new one) <root>\\<project>."""
+    root = Path(root)
+    if company:
+        return root / company / project
+    flat = root / project
+    if (flat / "kas.db").exists() or (flat / "project.json").exists():
+        return flat
+    nested = [p for p in root.glob(f"*/{project}") if (p / "kas.db").exists() or (p / "project.json").exists()]
+    if len(nested) > 1:
+        sys.exit(f"--project {project}: found in {', '.join(str(p.parent.name) for p in nested)}; pass --company")
+    return nested[0] if nested else flat
 
 
 def project_env(c):
@@ -110,12 +122,15 @@ def main(argv=None, run=subprocess.run):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--project", required=True, help="corpus name: letters, digits, _ or -, at most 40")
     ap.add_argument("--corpus-root", default=str(DEFAULT_ROOT), help=f"folder holding the corpora (default {DEFAULT_ROOT})")
+    ap.add_argument("--company", help="optional company folder: <corpus-root>\\<company>\\<project>")
     ap.add_argument("cmd", choices=["init", "status"] + sorted(COMMANDS))
     ap.add_argument("args", nargs=argparse.REMAINDER, help="passed on to the module")
     a = ap.parse_args(argv)
     if not PROJECT_RE.fullmatch(a.project):
         ap.error(f"--project {a.project!r}: use only letters, digits, _ or - (1-40 chars)")  # exits 2
-    c = corpus(a.project, a.corpus_root)
+    if a.company and not PROJECT_RE.fullmatch(a.company):
+        ap.error(f"--company {a.company!r}: use only letters, digits, _ or - (1-40 chars)")
+    c = corpus(a.project, a.corpus_root, a.company)
     if a.cmd == "init":
         return cmd_init(c, run)
     if a.cmd == "status":
