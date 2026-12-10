@@ -728,7 +728,7 @@
   "title": "KAS-migrate-Maya",
   "start": "2026-11-30T19:40:47.643Z",
   "summary": "The switchover checklist is written and pushed in bf5ef77, and I've sent that hash to KAS-supervisor-Sofia; the hourly auto-sync committed on top of it, so…",
-  "mtime": 1796070022409.5125
+  "mtime": 1796070204562.3179
  },
  "a2315f27-5e92-4d82-abc0-d8f0fff19e6f": {
   "file": "2026-11-29-14-08-47---00-KAS-store-Dana.md",
@@ -938,7 +938,7 @@
   "title": "KAS-supervisor-Sofia",
   "start": "2026-11-29T13:00:13.967Z",
   "summary": "At 17:22, step 5's queue is running normally on Note5, about 3–4 min per lesson.",
-  "mtime": 1796070145814.2983
+  "mtime": 1796070146404.7478
  },
  "c7702dcd-239a-4b85-b408-e1abf4f8c050": {
   "file": "2026-11-28-21-12-32---00-WAS-Wolf-AI-Setup-repository.md",
@@ -2161,5 +2161,45 @@
   "start": "2026-12-09T15:19:35.599Z",
   "summary": "I wrote README.md at the repo root.",
   "mtime": 1796829592389.6946
+ },
+ "a3565111-c75e-4237-be64-ec845350e161": {
+  "file": "2026-12-10-09-22-09---00-Reestruturação-fiscal-Bipo-Infonova.md",
+  "comps": [],
+  "title": "Reestruturação fiscal Bipo Infonova",
+  "start": "2026-12-10T12:22:09.667Z",
+  "summary": "v05 now runs on the OP Plan's Nov/26 figures and keeps only Cenário Atual and Cenário 6.",
+  "mtime": 1796913536410.042
+ },
+ "15ed8e32-3dbc-4231-85fe-adf9b0c4935b": {
+  "file": "2026-12-10-10-13-18---00-DCS4-infonova-index-search.md",
+  "comps": [],
+  "title": "DCS4 infonova index search",
+  "start": "2026-12-10T13:13:18.668Z",
+  "summary": "The live index is at C:\\KAS-Corpus\\Infonova\\index\\infonova-index.db (updated 09/12 11:02).",
+  "mtime": 1796908531721.4705
+ },
+ "1072124f-0249-452f-8517-cced4da8b4d3": {
+  "file": "2026-12-10-10-30-37---00-Bipo-fiscal-restructuring-2027-spreadsheet.md",
+  "comps": [],
+  "title": "Bipo fiscal restructuring 2027 spreadsheet",
+  "start": "2026-12-10T13:30:37.498Z",
+  "summary": "It's how much less tax the Plano pays than the Base each month, counting CBS/IBS, ISS, INSS and DAS but not IRPJ/CSLL, and it's the base for Bipo's 10%…",
+  "mtime": 1796925249125.9692
+ },
+ "729109f4-5a8f-4b73-8bb8-d36d3924424f": {
+  "file": "2026-12-10-13-55-34---00-Publishing-index-and-corpus-online.md",
+  "comps": [],
+  "title": "Publishing index and corpus online",
+  "start": "2026-12-10T16:55:34.581Z",
+  "summary": "I wrote the proposal: 2026-12-10-kas-online-publish.md.",
+  "mtime": 1796926825497.2239
+ },
+ "23a1b450-e852-4ddd-ac68-04abeab93f09": {
+  "file": "2026-12-10-15-03-59---00-Google-Sheets-spreadsheet-version.md",
+  "comps": [],
+  "title": "Google Sheets spreadsheet version",
+  "start": "2026-12-10T18:03:59.361Z",
+  "summary": "Sim, o índice confirma: a v02 do link é a mais recente, e não há versão mais nova na conta infonova.",
+  "mtime": 1796926089152.0337
  }
 }

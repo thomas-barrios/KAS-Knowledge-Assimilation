@@ -8,17 +8,17 @@
 ## Subagents & background tasks
 
 - 🤖 [tester — Test step 4 plan 01](<2026-11-29-10-00-13---11-18-21---00-agent-tester.md>)
-  - ⚙️ [task bjmz55224 (4174 bytes)](<2026-11-29-10-00-13---11-18-21---11-18-22-task-bjmz55224.txt>)
+  - ⚙️ [task bjmz55224 (archived)](<2026-11-29-10-00-13---11-18-21---11-18-22-task-bjmz55224.txt>)
 - 🤖 [tester — Test step 4 plan 02](<2026-11-29-10-00-13---11-29-19-agent-tester.md>)
 - 🤖 [tester — Final pass step 4 lane](<2026-11-29-10-00-13---11-32-47-agent-tester.md>)
 - 🤖 [tester — Test check-Cora lane](<2026-11-29-10-00-13---11-34-31-agent-tester.md>)
 - 🤖 [tester — Final pass step 4 round 2](<2026-11-29-10-00-13---11-55-22-agent-tester.md>)
 - 🤖 [tester — Test gpu-Gaia plans 01-02](<2026-11-29-10-00-13---15-05-21-agent-tester.md>)
-- ⚙️ [task b0e7qyg3z (734 bytes)](<2026-11-29-10-00-13---18-22-44-task-b0e7qyg3z.txt>)
+- ⚙️ [task b0e7qyg3z (archived)](<2026-11-29-10-00-13---18-22-44-task-b0e7qyg3z.txt>)
 - 🤖 [tester — Test store-Dana ST-01/02](<2026-11-29-10-00-13---37-40-36---00-agent-tester.md>)
-  - ⚙️ [task byfk5hwge (892 bytes)](<2026-11-29-10-00-13---37-40-36---37-40-37-task-byfk5hwge.txt>)
+  - ⚙️ [task byfk5hwge (archived)](<2026-11-29-10-00-13---37-40-36---37-40-37-task-byfk5hwge.txt>)
 - 🤖 [tester — Test verify-Vera S4B-01..04](<2026-11-29-10-00-13---37-48-41-agent-tester.md>)
-- ⚙️ [task bjt1o66g3 (77 bytes)](<2026-11-29-10-00-13---40-17-37-task-bjt1o66g3.txt>)
+- ⚙️ [task bjt1o66g3 (archived)](<2026-11-29-10-00-13---40-17-37-task-bjt1o66g3.txt>)
 - ⚙️ [task bfus5yejr (archived)](<2026-11-29-10-00-13---41-18-00-task-bfus5yejr.txt>)
 
 ---
