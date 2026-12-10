@@ -5,7 +5,7 @@
 A small read-only web page over any KAS SQLite index (stdlib only, loopback only):
 
 ```
-.venv\Scripts\python.exe kas\browse.py --db C:\KAS-Corpus\Smart-Leiloes\kas.db --port 7790
+.venv\Scripts\python.exe kas\browse.py --db C:\KAS-Corpus\ROI-Investimentos\Smart-Leiloes\kas.db --port 7790
 .venv\Scripts\python.exe kas\browse.py --db C:\KAS-Corpus\Infonova\_index\infonova-index.db --port 7791
 ```
 
@@ -18,7 +18,7 @@ Then open http://127.0.0.1:7790/ (or :7791). Pages:
 
 Safety: the DB is opened with `mode=ro` and `query_only`, one connection per request, closed right after, and every query has a time cap. So the writers (the GPU queue for kas.db, GTM for the Infonova index) are never blocked and their WAL checkpoints are never held. The browser writes nothing.
 
-On DCS4 both run detached (`Start-Process`) and log to `C:\KAS-Corpus\Smart-Leiloes\browse*.log`. Stop them (`Stop-Process -Id <pid>`) before moving or renaming the corpus folder.
+On DCS4 both run detached (`Start-Process`) and log to `C:\KAS-Corpus\ROI-Investimentos\Smart-Leiloes\browse*.log`. Stop them (`Stop-Process -Id <pid>`) before moving or renaming the corpus folder.
 
 ## Start a corpus
 
@@ -31,7 +31,7 @@ Each project gets its own corpus folder and its own `kas.db`; nothing is shared 
 
 - `init` creates `C:\KAS-Corpus\GTM-test\` with `raw\` (files to import), `media\` (audio, frames, transcripts), `lessons\` (readable `.md`), `repo\` (content-addressed copies), an empty `kas.db` with the current schema, and `project.json` (`name`, `created`, `describe_prompt`: `null` = the default prompt). Running it again changes nothing.
 - `status` prints `items=N described=N embedded=N`.
-- `--project` takes letters, digits, `_` and `-` (at most 40). `--corpus-root <folder>` puts the corpus somewhere other than `C:\KAS-Corpus`, e.g. a temp folder for a try-out.
+- `--project` takes letters, digits, `_` and `-` (at most 40). `--corpus-root <folder>` puts the corpus somewhere other than `C:\KAS-Corpus`, e.g. a temp folder for a try-out. A corpus may sit under a company folder (`C:\KAS-Corpus\<company>\<project>`): `--project` finds it either way, and `--company <C>` picks or creates that layout. To move a corpus, use `kas\move_corpus.py --src <old> --dst <new>` (backs up kas.db, rewrites its stored paths).
 - Other commands run the existing KAS module on your corpus only (any further arguments are passed on):
   `assimilate` (assimilate.py), `describe` (describe_course.py), `embed` (embed.py), `query "<text>"` (describe_course.py query), `browse` (browse.py).
 
@@ -55,6 +55,7 @@ Not built yet (step 7 plan 03): `media` (audio/video transcription), a per-proje
 
 | Version | Date (local) | By | What changed |
 | --- | --- | --- | --- |
+| v04 | 2026-12-10 16:27 | Claude | Smart-Leiloes path under ROI-Investimentos; company layout (--company) and move_corpus.py |
 | v03 | 2026-12-01 17:12 | Claude (KAS migrate lane, step 6) | Corpus path learning -> Smart-Leiloes (browse commands, log path) |
 | v02 | 2026-12-01 00:39 | Claude (gpu-Gaia, step 7 plan 01) | New: Start a corpus (kas/kas.py --project init/status/commands); 00:44 Import files and mail (kas.py import, plan 02) |
 | v01 | 2026-12-01 00:25 | Claude (migrate-Maya, plan 05) | New: Browse a corpus (kas/browse.py) |

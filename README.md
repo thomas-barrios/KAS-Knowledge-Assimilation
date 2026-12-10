@@ -2,7 +2,7 @@
 
 Turns courses, files, e-mail and recordings into a searchable, labeled, citable corpus: one SQLite database (`kas.db`) per project, with transcripts, LLM-extracted facts (`{text, lesson, t}`) and embeddings, so a query returns facts with a source and a timestamp.
 
-First corpus: the SmartLeilões (Smart Academy) auction course, `C:\KAS-Corpus\Smart-Leiloes` (282 lessons, 199.7 GB of video).
+First corpus: the SmartLeilões (Smart Academy) auction course, `C:\KAS-Corpus\ROI-Investimentos\Smart-Leiloes` (282 lessons, 199.7 GB of video).
 
 ## How it works
 
@@ -30,7 +30,7 @@ Run from the repo root with the project venv (deps in `kas-requirements.txt`):
 .venv\Scripts\python.exe kas\kas.py --project MyProject status
 ```
 
-The corpus lives at `C:\KAS-Corpus\<project>` (`kas.db`, `raw\`, `media\`, `lessons\`, `repo\`). Full how-to: [docs/USING-KAS.md](docs/USING-KAS.md).
+The corpus lives at `C:\KAS-Corpus\<project>` or `C:\KAS-Corpus\<company>\<project>` (`kas.db`, `raw\`, `media\`, `lessons\`, `repo\`). Full how-to: [docs/USING-KAS.md](docs/USING-KAS.md).
 
 Tests: `.venv\Scripts\python.exe -m pytest tests`. Corpus check: `kas\check_corpus.py counts --strict`.
 
@@ -47,7 +47,7 @@ Tests: `.venv\Scripts\python.exe -m pytest tests`. Corpus check: `kas\check_corp
 
 ## Where it runs
 
-DCS4 is production (code `D:\Projects\KAS-Knowledge-Assimilation`, corpus `C:\KAS-Corpus`, videos on D: through a junction); Note5 is the development and interface machine. `kas.db` stays on DCS4's local disk, never on a network share. DCS4's 4090 is shared with GTM, so heavy jobs queue under `gpu.lock`.
+DCS4 is production (code `D:\Projects\KAS-Knowledge-Assimilation`, corpus and videos in `C:\KAS-Corpus`); Note5 is the development and interface machine. `kas.db` stays on DCS4's local disk, never on a network share. DCS4's 4090 is shared with GTM, so heavy jobs queue under `gpu.lock`.
 
 ## Rules
 
@@ -64,4 +64,5 @@ Status and next steps: see [PLAN.md](PLAN.md) (step 7, corpus per project, is op
 
 | Version | Date (local) | By | What changed |
 | --- | --- | --- | --- |
+| v02 | 2026-12-10 16:27 | Claude | Corpus under C:\KAS-Corpus\ROI-Investimentos, no D: junction; company layout
 | v01 | 2026-12-09 | Claude | New: project README |
